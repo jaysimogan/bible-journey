@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Flying Kubo">
+<title>The Flying Kubo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: warm, family-at-the-table, joyful but reverent.
+IDEA: a traveller's journal and passport from the Judean hills: limestone, lapis, terracotta, olive, a lamp at night.
+PICTURE: the timeline ribbon "you are here" plus the guided session cards; passport stamps as ink seals.
+COLOUR and TYPE: sand/limestone by day, lamp-lit brown by night; lapis + terracotta + olive; Fraunces titles, Nunito body.
+LAYOUT: one guided flow, one big step at a time, readable from across the dinner table.
+*/
+:root{color-scheme:light dark;
+  --bg:#f4ead7;--card:#fffaf0;--card2:#f8efdd;--ink:#2b2118;--muted:#6e604f;--line:#e2d3b8;
+  --lapis:#2c4a9a;--terra:#b8532a;--olive:#5f6f2f;--star:#b9821d;--onterra:#fff;--shadow:0 6px 20px rgba(80,55,20,.10)}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#17130f;--card:#231d17;--card2:#2c241c;--ink:#f1e6d2;--muted:#b5a68f;--line:#3a3026;
+  --lapis:#93b2ff;--terra:#ec8a5e;--olive:#b3c274;--star:#f0c060;--onterra:#1d120b;--shadow:0 6px 20px rgba(0,0,0,.35)}}
+:root[data-theme=dark]{color-scheme:dark;
+  --bg:#17130f;--card:#231d17;--card2:#2c241c;--ink:#f1e6d2;--muted:#b5a68f;--line:#3a3026;
+  --lapis:#93b2ff;--terra:#ec8a5e;--olive:#b3c274;--star:#f0c060;--onterra:#1d120b;--shadow:0 6px 20px rgba(0,0,0,.35)}
+:root[data-theme=light]{color-scheme:light;
+  --bg:#f4ead7;--card:#fffaf0;--card2:#f8efdd;--ink:#2b2118;--muted:#6e604f;--line:#e2d3b8;
+  --lapis:#2c4a9a;--terra:#b8532a;--olive:#5f6f2f;--star:#b9821d;--onterra:#fff;--shadow:0 6px 20px rgba(80,55,20,.10)}
+:root[data-mode=night]{color-scheme:dark;
+  --bg:#17130f;--card:#231d17;--card2:#2c241c;--ink:#f1e6d2;--muted:#b5a68f;--line:#3a3026;
+  --lapis:#93b2ff;--terra:#ec8a5e;--olive:#b3c274;--star:#f0c060;--onterra:#1d120b;--shadow:0 6px 20px rgba(0,0,0,.35)}
+:root[data-mode=day]{color-scheme:light;
+  --bg:#f4ead7;--card:#fffaf0;--card2:#f8efdd;--ink:#2b2118;--muted:#6e604f;--line:#e2d3b8;
+  --lapis:#2c4a9a;--terra:#b8532a;--olive:#5f6f2f;--star:#b9821d;--onterra:#fff;--shadow:0 6px 20px rgba(80,55,20,.10)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{font-size:16px}html.big{font-size:19px}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 Nunito,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;
+  padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;line-height:1.1;text-wrap:balance}
+.wrap{max-width:820px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 16px 20px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.top .name{flex:1;font-family:Fraunces,serif;font-weight:800;font-size:1.15rem}
+.top .name small{display:block;font-family:Nunito,sans-serif;font-weight:600;font-size:.8rem;color:var(--muted)}
+.ibtn{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.ibtn svg{width:22px;height:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin:12px 0;box-shadow:var(--shadow)}
+.eyebrow{font-size:.82rem;font-weight:800;color:var(--terra)}
+.hero h1{font-size:clamp(1.9rem,6vw,2.6rem);margin:6px 0 10px}
+.pill{display:inline-flex;gap:6px;align-items:center;padding:4px 12px;border-radius:999px;font-size:.8rem;font-weight:800;background:color-mix(in srgb,var(--lapis) 14%,transparent);color:var(--lapis)}
+.pill.t{background:color-mix(in srgb,var(--terra) 14%,transparent);color:var(--terra)}
+.pill.o{background:color-mix(in srgb,var(--olive) 16%,transparent);color:var(--olive)}
+.coords{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.coord{background:var(--card2);border-radius:12px;padding:8px 10px;font-weight:700;font-size:.92rem}
+.coord b{display:block;font-size:.72rem;color:var(--muted);font-weight:700}
+@media(max-width:480px){.coord{font-size:.8rem;padding:7px 8px}.hero h1{font-size:1.8rem}.card{padding:15px}}
+/* timeline ribbon */
+.tl{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x proximity;margin-top:16px;padding:4px 0 2px}
+.st{flex:1 0 64px;text-align:center;position:relative;scroll-snap-align:center;padding-top:22px}
+.st:before{content:"";position:absolute;top:9px;left:0;right:0;height:3px;background:var(--line)}
+.st:first-child:before{left:50%}.st:last-child:before{right:50%}
+.st i{position:absolute;top:3px;left:50%;width:15px;height:15px;margin-left:-7.5px;border-radius:50%;background:var(--card);border:3px solid var(--line)}
+.st span{display:block;font-size:.72rem;font-weight:700;color:var(--muted);line-height:1.2}
+.st small{display:block;font-size:.66rem;color:var(--muted);opacity:.8}
+.st.past i{background:var(--olive);border-color:var(--olive)}
+.st.here i{width:22px;height:22px;margin-left:-11px;top:0;background:var(--terra);border-color:var(--terra);box-shadow:0 0 0 5px color-mix(in srgb,var(--terra) 25%,transparent)}
+.st.here span{color:var(--terra);font-weight:800}
+/* leader */
+.crew{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.who{border:2px solid var(--line);background:var(--card2);color:var(--ink);border-radius:16px;padding:10px 4px;font:inherit;font-weight:800;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:92px}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:Fraunces,serif;font-size:1.2rem;color:#fff}
+.who.on{border-color:var(--terra);background:color-mix(in srgb,var(--terra) 12%,var(--card))}
+.who em{font-style:normal;font-size:.68rem;color:var(--terra)}
+.btn{appearance:none;border:0;cursor:pointer;font:inherit;font-weight:800;border-radius:16px;padding:14px 18px;min-height:52px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;
+  background:var(--terra);color:var(--onterra)}
+.btn svg{width:20px;height:20px}
+.btn.l{background:var(--lapis);color:var(--onterra)}
+.btn.g{background:var(--card2);color:var(--ink);border:1px solid var(--line)}
+.btn.w{width:100%}
+.btn:focus-visible,.ibtn:focus-visible,.who:focus-visible{outline:3px solid var(--lapis);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 150px}
+.muted{color:var(--muted)}.small{font-size:.85rem}
+p{margin:8px 0}
+/* flow */
+#flow{position:fixed;inset:0;z-index:30;background:var(--bg);display:none;flex-direction:column}
+#flow.on{display:flex}
+.fhead{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;border-bottom:1px solid var(--line)}
+.dots{flex:1;display:flex;gap:5px}.dots i{flex:1;height:6px;border-radius:6px;background:var(--line)}.dots i.d{background:var(--olive)}.dots i.c{background:var(--terra)}
+.fbody{flex:1;overflow-y:auto;padding:18px 16px 24px}
+.fbody .in{max-width:760px;margin:0 auto}
+.ffoot{display:flex;gap:10px;padding:10px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);max-width:760px;width:100%;margin:0 auto}
+.ffoot .btn{flex:1}
+.stepname{font-size:clamp(1.8rem,6vw,2.4rem);margin:4px 0 6px}
+.lead{display:inline-flex;align-items:center;gap:8px;font-weight:800;color:var(--terra);font-size:.9rem}
+.lead .av{width:28px;height:28px;font-size:.85rem}
+.big{font-size:1.2rem;line-height:1.6}
+.scene{font-size:1.15rem;line-height:1.65}
+.note{background:var(--card2);border-radius:14px;padding:12px 14px;margin:10px 0}
+.fact{border-left:5px solid var(--lapis);background:color-mix(in srgb,var(--lapis) 8%,var(--card));padding:12px 14px;border-radius:0 14px 14px 0}
+.fact.deb{border-left-color:var(--terra);background:color-mix(in srgb,var(--terra) 8%,var(--card))}
+/* share circle */
+.sharer{display:flex;align-items:center;gap:14px;margin:8px 0 14px}
+.sharer .av{width:64px;height:64px;font-size:1.8rem}
+.sharer h2{font-size:1.8rem}
+.pcard{perspective:900px;margin:12px 0}
+.pcard .f{border-radius:18px;padding:22px 18px;min-height:120px;display:grid;place-items:center;text-align:center;font-family:Fraunces,serif;font-size:1.45rem;font-weight:800;
+  background:linear-gradient(135deg,#2c4a9a,#6b3f8f 70%,#b8532a);color:#fff;transition:transform .5s}
+.pcard .f.flip{animation:flip .55s ease}
+@keyframes flip{0%{transform:rotateY(0)}50%{transform:rotateY(90deg)}100%{transform:rotateY(0)}}
+textarea,input[type=text]{width:100%;font:inherit;font-size:16px;border:1px solid var(--line);background:var(--card2);color:var(--ink);border-radius:14px;padding:12px}
+textarea{min-height:84px;resize:vertical}
+.stick{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.stick .chip{padding:8px 12px;border-radius:999px;background:var(--card2);border:1px solid var(--line);font-weight:700;font-size:.85rem}
+.stick .chip.done{background:color-mix(in srgb,var(--olive) 18%,var(--card));border-color:var(--olive)}
+.stick .chip.now{border-color:var(--terra);color:var(--terra)}
+.stickers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.stickers button{font-size:2rem;min-height:64px;border-radius:16px;border:2px solid var(--line);background:var(--card2);cursor:pointer}
+.stickers button.on{border-color:var(--terra);transform:scale(1.06)}
+/* pads + quiz */
+.pad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.pad button{min-height:84px;border-radius:18px;border:0;font:inherit;font-weight:800;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.pad button:active{transform:scale(.95)}
+.pad svg{width:28px;height:28px}
+@media(max-width:420px){.pad{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.opts{display:grid;gap:10px;margin:10px 0}
+.opt{text-align:left;font:inherit;font-weight:700;font-size:1.05rem;padding:14px 16px;border-radius:14px;border:2px solid var(--line);background:var(--card2);color:var(--ink);cursor:pointer;min-height:52px}
+.opt.ok{border-color:var(--olive);background:color-mix(in srgb,var(--olive) 18%,var(--card))}
+.opt.no{border-color:var(--terra);opacity:.7}
+.clock{height:10px;border-radius:10px;background:var(--line);overflow:hidden;margin:8px 0}
+.clock b{display:block;height:100%;background:var(--terra);transition:width 1s linear}
+.wq{display:block;width:100%;text-align:left;font:inherit;font-size:1.05rem;padding:14px;border-radius:14px;border:2px solid var(--line);background:var(--card2);color:var(--ink);margin:8px 0;cursor:pointer}
+.wq.on{border-color:var(--lapis);background:color-mix(in srgb,var(--lapis) 12%,var(--card))}
+.verse{font-family:Fraunces,serif;font-size:1.45rem;line-height:1.55;padding:16px;border-radius:16px;background:var(--card2)}
+.verse .w{border-radius:6px;padding:0 2px;cursor:pointer}
+.verse .w.h{color:transparent;background:color-mix(in srgb,var(--ink) 18%,transparent)}
+.ref{color:var(--terra);font-weight:800;margin-top:6px}
+/* journey + passport */
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.day{text-align:left;font:inherit;color:var(--ink);background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:12px;cursor:pointer;min-height:92px}
+.day b{display:block;font-size:.75rem;color:var(--muted)}
+.day span{font-weight:800;line-height:1.25;display:block;margin-top:4px}
+.day.today{border:2px solid var(--terra)}
+.day.lock{opacity:.5;cursor:default}
+.day .ok{color:var(--olive);font-size:.75rem;font-weight:800}
+.stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.stamps svg{width:100%;height:auto}
+.meter{height:12px;border-radius:12px;background:var(--line);overflow:hidden;margin:8px 0}.meter b{display:block;height:100%;background:var(--olive)}
+.jday{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.jday h3{font-size:1.15rem}
+.jline{margin:6px 0}
+/* tabs */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+nav.tabs button{flex:1;background:none;border:0;color:var(--muted);font:inherit;font-size:.72rem;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:50px;cursor:pointer}
+nav.tabs svg{width:24px;height:24px}
+nav.tabs button.on{color:var(--terra)}
+.view{display:none}.view.on{display:block}
+/* portal */
+#portal{position:fixed;inset:0;z-index:50;display:none;place-items:center;background:color-mix(in srgb,var(--bg) 92%,#000)}
+#portal.on{display:grid}
+.ring{width:230px;height:230px;border-radius:50%;border:10px solid var(--line);border-top-color:var(--terra);border-right-color:var(--lapis);animation:spin 1s linear infinite}
+.ptext{position:absolute;text-align:center;padding:0 20px}
+.ptext .c{font-family:Fraunces,serif;font-size:4.5rem;font-weight:800;color:var(--terra)}
+.ptext .t{font-weight:800;max-width:220px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.ring{animation:none}.pcard .f.flip{animation:none}}
+.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:800;z-index:60;display:none}
+.how summary{cursor:pointer;list-style:none;min-height:24px}.how summary::-webkit-details-marker{display:none}
+.how summary:after{content:" ▾";color:var(--terra)}.how ol{padding-left:1.2em;margin:10px 0 0}.how li{margin:8px 0}
+.role{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0}
+.role h3{font-size:1.25rem}
+.scenebox{position:relative;border-radius:20px;overflow:hidden;box-shadow:var(--shadow);background:#000}
+.scenebox svg{display:block;width:100%;height:auto}
+.cap{position:absolute;left:12px;top:12px;right:12px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none}
+.cap span{background:rgba(0,0,0,.55);color:#fff;font-weight:800;font-size:.8rem;padding:4px 10px;border-radius:999px;backdrop-filter:blur(4px)}
+.hot{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:3px solid #fff;background:rgba(255,196,80,.92);color:#3a2300;font:900 1.2rem Nunito,sans-serif;cursor:pointer;animation:pulse 1.6s ease-in-out infinite}
+.hot.seen{background:rgba(120,190,120,.92);animation:none}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,210,120,.8)}50%{box-shadow:0 0 0 14px rgba(255,210,120,0)}}
+#hotpop{display:none;margin-top:10px;background:var(--card2);border-left:5px solid var(--star);border-radius:0 14px 14px 0;padding:12px 14px}
+#lift{position:fixed;inset:0;z-index:55;display:none;background:#0d0a07;place-items:center}
+#lift.on{display:grid}
+#lift .lt{text-align:center;color:#f1e6d2;padding:0 24px;max-width:700px}
+#lift .l1{font-weight:700;font-size:.95rem;letter-spacing:.04em;opacity:0}
+#lift .l2{font-family:Fraunces,serif;font-weight:800;font-size:clamp(2.2rem,8vw,4rem);line-height:1.05;margin:10px 0;opacity:0;text-wrap:balance}
+#lift .bar{height:2px;background:#d9a441;width:0;margin:0 auto}
+#lift .l3{margin-top:12px;font-weight:700;color:#d9c7a8;opacity:0}
+#lift.show .l1{animation:fadeUp .8s .2s forwards}#lift.show .l2{animation:fadeUp 1s .7s forwards}
+#lift.show .bar{animation:grow 1.4s 1.2s ease-out forwards}#lift.show .l3{animation:fadeUp .8s 1.8s forwards}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes grow{to{width:160px}}
+.scenebox svg{animation:kb 30s ease-out forwards;transform-origin:50% 60%}
+@keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.hot,.scenebox svg{animation:none}#lift .l1,#lift .l2,#lift .l3{opacity:1;animation:none}#lift .bar{width:160px;animation:none}}
+.ctx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}.ctx>div{background:var(--card2);border-radius:12px;padding:10px 12px;font-weight:700}.ctx b{display:block;font-size:.75rem;color:var(--terra);font-weight:800}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="name">The Flying Kubo<small>Family Bible Adventures · Christmas Beta</small></div>
+    <button class="ibtn" id="bigBtn" aria-label="Bigger text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 18 9 6l5 12M5.8 14h6.4M16 18l3-7 3 7M16.9 16h4.2"/></svg></button>
+    <button class="ibtn" id="modeBtn" aria-label="Day or night theme"></button>
+  </div>
+  <section class="view on" id="v-tonight"></section>
+  <section class="view" id="v-journey"></section>
+  <section class="view" id="v-journal"></section>
+  <section class="view" id="v-passport"></section>
+  <section class="view" id="v-guide"></section>
+</div>
+
+<div id="flow" role="dialog" aria-modal="true">
+  <div class="fhead"><div class="dots" id="dots"></div><button class="ibtn" id="closeFlow" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="fbody"><div class="in" id="fin"></div></div>
+  <div class="ffoot"><button class="btn g" id="fBack">Back</button><button class="btn" id="fNext">Next</button></div>
+</div>
+<div id="portal"><div class="ring"></div><div class="ptext"><div class="c" id="pc">3</div><div class="t" id="pt"></div></div></div>
+<div id="lift" aria-live="polite"><div class="lt" id="liftText"></div></div>
+<div class="toast" id="toast"></div>
+
+<nav class="tabs">
+  <button data-v="tonight" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>Tonight</button>
+  <button data-v="journey"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>Journey</button>
+  <button data-v="journal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6"/></svg>Journal</button>
+  <button data-v="passport"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="11" r="3.5"/><path d="M9 17h6"/></svg>Passport</button>
+  <button data-v="guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z" stroke-linejoin="round"/></svg>Guide</button>
+</nav>
+
+<script>
+{
+/* ================= CONTENT (Claude/ChatGPT edit this block) ================= */
+const DAYS = [
+ { n:1, date:"2026-12-01", wk:"Tue", kind:"P", title:"The First Promise",
+   stamp:"🍎", place:"Garden of Eden", when:"The very beginning", era:"Creation",
+   readings:[{label:"Genesis 3", code:"GEN.3", verses:"1–15"}],
+   bonus:{label:"Galatians 4:4", code:"GAL.4.4", why:"Paul says this promise came true when God sent His Son."},
+   focus:"Genesis 3:1–15; Galatians 4:4",
+   scene:"The garden is quiet and green. A sneaky serpent whispers to Eve, and Adam and Eve disobey God. Everything changes: they hide, they feel shame, and sin enters the world. But God doesn't leave them hopeless. In verse 15 He makes the very first promise: one day a child of the woman will crush the serpent's head.",
+   jian:"God made a promise: a Rescuer is coming! 🐍❌",
+   prop:"A toy snake or a green leaf",
+   fact:{t:"Story night", b:"This is the Bible's first hint of the Rescuer. Christians have long called Genesis 3:15 the \"first gospel\" because it's the first good news after sin entered the world. Paul later says that \"when the right time came, God sent his Son\" (Galatians 4:4)."},
+   wonder:["I wonder why Adam and Eve hid from God.","I wonder how it felt to hear a promise right after doing wrong.","Why would God promise rescue to people who disobeyed Him?"],
+   mission:"Tomorrow, when you do something wrong, don't hide it. Tell someone and ask forgiveness, just like God came looking for Adam and Eve.",
+   verse:{text:"He will strike your head, and you will strike his heel.", ref:"Genesis 3:15b (NLT)"},
+   prayer:"Thank You, God, for promising a Rescuer even when we mess up."
+ },
+ { n:2, date:"2026-12-02", wk:"Wed", kind:"P", title:"All Nations Blessed",
+   stamp:"⭐", place:"Haran → Canaan", when:"c. 2000s BC", era:"Patriarchs",
+   readings:[{label:"Genesis 12", code:"GEN.12", verses:"1–9"}],
+   bonus:{label:"Galatians 3:8", code:"GAL.3.8", why:"Paul says this promise to Abraham was the Good News about Jesus, announced early."},
+   focus:"Genesis 12:1–3; 22:15–18; Galatians 3:8",
+   scene:"Abram is 75 years old, living in Haran. God says: \"Leave your country and go to the land I will show you.\" No map, no GPS. Abram packs up tents, sheep and family and starts walking. God promises that through his family all the families on earth will be blessed. Years later, Paul explains that this promise points to Jesus.",
+   jian:"Abraham walked and walked because he trusted God! 🚶‍♂️⭐",
+   prop:"A backpack or a flashlight (count the stars!)",
+   fact:{t:"Time stamp", b:"The ESV Study Bible's timeline puts Abraham around 2166–1991 BC, about 4,000 years ago. His journey from Ur to Haran to Canaan was over 1,500 km, on foot and with animals."},
+   wonder:["I wonder what Abram packed first.","I wonder how it feels to obey before you know where you're going.","How could one old man's family bless the whole world?"],
+   mission:"Do one thing tomorrow that blesses someone outside our family: a kind word, a share, a help.",
+   verse:{text:"All the families on earth will be blessed through you.", ref:"Genesis 12:3b (NLT)"},
+   prayer:"Lord, help us trust You even when we don't see the whole map."
+ },
+ { n:3, date:"2026-12-03", wk:"Thu", kind:"P", title:"A King Forever",
+   stamp:"👑", place:"Bethlehem", when:"David reigned 1010–971 BC", era:"United Kingdom",
+   readings:[{label:"1 Samuel 16", code:"1SA.16", verses:"1–13"}],
+   bonus:{label:"2 Samuel 7:12–16", code:"2SA.7.12-16", why:"God's 'forever King' promise to David."},
+   focus:"Genesis 49:10; 1 Samuel 16:1–13; 2 Samuel 7:12–16",
+   scene:"Samuel the prophet visits Jesse's house in little Bethlehem. One by one the tall, strong sons walk past, but God says no each time. Then they call the youngest, David, from the sheep field. God picks him. Later God promises David that his family's throne will last forever. That promise waits for a King who never dies.",
+   jian:"God picked the little shepherd boy David to be king! 🐑👑",
+   prop:"A paper crown and a toy sheep",
+   fact:{t:"Archaeology", b:"In 2012 archaeologists in Jerusalem found a tiny clay seal, about 1.5 cm wide, with the word \"Bethlehem\" on it, dated to the 8th–7th century BC. It's the oldest mention of Bethlehem outside the Bible from that period."},
+   wonder:["I wonder why God skipped the tall brothers.","I wonder what \"forever\" means to God.","Which king could actually rule forever?"],
+   mission:"God looks at the heart. Tomorrow, notice and thank someone for something good inside them, not how they look.",
+   verse:{text:"Your house and your kingdom will continue before me for all time, and your throne will be secure forever.", ref:"2 Samuel 7:16 (NLT)"},
+   prayer:"Jesus, You are the forever King. Rule in our hearts."
+ },
+ { n:4, date:"2026-12-04", wk:"Fri", kind:"F", title:"Immanuel: God With Us",
+   stamp:"📜", place:"Jerusalem", when:"c. 735 BC", era:"Divided Kingdom",
+   readings:[{label:"Isaiah 7", code:"ISA.7", verses:"10–14"}],
+   bonus:{label:"Matthew 1:22–23", code:"MAT.1.22-23", why:"Matthew says Isaiah's sign came true in Jesus."},
+   focus:"Isaiah 7:10–14 → Matthew 1:22–23",
+   scene:"King Ahaz is scared: two enemy kings are marching toward Jerusalem. The prophet Isaiah says, \"Ask God for a sign!\" Ahaz refuses. So God gives a sign anyway: a virgin will have a son named Immanuel, which means \"God is with us\". About 700 years later, Matthew says: this is about Jesus.",
+   jian:"Jesus' name means God is with us! 🤗",
+   prop:"A rolled-up paper scroll",
+   fact:{t:"Archaeology", b:"The Great Isaiah Scroll, found near the Dead Sea in 1947, is about 24 feet (7.3 m) long with 54 columns. It was copied around 125 BC, over a century before Jesus was born, so Isaiah's promises were written down long before they came true."},
+   wonder:["I wonder why Ahaz didn't want a sign.","When do you most need to know God is with you?","How does \"God with us\" change a scary day?"],
+   mission:"When you feel scared or alone tomorrow, whisper: \"Immanuel, God is with me.\"",
+   verse:{text:"Look! The virgin will conceive a child! She will give birth to a son and will call him Immanuel (which means 'God is with us').", ref:"Isaiah 7:14b (NLT)"},
+   prayer:"Immanuel, thank You for being with us in every scary moment."
+ },
+ { n:5, date:"2026-12-05", wk:"Sat", kind:"F", title:"A Child Is Born",
+   stamp:"💡", place:"Galilee", when:"Late 8th century BC", era:"Divided Kingdom",
+   readings:[{label:"Isaiah 9", code:"ISA.9", verses:"1–7"}],
+   bonus:{label:"Matthew 4:13–16", code:"MAT.4.13-16", why:"Jesus brings the light to Galilee, just as Isaiah said."},
+   focus:"Isaiah 9:1–7 → Matthew 4:13–16",
+   scene:"Galilee, in the north, was the first region hit when the Assyrian army invaded. It felt like the darkest place in the land. Isaiah promises that a great light will shine right there, and that a child will be born with four amazing names. Centuries later Jesus grows up in Nazareth and begins preaching in Galilee. The light came first to the darkest place.",
+   jian:"Jesus is the big light! 💡✨",
+   prop:"Turn off the lights, then switch on one flashlight",
+   fact:{t:"History", b:"2 Kings 15:29 records the Assyrian king Tiglath-pileser III capturing Galilee around 732 BC. Isaiah's promise of light was given to the very region that suffered first. 🎉 Saturday = Review Night: quiz each other on Days 1–4!"},
+   wonder:["Which of the four names do you like best, and why?","I wonder what \"darkness\" felt like for those people.","Where in our world needs Jesus' light?"],
+   mission:"Be a little light tomorrow: cheer up one person who seems sad.",
+   verse:{text:"For a child is born to us, a son is given to us. The government will rest on his shoulders. And he will be called: Wonderful Counselor, Mighty God, Everlasting Father, Prince of Peace.", ref:"Isaiah 9:6 (NLT)"},
+   prayer:"Prince of Peace, shine Your light in the dark places of our hearts."
+ },
+ { n:6, date:"2026-12-06", wk:"Sun", kind:"P", title:"A Shoot From the Stump",
+   stamp:"🌱", place:"Judah", when:"Late 8th century BC", era:"Divided Kingdom",
+   readings:[{label:"Isaiah 11", code:"ISA.11", verses:"1–10"}],
+   bonus:{label:"Romans 15:12", code:"ROM.15.12", why:"Paul says Jesus is the Root of Jesse."},
+   focus:"Isaiah 11:1–5, 10; Romans 15:12",
+   scene:"Picture a big tree chopped down: only a stump is left. That's what David's royal family would look like after the kings were gone. But look closer: a tiny green shoot is growing! Isaiah promises a new King from Jesse's family, full of God's Spirit, who will be fair to the poor and bring peace so deep that wolves and lambs play together.",
+   jian:"A little green plant grew from the old stump! 🌱",
+   prop:"A cut branch or stump photo, and a small green leaf",
+   fact:{t:"Connect the dots", b:"Jesse is David's father from Bethlehem, the same town on Day 3's clay seal. The \"stump\" picture fits history: David's family stopped ruling when Babylon took Jerusalem in 586 BC. 🏠 Sunday = Light / Guest Night: invite someone or keep it short."},
+   wonder:["I wonder what the wolf and lamb would talk about.","Have you ever felt like a stump, finished?","How can something new grow from something that looks dead?"],
+   mission:"Give a second chance tomorrow to someone who annoyed you.",
+   verse:{text:"Out of the stump of David's family will grow a shoot—yes, a new Branch bearing fruit from the old root.", ref:"Isaiah 11:1 (NLT)"},
+   prayer:"Jesus, make new things grow in us where we feel tired or broken."
+ },
+ { n:7, date:"2026-12-07", wk:"Mon", kind:"F", title:"Little Bethlehem, Big Promise",
+   stamp:"🏘️", place:"Bethlehem Ephrathah", when:"Late 8th century BC", era:"Divided Kingdom",
+   readings:[{label:"Micah 5", code:"MIC.5", verses:"2–4"}],
+   bonus:{label:"Matthew 2:4–6", code:"MAT.2.4-6", why:"Herod's Bible experts quote Micah: Bethlehem!"},
+   focus:"Micah 5:2–4 → Matthew 2:4–6",
+   scene:"The prophet Micah, a country man from a small town, names the exact village where the great Ruler will be born: Bethlehem, \"only a small village\". About 700 years later, worried King Herod asks the Bible experts where the Messiah will be born. They answer straight from Micah: Bethlehem.",
+   jian:"Jesus was born in a little town called Bethlehem! 🏘️⭐",
+   prop:"A small toy house or a box with a star on top",
+   fact:{t:"Map + debate", b:"Bethlehem is about 9 km (6 miles) south of Jerusalem. Its older name, Ephrathah, appears in Genesis 35:19. Scholars debate dating: many critical scholars date Micah 4–5 later than Micah himself; evangelicals hold that Micah wrote it in the late 700s BC."},
+   wonder:["Why would God choose a small village?","I wonder how Herod felt hearing \"Bethlehem\".","Do you ever feel too small for God to use?"],
+   mission:"Do one small, unseen good thing tomorrow. Small is God's favorite starting point.",
+   verse:{text:"But you, O Bethlehem Ephrathah, are only a small village among all the people of Judah. Yet a ruler of Israel, whose origins are in the distant past, will come from you on my behalf.", ref:"Micah 5:2 (NLT)"},
+   prayer:"God, thank You for using small places and small people for big promises."
+ },
+ { n:8, date:"2026-12-08", wk:"Tue", kind:"F", title:"The Suffering Servant",
+   stamp:"🐑", place:"Jerusalem", when:"Late 8th century BC", era:"Divided Kingdom",
+   readings:[{label:"Isaiah 53", code:"ISA.53", verses:"1–12"}],
+   bonus:{label:"Acts 8:32–35", code:"ACT.8.32-35", why:"Philip explains Isaiah 53 is about Jesus."},
+   focus:"Isaiah 52:13–53:12 → Acts 8:32–35",
+   scene:"Isaiah sees something strange: God's chosen Servant isn't a mighty king on a horse. He is hurt, mocked and treated like a criminal, and he stays silent like a lamb. Then the surprise: he suffers for OUR wrongs, not his own. Hundreds of years later, an official from Ethiopia is reading this exact chapter in his chariot. Philip runs up and explains: this is Jesus.",
+   jian:"Jesus loves us so much He took our 'owies' of sin. ❤️🐑",
+   prop:"A toy lamb or cotton ball",
+   fact:{t:"Archaeology + debate", b:"Isaiah 53 is in the Great Isaiah Scroll from about 125 BC. That copy is older than Christianity, so Christians didn't add this chapter after the fact. Debated: many critical scholars say chapters 40–55 came from a later prophet in the 500s BC; evangelicals hold that Isaiah wrote the whole book."},
+   wonder:["Why would anyone choose to suffer for someone else?","I wonder what the Ethiopian official felt when Philip explained it.","Which line of Isaiah 53 sounds most like the cross?"],
+   mission:"Take someone's chore or blame tomorrow, quietly, as a small picture of what Jesus did.",
+   verse:{text:"But he was pierced for our rebellion, crushed for our sins. He was beaten so we could be whole. He was whipped so we could be healed.", ref:"Isaiah 53:5 (NLT)"},
+   prayer:"Jesus, thank You for taking what we deserved so we could be whole."
+ },
+ { n:9, date:"2026-12-09", wk:"Wed", kind:"F", title:"The Last Prophet",
+   stamp:"📯", place:"Jerusalem (Persian rule)", when:"c. 433 BC", era:"Return & Rebuilding",
+   readings:[{label:"Malachi 3", code:"MAL.3", verses:"1–4"}],
+   bonus:{label:"Mark 1:2–4", code:"MRK.1.2-4", why:"Mark says the messenger is John the Baptist."},
+   focus:"Malachi 3:1; 4:5–6 → Mark 1:2–4",
+   scene:"The people are back home after exile, and the temple has been rebuilt, but hearts have gone cold. Malachi, the last Old Testament prophet, brings one more promise: God will send a messenger to prepare the way, and then the Lord Himself will come. Then… silence. No new prophet for about 400 years. Until a wild man appears in the desert, shouting \"Get ready!\"",
+   jian:"God said: 'Get ready! Someone is coming!' 📯",
+   prop:"A toy trumpet, or a rolled paper horn",
+   fact:{t:"History", b:"The Second Temple was finished around 516/515 BC. By Malachi's day (around 433 BC) worship there had grown careless, and the problems he names match what Nehemiah found on his second visit around 432 BC. After Malachi come about 400 \"silent years\" before John the Baptist."},
+   wonder:["What would it feel like to wait 400 years for a promise?","I wonder what the messenger would look like.","What does \"preparing the way\" for Jesus mean in our home?"],
+   mission:"Prepare the way: tidy one space in the house tomorrow without being asked.",
+   verse:{text:"Look! I am sending my messenger, and he will prepare the way before me.", ref:"Malachi 3:1a (NLT)"},
+   prayer:"Lord, prepare our hearts like a clean road for You to come in."
+ },
+ { n:10, date:"2026-12-10", wk:"Thu", kind:"B", title:"The Word Before Time",
+   stamp:"∞", place:"Before creation", when:"Eternity → Bethlehem", era:"Before Time",
+   readings:[{label:"John 1", code:"JHN.1", verses:"1–14"}],
+   focus:"John 1:1–14 (focus 1–5, 14)",
+   scene:"Before the Time Machine can even start, before stars, before Eden, Jesus already was. John calls Him \"the Word\": God speaking Himself to us. Everything was made through Him. He is Light that darkness can't put out. Then the most amazing sentence in history: the Word became human and moved into our neighborhood.",
+   jian:"Jesus was there before everything, and He came to live with us! 🌟🏠",
+   prop:"A flashlight in a dark room (the light the dark can't beat)",
+   fact:{t:"About the book", b:"John's Gospel opens with \"In the beginning\", the same first words as Genesis 1:1, on purpose. Tradition says the apostle John wrote it. Britannica notes many scholars place it around AD 100, perhaps in Ephesus; evangelical scholars often date it around AD 85–95. Authorship is debated."},
+   wonder:["What was there before the world? John says: Jesus.","I wonder why God would want to live with us.","What does it mean that darkness can never win against this Light?"],
+   mission:"Make a newcomer feel at home tomorrow: a kid alone, a new neighbor, a guest.",
+   verse:{text:"So the Word became human and made his home among us.", ref:"John 1:14a (NLT)"},
+   prayer:"Jesus, Word of God, thank You for making Your home with us."
+ },
+ { n:11, date:"2026-12-11", wk:"Fri", kind:"A", title:"An Angel in the Temple",
+   stamp:"🕊️", place:"The Temple, Jerusalem", when:"c. 7–5 BC", era:"Life of Jesus",
+   readings:[{label:"Luke 1", code:"LUK.1", verses:"1–17"}],
+   focus:"Luke 1:1–17",
+   scene:"Silence is about to break. Old priest Zechariah is chosen by lot to burn incense in the holy place. Smoke curls up, the crowd prays outside. Suddenly an angel stands beside the altar! Zechariah shakes with fear. The angel says his old wife Elizabeth will have a son named John, who will prepare people for the Lord, just like Malachi promised.",
+   jian:"An angel surprised Zechariah: 'You'll have a baby!' 👼",
+   prop:"A candle (adults light it) or an incense smell",
+   fact:{t:"About Luke", b:"Luke opens by saying he carefully investigated everything from eyewitnesses (Luke 1:1–4), like a detective. Tradition names him as Paul's companion and \"beloved doctor\" (Colossians 4:14). Dates differ: Britannica says around AD 80; many evangelical scholars argue for the 60s. Luke 1:9 says Zechariah was picked by lot, like drawing straws."},
+   wonder:["How long do you think Zechariah had prayed for a baby?","I wonder what the angel looked like.","Why start Jesus' story with a quiet, ordinary old couple?"],
+   mission:"Keep praying for something you've been waiting a long time for. God hears.",
+   verse:{text:"Don't be afraid, Zechariah! God has heard your prayer.", ref:"Luke 1:13a (NLT)"},
+   prayer:"God, thank You that no prayer is too old for You to answer."
+ },
+ { n:12, date:"2026-12-12", wk:"Sat", kind:"A", title:"Silent Zechariah, Joyful Elizabeth",
+   stamp:"🤫", place:"Hill country of Judea", when:"c. 7–5 BC", era:"Life of Jesus",
+   readings:[{label:"Luke 1", code:"LUK.1", verses:"18–25"}],
+   focus:"Luke 1:18–25",
+   scene:"Zechariah asks, \"How can I be sure?\" Because he doesn't believe, the angel says he will not be able to speak until the baby is born. He walks out of the temple and can only wave his hands! Back home, Elizabeth becomes pregnant and stays out of sight for five months, full of joy: God has been kind to her.",
+   jian:"Zechariah couldn't talk, shhh! 🤫 But Elizabeth was so happy! 😄",
+   prop:"Play charades: Zechariah explains with hands only",
+   fact:{t:"Story night", b:"Luke doesn't name their town, only \"the hill country of Judea\". A later Christian tradition points to Ein Karem near Jerusalem, but that is tradition, not proven. 🎉 Saturday = Review Night: quiz each other on Days 8–11!"},
+   wonder:["Was it fair that Zechariah couldn't talk?","I wonder what Zechariah tried to say with his hands.","Elizabeth said God was kind. When has God been kind to you?"],
+   mission:"Try a \"listening day\": talk less, listen more. Notice what you hear.",
+   verse:{text:"“How kind the Lord is!” she exclaimed. “He has taken away my disgrace of having no children.”", ref:"Luke 1:25 (NLT)"},
+   prayer:"Lord, help us believe You even when Your promise sounds impossible."
+ },
+ { n:13, date:"2026-12-13", wk:"Sun", kind:"A", title:"Gabriel Visits Mary",
+   stamp:"✉️", place:"Nazareth, Galilee", when:"c. 6–5 BC", era:"Life of Jesus",
+   readings:[{label:"Luke 1", code:"LUK.1", verses:"26–38"}],
+   focus:"Luke 1:26–38",
+   scene:"Six months later, the same angel, Gabriel, goes to tiny Nazareth, to a young woman named Mary, engaged to Joseph. \"Don't be afraid! You will have a son and name Him Jesus. He will be the Son of the Most High and His kingdom will never end.\" Mary asks how. Gabriel answers: the Holy Spirit. Mary says yes: \"I am the Lord's servant.\"",
+   jian:"Mary said YES to God! 🙋‍♀️👶",
+   prop:"An envelope with a 'message from heaven' inside",
+   fact:{t:"Archaeology + caution", b:"In Nazareth, archaeologist Ken Dark (University of Reading) studied a well-kept 1st-century house cut partly into the hillside, with cooking pots and a spindle whorl, signs of an ordinary Jewish family. He says plainly it cannot be proven to be Jesus' home. 🏠 Sunday = Light / Guest Night."},
+   wonder:["What would you say if an angel brought you news like that?","I wonder how Mary slept that night.","What is God asking our family to say YES to?"],
+   mission:"Say a cheerful \"yes\" the first time you're asked to help tomorrow.",
+   verse:{text:"For the word of God will never fail.", ref:"Luke 1:37 (NLT)"},
+   prayer:"Lord, make us like Mary: quick to say yes to You."
+ },
+ { n:14, date:"2026-12-14", wk:"Mon", kind:"A", title:"Mary's Song",
+   stamp:"🎶", place:"Hill country of Judea", when:"c. 6–5 BC", era:"Life of Jesus",
+   readings:[{label:"Luke 1", code:"LUK.1", verses:"39–56"}],
+   bonus:{label:"1 Samuel 2:1–10", code:"1SA.2.1-10", why:"Hannah's song. Compare it with Mary's!"},
+   focus:"Luke 1:39–56 (compare 1 Samuel 2:1–10)",
+   scene:"Mary hurries south to visit Elizabeth. The moment Mary says hello, baby John jumps for joy inside Elizabeth! Elizabeth is filled with the Spirit and shouts a blessing. Then Mary bursts into a song: God lifts up the humble, feeds the hungry and keeps His promises to Abraham. Two cousins, two miracle babies, one big celebration.",
+   jian:"Baby John jumped for joy! 🦘🎶",
+   prop:"Make music: shakers, a drum, or clapping",
+   fact:{t:"Connect the dots", b:"Mary's song sounds a lot like Hannah's song in 1 Samuel 2:1–10. Mary knew her Scriptures by heart! Luke later says Mary \"treasured\" these things (Luke 2:19, 51), which many evangelical scholars read as a hint that Mary was one of Luke's eyewitness sources."},
+   wonder:["Why did baby John jump?","Which line of Mary's song do you like best?","Who could our family visit to share good news with?"],
+   mission:"Visit, call or message a relative tomorrow just to bless them.",
+   verse:{text:"Oh, how my soul praises the Lord. How my spirit rejoices in God my Savior!", ref:"Luke 1:46–47 (NLT)"},
+   prayer:"Our souls praise You, Lord. You lift up the humble and keep every promise."
+ },
+ { n:15, date:"2026-12-15", wk:"Tue", kind:"A", title:"Joseph's Dream",
+   stamp:"💭", place:"Nazareth, Galilee", when:"c. 6–5 BC", era:"Life of Jesus",
+   readings:[{label:"Matthew 1", code:"MAT.1", verses:"18–25"}],
+   bonus:{label:"Isaiah 7:14", code:"ISA.7.14", why:"The angel's message to Joseph points back to the Immanuel promise from Night 4."},
+   focus:"Matthew 1:18–25",
+   scene:"Joseph is a carpenter in Nazareth, engaged to Mary. Then he hears she is expecting a baby, and he knows it isn't his. He is hurt, but he is also kind: he plans to end the engagement quietly so Mary won't be shamed. That night an angel speaks to him in a dream: don't be afraid, this baby is from the Holy Spirit. Name Him Jesus, because He will save His people from their sins. Joseph wakes up and obeys right away.",
+   jian:"An angel told Joseph in a dream: the baby's name is Jesus! 😴👼",
+   prop:"A pillow and a blanket",
+   fact:{t:"History", b:"In Jewish custom, an engagement (betrothal) was legally binding. That is why Matthew says Joseph planned to \"divorce\" Mary quietly. The Mishnah (Ketubbot 5:2) suggests the betrothal period usually lasted about a year, with the bride still living in her father's home."},
+   wonder:["What did the angel tell Joseph to name the baby?","Why do you think Joseph obeyed so quickly?","How was Joseph kind even before the angel came? When is it hard to be kind like that?"],
+   mission:"When someone hurts or disappoints you tomorrow, choose the kind response first, like Joseph did.",
+   verse:{text:"And she will have a son, and you are to name him Jesus, for he will save his people from their sins.", ref:"Matthew 1:21 (NLT)"},
+   prayer:"Lord, make us kind like Joseph and quick to obey like him."
+ },
+ { n:16, date:"2026-12-16", wk:"Wed", kind:"F", title:"Baby John Is Born",
+   stamp:"👶", place:"Hill country of Judea", when:"c. 6–5 BC", era:"Life of Jesus",
+   readings:[{label:"Luke 1", code:"LUK.1", verses:"57–80"}],
+   bonus:{label:"Malachi 3:1", code:"MAL.3.1", why:"Zechariah's song says his son will prepare the way, the promise from Night 9."},
+   focus:"Luke 1:57–80",
+   scene:"Elizabeth's baby boy is born, and all the neighbors celebrate! On the eighth day they want to name him Zechariah, after his dad. Elizabeth says no, his name is John. Everyone turns to Zechariah, who still can't speak. He asks for a writing tablet and writes: \"His name is John.\" Instantly his voice comes back, and the first thing he does is praise God with a song about a mighty Savior from David's family.",
+   jian:"Baby John is born! Zechariah can talk again! 🎉",
+   prop:"A small whiteboard or paper to write \"His name is John\"",
+   fact:{t:"Connect the dots", b:"In Zechariah's song, he says his son will \"prepare the way\" for the Lord (Luke 1:76), echoing Malachi 3:1 (Night 9) and Isaiah 40:3. John's Hebrew name, Yohanan, is usually explained as \"the LORD is gracious.\""},
+   wonder:["What was the first thing Zechariah did when he could talk again?","I wonder why everyone was so surprised by the name John.","Zechariah used his voice to praise God first. What do we use our voices for most?"],
+   mission:"Use your voice tomorrow to thank God out loud for one thing, and to encourage one person.",
+   verse:{text:"Praise the Lord, the God of Israel, because he has visited and redeemed his people.", ref:"Luke 1:68 (NLT)"},
+   prayer:"Lord, let the first words of our day be praise to You."
+ },
+ { n:17, date:"2026-12-17", wk:"Thu", kind:"F", title:"The Family Tree",
+   stamp:"🌳", place:"From Abraham to Bethlehem", when:"About 2,000 years of history", era:"Life of Jesus",
+   readings:[{label:"Matthew 1", code:"MAT.1", verses:"1–17"}],
+   bonus:{label:"Luke 3:23–38", code:"LUK.3.23-38", why:"Luke's family tree goes all the way back to Adam. Compare the two!"},
+   focus:"Matthew 1:1–17",
+   scene:"Before Matthew tells the Christmas story, he does something surprising: he lists Jesus' family tree. Abraham, Isaac, Jacob, King David, King Solomon… all the way to Joseph. It's like flipping through a family photo album, and it includes people we've already met this month! There are heroes in it, and also people who made big mistakes. God kept His promise through real, imperfect families.",
+   jian:"Jesus has a family tree, just like us! 🌳👨‍👩‍👧‍👦",
+   prop:"Draw our own family tree on paper",
+   fact:{t:"Debate", b:"Matthew arranges the names into three groups of 14 generations (Matthew 1:17) and includes women like Tamar, Rahab and Ruth. Luke's list (Luke 3) differs from Matthew's. Christians explain this in different ways: one view says Luke traces Mary's line; another says one list is Joseph's legal line and the other his natural line. Scholars still discuss it."},
+   wonder:["Which names in the list do you recognize from this month?","Why would God include people who made mistakes in Jesus' family?","Our family is part of God's story too. What do we want our family to be known for?"],
+   mission:"Ask Lolo, Lola or another older relative one story about our family, and thank God for them.",
+   verse:{text:"This is a record of the ancestors of Jesus the Messiah, a descendant of David and of Abraham.", ref:"Matthew 1:1 (NLT)"},
+   prayer:"Thank You, God, for using real families, including ours."
+ },
+ { n:18, date:"2026-12-18", wk:"Fri", kind:"F", title:"Caesar's Census",
+   stamp:"📜", place:"Rome → Judea", when:"c. 6–4 BC", era:"Life of Jesus",
+   readings:[{label:"Luke 2", code:"LUK.2", verses:"1–3"}],
+   bonus:{label:"Micah 5:2", code:"MIC.5.2", why:"Caesar's order moved Mary to the very town God named 700 years earlier (Night 7)."},
+   focus:"Luke 2:1–3",
+   scene:"Far away in Rome, the most powerful man in the world, Caesar Augustus, gives an order: everyone must be registered, each in his own town. He has no idea he is helping God keep a promise. Because of that order, a young couple in Nazareth will have to travel to Bethlehem, exactly where Micah said the King would be born.",
+   jian:"The big king said: everyone go to your hometown! 📜",
+   prop:"A rolled-up paper \"decree\"",
+   fact:{t:"Debate", b:"Luke links the census to Quirinius, governor of Syria. The historian Josephus dates a census under Quirinius to AD 6, about ten years after Herod's death. Tyndale House (Cambridge) sets out the main views: Luke made a mistake; Josephus did; Luke's Greek means an earlier registration; or Luke looks ahead to the later census. Its conclusion: no answer is perfect, but Luke has not been shown to be wrong."},
+   wonder:["Who gave the order, and what did everyone have to do?","Caesar didn't know God was using him. How can God use things we don't understand?","When plans change on us, how can we trust that God is still guiding?"],
+   mission:"When a plan changes tomorrow, say: \"God is still guiding our steps,\" and stay cheerful.",
+   verse:{text:"We can make our plans, but the LORD determines our steps.", ref:"Proverbs 16:9 (NLT)"},
+   prayer:"Lord, You are in charge of every plan, even the big ones. We trust You."
+ },
+ { n:19, date:"2026-12-19", wk:"Sat", kind:"F", title:"The Road South",
+   stamp:"🛤️", place:"Nazareth → Bethlehem", when:"c. 6–4 BC", era:"Life of Jesus",
+   readings:[{label:"Luke 2", code:"LUK.2", verses:"4–5"}],
+   bonus:{label:"Joshua 1:9", code:"JOS.1.9", why:"God's promise to be with His people wherever they go."},
+   focus:"Luke 2:4–5",
+   scene:"Joseph and Mary pack up and leave Nazareth. It's a long trip south through hills and valleys, on foot, and Mary is about to have a baby. Joseph goes because he belongs to David's family, and David's town is Bethlehem. Every step brings them closer to the place God promised.",
+   jian:"Mary and Joseph walked and walked to Bethlehem! 🚶‍♂️🚶‍♀️",
+   prop:"A backpack. Walk around the house together",
+   fact:{t:"Did you know?", b:"Luke never mentions a donkey! The donkey comes from later Christmas art and tradition. The trip from Nazareth to Bethlehem took several days on foot. 🎉 Saturday = Review Night with the family quiz."},
+   wonder:["Why did Joseph have to go to Bethlehem?","I wonder what was the hardest part of the trip for Mary.","When God asks us to do something hard, what helps us keep going?"],
+   mission:"Do one hard thing tomorrow without complaining. Remember Mary on the long road.",
+   verse:{text:"This is my command—be strong and courageous! Do not be afraid or discouraged. For the LORD your God is with you wherever you go.", ref:"Joshua 1:9 (NLT)"},
+   prayer:"Lord, be with us on every road, the easy ones and the hard ones."
+ },
+ { n:20, date:"2026-12-20", wk:"Sun", kind:"F", title:"Bethlehem, House of Bread",
+   stamp:"🍞", place:"Bethlehem", when:"Time of the judges → c. 5 BC", era:"Judges",
+   readings:[{label:"Ruth 4", code:"RUT.4", verses:"13–22"}],
+   bonus:{label:"John 6:35", code:"JHN.6.35", why:"Jesus, born in the 'house of bread', calls Himself the Bread of Life."},
+   focus:"Ruth 4:13–22",
+   scene:"Long before Mary and Joseph arrive, Bethlehem already has a story. A foreign widow named Ruth came here with her mother-in-law Naomi, and a kind farmer named Boaz married her. Their baby, Obed, became the grandfather of King David. So when Jesus is born in Bethlehem, He is coming home to His family's town, a town whose name means \"house of bread.\"",
+   jian:"Bethlehem means house of bread! 🍞 Jesus is the Bread of Life!",
+   prop:"A piece of bread or pandesal to share",
+   fact:{t:"Did you know?", b:"Bethlehem comes from the Hebrew Beit Lechem, \"house of bread.\" Ruth 4:17 says Ruth and Boaz's son Obed was the grandfather of David. Ruth was a Moabite, not an Israelite, yet she became part of Jesus' family line (Matthew 1:5). 🏠 Sunday = Light / Guest Night."},
+   wonder:["What does the name Bethlehem mean?","Why is it special that Ruth, a foreigner, is in Jesus' family?","Jesus calls Himself the Bread of Life. What does it mean to be 'hungry' for Jesus?"],
+   mission:"Share bread or a snack with someone tomorrow, and tell them about the Bread of Life.",
+   verse:{text:"Jesus replied, “I am the bread of life. Whoever comes to me will never be hungry again. Whoever believes in me will never be thirsty.”", ref:"John 6:35 (NLT)"},
+   prayer:"Jesus, Bread of Life, fill us up with You."
+ },
+ { n:21, date:"2026-12-21", wk:"Mon", kind:"F", title:"King Herod",
+   stamp:"👑", place:"Jerusalem", when:"Herod ruled c. 37–4 BC", era:"Life of Jesus",
+   readings:[{label:"Matthew 2", code:"MAT.2", verses:"1–3"}],
+   bonus:{label:"Luke 1:5", code:"LUK.1.5", why:"Luke also says this all happened when Herod was king of Judea."},
+   focus:"Matthew 2:1–3",
+   scene:"Who was in charge of the land when Jesus came? King Herod the Great: a builder of palaces, fortresses and a huge temple, and also a jealous, frightened ruler who trusted no one. When visitors from the east arrive asking, \"Where is the newborn king of the Jews?\", Herod is deeply disturbed. A baby king is the last thing he wants.",
+   jian:"King Herod was grumpy and scared of baby Jesus. 😠👑",
+   prop:"A paper crown",
+   fact:{t:"Archaeology + debate", b:"In 2007 archaeologist Ehud Netzer announced he had found Herod's tomb at Herodium, his hilltop fortress near Bethlehem. Most scholars date Herod's death to 4 BC, after a lunar eclipse mentioned by Josephus. A minority argue for 1 BC. Since Jesus was born while Herod was alive, many place His birth around 6–4 BC."},
+   wonder:["Why was King Herod upset by the visitors' question?","Herod had palaces but no peace. Why?","Is there anything we hold onto so tightly that Jesus can't be King of it?"],
+   mission:"Give Jesus the 'crown' of one area tomorrow: your phone time, your words or your attitude.",
+   verse:{text:"Where is the newborn king of the Jews? We saw his star as it rose, and we have come to worship him.", ref:"Matthew 2:2 (NLT)"},
+   prayer:"Jesus, You are our King. Take the throne of our hearts."
+ }
+];
+
+const COMING = [
+ [22,"No Guest Room"],[23,"Shepherds at Night"],[24,"Christmas Eve: Jesus Is Born"],[25,"Christmas Day: Glory to God!"],
+ [26,"Simeon and Anna"],[27,"The Wise Men's Star"],[28,"Gifts of Gold, Frankincense, Myrrh"],[29,"Escape to Egypt"],[30,"The Boy in the Temple"],[31,"The Jordan & Launch 2027"]
+];
+
+/* Scene type + cast for each night. Cast = 4 roles: first 3 go to the non-leaders, the 4th is always Chibii's (toddler-easy). The leader is the Narrator. */
+const SCENE={1:"garden",2:"desert",3:"village",4:"city",5:"light",6:"stump",7:"village",8:"city",9:"temple",10:"cosmos",11:"temple",12:"house",13:"house",14:"house"};
+const CAST={
+ 1:[["Adam","Hide behind the 'tree' (a chair)"],["Eve","Point at the fruit, then look sad"],["God's voice","Call out gently: 'Where are you?'"],["The serpent","Slither and hiss: sssss!"]],
+ 2:[["Abram","Pack an imaginary bag and start walking"],["Sarai","Wave goodbye to your old home"],["God's voice","Say: 'Go to the land I will show you!'"],["The sheep","Baa and follow Abram!"]],
+ 3:[["Samuel","Walk past each brother shaking your head"],["David","Run in from the sheep field"],["Jesse","Call your sons in one by one"],["The sheep","Baa from the field!"]],
+ 4:[["King Ahaz","Fold your arms: 'No sign for me!'"],["Isaiah","Unroll the scroll and announce the sign"],["Messenger","Run in: 'Enemy armies are coming!'"],["Scared townsperson","Shiver and hide"]],
+ 5:[["Isaiah","Announce the four names of the child"],["People in the dark","Sit very still, then cheer when the light comes"],["Assyrian soldier","March in, stomp stomp"],["The great light","Switch the flashlight ON!"]],
+ 6:[["The old stump","Crouch low and stay still"],["The new shoot","Grow up slowly from the stump"],["The wolf","Howl, then play nicely"],["The lamb","Baa and play with the wolf"]],
+ 7:[["Micah","Point to the small village"],["King Herod","Pace around worried: 'Where?!'"],["Bible expert","Read out loud: 'Bethlehem!'"],["The star","Twinkle over the little house"]],
+ 8:[["Philip","Run beside the chariot"],["Ethiopian official","Read the scroll, puzzled"],["The Servant","Stay silent and gentle"],["The lamb","Baa softly"]],
+ 9:[["Malachi","Announce: 'I am sending my messenger!'"],["The people","Shrug: 'Why bother?'"],["The messenger","Shout 'Get ready!' from the desert"],["The trumpet","Toot toot!"]],
+ 10:[["John the writer","Write in the air: 'In the beginning…'"],["The darkness","Try to blow out the light (and fail!)"],["Neighbor","Open your door and welcome the Word"],["The Light","Shine the flashlight!"]],
+ 11:[["Zechariah","Burn the incense, then jump in fright"],["Angel Gabriel","Appear suddenly: 'Don't be afraid!'"],["Crowd outside","Pray, then wonder why he's taking so long"],["The incense smoke","Wiggle your fingers up like smoke"]],
+ 12:[["Zechariah","Explain with your hands only, no talking!"],["Elizabeth","Smile big: 'How kind the Lord is!'"],["Neighbor","Guess what Zechariah is saying"],["Baby John","Give a tiny kick!"]],
+ 13:[["Mary","Listen, wonder, then say 'Yes!'"],["Angel Gabriel","Deliver heaven's message"],["Joseph","Look surprised when you hear the news"],["The dove","Flap your wings gently"]],
+ 14:[["Mary","Hurry in and say hello"],["Elizabeth","Shout a blessing"],["Zechariah","Nod happily (still can't talk!)"],["Baby John","Jump for joy!"]]
+};
+Object.assign(CAST,{
+ 15:[["Joseph","Toss and turn, then wake up and obey"],["Mary","Wait quietly and pray"],["Angel","Whisper: 'Don't be afraid! Name Him Jesus'"],["The pillow","Lay your head down and snore"]],
+ 16:[["Zechariah","Write 'His name is John', then sing!"],["Elizabeth","Say: 'His name is John!'"],["Neighbor","Gasp: 'But no one in the family has that name!'"],["Baby John","Cry like a newborn baby"]],
+ 17:[["Abraham","Start the family tree"],["King David","Wear the crown in the middle of the tree"],["Ruth","Wave from the family tree"],["The tree","Stand tall with arms like branches"]],
+ 18:[["Caesar Augustus","Unroll the decree and read it"],["Messenger","Run around the house announcing it"],["Joseph","Scratch your head: 'Bethlehem?'"],["The scroll","Roll and unroll"]],
+ 19:[["Joseph","Lead the way and carry the bag"],["Mary","Walk slowly and carefully"],["Traveler","Wave as you pass by"],["The donkey (not in the Bible!)","Hee-haw, then giggle"]],
+ 20:[["Ruth","Pick up grain in the field"],["Boaz","Welcome Ruth kindly"],["Naomi","Hold baby Obed and smile"],["The baker","Pass out the bread"]],
+ 21:[["King Herod","Pace around, worried and grumpy"],["Wise man","Ask: 'Where is the newborn king?'"],["Palace guard","Stand at attention"],["The star","Twinkle with your fingers"]]
+});
+
+
+const ERAS=[["Before Time","∞",""],["Creation","Creation",""],["Patriarchs","Abraham","c. 2000 BC"],["Exodus","Exodus","c. 1446 BC"],["Judges","Judges",""],["United Kingdom","Kings","c. 1010 BC"],["Divided Kingdom","Divided","931 BC"],["Exile","Exile","586 BC"],["Return & Rebuilding","Return","538 BC"],["Life of Jesus","Jesus","c. 5 BC"]];
+const KIND={F:["Promise fulfilled","l"],P:["Promise",""],A:["Heaven speaks","t"],B:["Before time","o"]};
+const PROMPTS=["Something I noticed","Something I learned about God","A question I still have","Something I'll do tomorrow","My favorite moment","If I were there, I'd feel…","A word or line that stuck with me"];
+const STICKERS=["❤️","😮","😄","🙏","⭐"];
+const LISTEN={dad:"a word about who God is",mom:"how someone felt",kuya:"one hard question",achii:"a place, a number or a name",chibii:"an animal or a sound"};
+const DEFAULT_CREW=[{id:"dad",name:"Dad",role:"Captain",c:"#2c4a9a"},{id:"mom",name:"Mom",role:"Captain",c:"#8a3f8f"},{id:"kuya",name:"Kuya",role:"Pilot",c:"#b8532a"},{id:"achii",name:"Achii",role:"Navigator",c:"#3f7a5a"},{id:"chibii",name:"Chibii",role:"Sound Crew",c:"#b9821d"}];
+const LEADERS=["dad","mom","kuya","achii"];
+const YV=c=>`https://www.bible.com/bible/116/${c}.NLT`, YA=c=>`https://www.bible.com/audio-bible/116/${c}.NLT`;
+
+/* ================= STATE (private, this device only) ================= */
+const KEY="fbj-v3";
+const blank=()=>({stamps:{},leader:{},journal:{},crew:DEFAULT_CREW.map(x=>({...x})),mode:"auto",big:false});
+let S; try{S=Object.assign(blank(),JSON.parse(localStorage.getItem(KEY))||{})}catch(e){S=blank()}
+try{if(!localStorage.getItem(KEY)){const o=JSON.parse(localStorage.getItem("fbj-v2"))||JSON.parse(localStorage.getItem("fbj-beta-v1"));if(o){Object.assign(S.stamps,o.stamps||{});const M={papa:"dad",mama:"mom",ate:"achii",bunso:"chibii",kuya:"kuya"};for(const k in (o.leader||{}))S.leader[k]=M[o.leader[k]]||o.leader[k];for(const k in (o.journal||{})){const j=o.journal[k],e={};for(const id in (j.entries||{}))e[M[id]||id]=j.entries[id];S.journal[k]=Object.assign({},j,{leader:M[j.leader]||j.leader,entries:e})}}}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const crew=id=>S.crew.find(c=>c.id===id)||DEFAULT_CREW.find(c=>c.id===id);
+const av=(id,sz)=>{const c=crew(id);return `<span class="av" style="background:${c.c}${sz?`;width:${sz}px;height:${sz}px`:""}">${esc(c.name.charAt(0))}</span>`};
+const today=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Manila",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+const pickDay=()=>{const t=today();return DAYS.find(d=>d.date===t)||(t<DAYS[0].date?DAYS[0]:DAYS[DAYS.length-1])};
+let CUR=pickDay();
+const leaderOf=d=>S.leader[d.n]||LEADERS[(d.n-1)%4];
+const toast=m=>{const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display="none",1800)};
+const rnd=(n,seed)=>{let x=Math.sin(seed*9301+49297)*233280;return Math.floor((x-Math.floor(x))*n)};
+const ICON={
+ book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5zM12 6v13"/></svg>',
+ ear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v6H5a1 1 0 0 1-1-1zM20 14h-3v6h2a1 1 0 0 0 1-1z"/></svg>',
+ play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>',
+ wind:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h10a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7"/></svg>',
+ bell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"/></svg>',
+ drum:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="8" rx="8" ry="3"/><path d="M4 8v8c0 1.7 3.6 3 8 3s8-1.3 8-3V8"/></svg>',
+ horn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 10v4h3l9 5V5L6 10zM18 9a4 4 0 0 1 0 6"/></svg>',
+ sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+ lamp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 16c3 2 12 2 15 0l3-3h-4c-1-2-3-3-6-3s-5 1-7 3zM11 10c-1.5-2-1-4 1-6 0 2 1.5 3 1 6"/></svg>'
+};
+
+function readBlock(d,big){const m=d.readings[0],b=d.bonus;
+ return `<div class="row" style="margin:8px 0"><a class="btn l" href="${YV(m.code)}" target="_blank" rel="noopener">${ICON.book} Read ${esc(m.label)}</a><a class="btn g" href="${YA(m.code)}" target="_blank" rel="noopener">${ICON.ear} Listen</a></div>
+ <p class="${big?"":"small "}muted" style="margin:4px 0 0"><b>Main reading:</b> ${esc(m.label)}, focus on verses ${esc(m.verses)}.</p>
+ ${b?`<div class="note" style="margin-top:12px"><b>Connection verse:</b> <a href="${YV(b.code)}" target="_blank" rel="noopener">${esc(b.label)}</a><br><span class="small">${esc(b.why)} Read it right after the main reading.</span></div>`:""}`}
+/* ================= TIMELINE ================= */
+function timeline(era){const i=ERAS.findIndex(e=>e[0]===era);
+ return `<div class="tl" aria-label="Timeline">${ERAS.map((e,k)=>`<div class="st ${k===i?"here":k<i&&i>0?"past":""}"><i></i><span>${esc(e[1])}</span><small>${esc(e[2])}</small></div>`).join("")}</div>`}
+
+/* ================= TONIGHT ================= */
+function renderTonight(){
+ const d=CUR,L=leaderOf(d),k=KIND[d.kind]||KIND.P,isT=d.date===today();
+ $("#v-tonight").innerHTML=`
+ <div class="card hero">
+  <div class="eyebrow">${isT?"Tonight":"Night "+d.n} · ${d.wk}, Dec ${d.n}</div>
+  <h1>${esc(d.title)}</h1>
+  <span class="pill ${k[1]}">${k[0]}</span>
+  <div class="coords"><div class="coord"><b>Place</b>${esc(d.place)}</div><div class="coord"><b>Time</b>${esc(d.when)}</div><div class="coord"><b>Era</b>${esc(d.era)}</div></div>
+  ${timeline(d.era)}
+ </div>
+ <div class="card">
+  <h3>Who leads tonight?</h3>
+  <p class="muted small">The leader runs every step. Everyone else shares a takeaway. ${esc(crew("chibii").name)} is always Sound Crew.</p>
+  <div class="crew">${LEADERS.map(id=>`<button class="who ${id===L?"on":""}" data-lead="${id}">${av(id)}<span>${esc(crew(id).name)}</span>${id===LEADERS[(d.n-1)%4]?"<em>Rotation pick</em>":""}</button>`).join("")}</div>
+  ${["kuya","achii"].includes(L)?`<p class="note small"><b>${esc(crew(L).name)} leads</b> with a parent as co-pilot who reads the harder parts.</p>`:""}
+ </div>
+ <details class="card how"><summary><b>How tonight works (about 30–45 min)</b></summary><ol>
+  <li><b>Opening prayer</b>: the leader prays.</li>
+  <li><b>Read</b>: the leader reads the main NLT chapter (or plays the audio), plus one short Jesus-connection verse.</li>
+  <li><b>Understand</b>: the story in plain words, who/where/when, who wrote the book, a map, the timeline and one real fact.</li>
+  <li><b>Discuss</b>: one question per age. Chibii points and says, Achii says what happened, Kuya and parents talk about why it matters.</li>
+  <li><b>Takeaways</b>: everyone except the leader shares one thing they learned. The leader sums up the big idea. It's saved to the family journal.</li>
+  <li><b>Live it</b>: tomorrow's family mission.</li>
+  <li><b>Memory verse</b>: Achii runs the hide-a-word game.</li>
+  <li><b>Closing prayer</b>: one sentence each, Chibii's Amen, stamp the passport.</li>
+  <li><b>Saturdays</b> add a family quiz on the week.</li></ol></details>
+ <button class="btn w" id="startBtn" style="min-height:64px;font-size:1.15rem">${ICON.play} Start tonight's journey · led by ${esc(crew(L).name)}</button>
+ <div class="card">
+  <h3>Tonight's reading</h3>
+  ${readBlock(d)}
+ </div>`;
+ document.querySelectorAll("[data-lead]").forEach(b=>b.onclick=()=>{S.leader[d.n]=b.dataset.lead;save();renderTonight()});
+ $("#startBtn").onclick=()=>openFlow();
+}
+
+/* ================= GUIDED SESSION ================= */
+let step=0, share=null, quiz=null, lift={n:0,arrived:false,seen:{}}; const castSeed={};
+const sharersFor=d=>S.crew.map(c=>c.id).filter(id=>id!==leaderOf(d));
+function J(d){return S.journal[d.n]||(S.journal[d.n]={leader:leaderOf(d),entries:{},big:"",wonder:null})}
+const BOOKS={
+ "Genesis":["Moses (traditional)","c. 1440–1400 BC by the traditional view; many scholars date its final form later"],
+ "1 Samuel":["Unknown. Jewish tradition credits Samuel, with Nathan and Gad finishing it","Written during Israel's kingdom period, after Samuel died"],
+ "Isaiah":["The prophet Isaiah","c. 740–680 BC. Many critical scholars assign chapters 40–66 to later writers; evangelicals hold to Isaiah"],
+ "Micah":["The prophet Micah of Moresheth","Late 700s BC"],
+ "Malachi":["Malachi (the name means “my messenger”)","c. 430 BC"],
+ "John":["The apostle John (traditional)","c. AD 85–95 by many evangelical scholars; others say around AD 100"],
+ "Matthew":["Matthew (also called Levi), a former tax collector and one of the twelve apostles (traditional)","Many evangelical scholars date it to the AD 50s–60s; many others say after AD 70"],
+ "Ruth":["Unknown. Jewish tradition credits Samuel","Set in the time of the judges; written in or after King David's time, since it ends with David's family line"],
+ "Luke":["Luke, the doctor and Paul's travel companion","Early 60s AD by many evangelical scholars; around AD 80 by others"]};
+const PIN={15:"nazareth",16:"judea",19:"bethlehem",20:"bethlehem",21:"jerusalem",3:"bethlehem",4:"jerusalem",5:"galilee",6:"judah",7:"bethlehem",8:"jerusalem",9:"jerusalem",11:"jerusalem",12:"judea",13:"nazareth",14:"judea"};
+const MAPNOTE={17:"Jesus' family tree covers about 2,000 years, from Abraham to Joseph.",18:"Caesar's order came from Rome, far to the west across the Mediterranean Sea.",19:"Joseph and Mary walked south from Nazareth to Bethlehem.",21:"Herod ruled from Jerusalem. His hilltop fortress Herodium was near Bethlehem.",1:"Exact place unknown. Genesis 2 names the Tigris and Euphrates rivers, in today's Iraq.",2:"Haran is far to the north-east (in today's Turkey). Abram walked south into Canaan; Genesis 12:6 says he stopped at Shechem.",10:"Before creation, so no map tonight. Tonight's big idea: the Word came to live with us."};
+function mapSVG(n){const P={jerusalem:[118,196,"Jerusalem"],bethlehem:[114,212,"Bethlehem"],nazareth:[108,86,"Nazareth"],galilee:[124,70,"Galilee"],judah:[100,226,"Judah"],judea:[96,218,"Hill country of Judea"],shechem:[110,142,"Shechem"]};
+ const k=n===2?"shechem":PIN[n];
+ const pin=k?P[k]:null;
+ return `<svg viewBox="0 0 220 300" role="img" aria-label="Map of the land of Israel" style="width:100%;max-width:300px;display:block;margin:0 auto">
+ <rect width="220" height="300" rx="14" fill="var(--card2)"/>
+ <path d="M0 0 H62 Q52 60 58 110 Q64 170 70 230 Q74 270 80 300 H0Z" fill="#9fc3e0" opacity=".55"/>
+ <text x="12" y="150" font-size="10" fill="var(--muted)" font-family="Nunito" transform="rotate(-80 22 150)">Mediterranean Sea</text>
+ <ellipse cx="132" cy="80" rx="9" ry="13" fill="#9fc3e0"/><path d="M133 93 Q128 130 138 160 Q142 185 140 200" stroke="#7fb0d8" stroke-width="3" fill="none"/>
+ <ellipse cx="142" cy="222" rx="8" ry="22" fill="#9fc3e0"/>
+ <text x="148" y="140" font-size="9" fill="var(--muted)" font-family="Nunito">Jordan River</text><text x="152" y="226" font-size="9" fill="var(--muted)" font-family="Nunito">Dead Sea</text>
+ <text x="146" y="80" font-size="9" fill="var(--muted)" font-family="Nunito">Sea of Galilee</text>
+ ${Object.entries(P).filter(([x])=>["jerusalem","bethlehem","nazareth"].includes(x)&&x!==k).map(([,v])=>`<circle cx="${v[0]}" cy="${v[1]}" r="3" fill="var(--muted)"/><text x="${v[0]-6}" y="${v[1]+3}" font-size="9" text-anchor="end" fill="var(--muted)" font-family="Nunito">${v[2]}</text>`).join("")}
+ ${pin?`<circle cx="${pin[0]}" cy="${pin[1]}" r="12" fill="var(--terra)" opacity=".25"/><circle cx="${pin[0]}" cy="${pin[1]}" r="6" fill="var(--terra)"/><text x="${pin[0]-12}" y="${pin[1]+4}" font-size="12" font-weight="800" text-anchor="end" fill="var(--terra)" font-family="Nunito">${pin[2]}</text>`:""}
+ ${n===19?`<path d="M108 86 Q140 150 114 212" stroke="var(--terra)" stroke-width="3" stroke-dasharray="6 5" fill="none"/>`:""}
+ ${n===2?`<path d="M200 20 L130 128" stroke="var(--terra)" stroke-width="3" stroke-dasharray="6 5" fill="none"/><text x="214" y="16" font-size="10" font-weight="800" text-anchor="end" fill="var(--terra)" font-family="Nunito">from Haran ↗</text>`:""}
+ </svg>`}
+function who(d){return hotInfo(d)[1][1].replace(/, The /g,", the ")}
+function weekDays(d){return DAYS.filter(x=>x.n<d.n&&x.n>=d.n-6)}
+const STEPS=[
+ {name:"Opening prayer",draw:d=>`
+   <p class="big"><b>${esc(crew(leaderOf(d)).name)}</b> opens in prayer. Everyone gets quiet first.</p>
+   <div class="verse" style="font-size:1.3rem"><i>Lord, open our eyes and our hearts as we read Your Word tonight. Help us understand it and live it. In Jesus' name, Amen.</i></div>
+   <p class="muted small" style="margin-top:10px">Use your own words if you like. One minute is enough.</p>`},
+ {name:"Read",draw:d=>`
+   <p class="big"><b>${esc(crew(leaderOf(d)).name)}</b> reads aloud, or tap Listen for the NLT audio. Everyone listens for one thing:</p>
+   ${S.crew.map(c=>`<div class="note" style="display:flex;gap:10px;align-items:center;margin:6px 0">${av(c.id,32)}<div><b>${esc(c.name)}</b>: ${esc(LISTEN[c.id]||"one thing that surprised you")}</div></div>`).join("")}
+   ${readBlock(d,true)}`},
+ {name:"Understand",draw:d=>{const m=d.readings[0],bk=m.label.replace(/\s\d+.*$/,""),B=BOOKS[bk];return `
+   <div class="eyebrow">In plain words</div><p class="scene" style="margin-top:4px">${esc(d.scene)}</p>
+   <div class="ctx">
+    <div><b>Who</b>${esc(who(d))}</div>
+    <div><b>Where</b>${esc(d.place)}</div>
+    <div><b>When</b>${esc(d.when)}</div>
+    <div><b>Era</b>${esc(d.era)}</div>
+    ${B?`<div style="grid-column:1/-1"><b>Who wrote ${esc(bk)}?</b>${esc(B[0])}. ${esc(B[1])}.</div>`:""}
+   </div>
+   <h3 style="margin:16px 0 6px">On the map</h3>${mapSVG(d.n)}${MAPNOTE[d.n]?`<p class="small muted" style="text-align:center">${esc(MAPNOTE[d.n])}</p>`:""}
+   ${timeline(d.era)}
+   <h3 style="margin:16px 0 6px">Real fact</h3>
+   <div class="fact ${/debate|caution/i.test(d.fact.t)?"deb":""}"><b>${esc(d.fact.t)}.</b> ${esc(d.fact.b)}</div>`}},
+ {name:"Discuss",draw:d=>{const c=(CAST[d.n]||[])[3];return `
+   <p class="big">One question for each age. Start with the youngest.</p>
+   <div class="role"><div style="display:flex;gap:10px;align-items:center">${av("chibii",40)}<h3>${esc(crew("chibii").name)}: point &amp; say</h3></div>
+    <p style="margin:8px 0 0">${esc(d.jian)}</p>${c?`<p class="small muted" style="margin:6px 0 0">Ask: "Can you show me ${esc(/^The /.test(c[0])?c[0].toLowerCase():"the "+c[0].toLowerCase())}?" Then: "${esc(c[1])}"</p>`:""}</div>
+   <div class="role"><div style="display:flex;gap:10px;align-items:center">${av("achii",40)}<h3>${esc(crew("achii").name)}: what happened?</h3></div><p class="big" style="margin:8px 0 0">${esc(d.wonder[0])}</p></div>
+   <div class="role"><div style="display:flex;gap:10px;align-items:center">${av("kuya",40)}<span style="margin-left:-18px">${av("dad",40)}</span><span style="margin-left:-18px">${av("mom",40)}</span><h3>${esc(crew("kuya").name)} &amp; parents: why does it matter?</h3></div>
+    <p class="big" style="margin:8px 0 0">${esc(d.wonder[2])}</p><p class="small muted" style="margin:6px 0 0">Bonus: ${esc(d.wonder[1])}</p></div>
+   <p class="muted small">"I'm not sure" is a great answer. Parents, share your own honest thoughts too.</p>`}},
+ {name:"Takeaways",draw:d=>drawShare(d)},
+ {name:"Family quiz",sat:true,draw:d=>drawQuiz(d)},
+ {name:"Live it",draw:d=>`
+   <p class="big">Tomorrow's mission for the whole family:</p>
+   <div class="verse" style="font-size:1.35rem">${esc(d.mission)}</div>
+   <p class="muted small" style="margin-top:10px">Tomorrow night, start by asking: "Who did the mission?"</p>`},
+ {name:"Memory verse",draw:d=>`
+   <p class="muted">${esc(crew("achii").name)} runs it: read it 3 times together, then tap words to hide them and say it again.</p>
+   <div class="verse" id="verse">${d.verse.text.split(" ").map((w,i)=>`<span class="w" data-w="${i}">${esc(w)}</span>`).join(" ")}</div>
+   <div class="ref">${esc(d.verse.ref)}</div>
+   <div class="row" style="margin-top:12px"><button class="btn g" id="hideOne">Hide a word</button><button class="btn g" id="showAll">Show all</button></div>`},
+ {name:"Closing prayer",draw:d=>`
+   <p class="big">Everyone prays one sentence. ${esc(crew("chibii").name)} says the big <b>Amen</b>.</p>
+   <div class="verse" style="font-size:1.25rem"><i>${esc(d.prayer)}</i></div>
+   ${clipURL?`<button class="btn l w" id="chibiiAmen" style="margin-top:12px">Play Chibii&#39;s Amen</button>`:""}
+   <button class="btn w" id="stampBtn" style="margin-top:16px;min-height:64px;font-size:1.15rem">${S.stamps[d.n]?"Passport stamped ✓":"Stamp our family passport"}</button>`}
+];
+const stepsFor=d=>STEPS.filter(s=>!s.sat||d.wk==="Sat");
+function drawShare(d){
+ const list=sharersFor(d),j=J(d);
+ if(!share||share.n!==d.n) share={n:d.n,i:0,card:null};
+ if(share.i>=list.length) return `
+   <p class="big">Everyone shared. ${esc(crew(leaderOf(d)).name)}, sum it up:</p>
+   <h2 style="margin:8px 0">What's tonight's ONE big idea?</h2>
+   <textarea id="bigIdea" placeholder="Type it here, or just say it out loud">${esc(j.big)}</textarea>
+   <div class="row" style="margin-top:10px"><button class="btn g" id="againShare">Go around again</button></div>`;
+ const id=list[share.i],c=crew(id),e=j.entries[id]||{},isB=id==="chibii";
+ return `
+  <div class="stick">${list.map((x,k)=>`<span class="chip ${k<share.i?"done":k===share.i?"now":""}">${esc(crew(x).name)}</span>`).join("")}</div>
+  <div class="sharer">${av(id,64)}<div><div class="muted small">Your turn to share</div><h2>${esc(c.name)}</h2></div></div>
+  ${isB?`<p class="big">How did the story make you feel? Tap a face!</p>
+   <div class="stickers">${STICKERS.map(s=>`<button data-stk="${s}" class="${e.text===s?"on":""}">${s}</button>`).join("")}</div>`:`
+   <p class="big" style="margin:4px 0 8px">What is <b>one thing</b> you learned or will remember from tonight?</p>
+   <div class="pcard"><div class="f" id="pcard" style="min-height:70px;font-size:1.15rem">${e.prompt?esc(e.prompt):"Stuck? Tap for a hint"}</div></div>
+   <div class="row"><button class="btn g" id="drawCard">Give me a hint</button></div>
+   <p class="muted small" style="margin-top:10px">Say it out loud. Typing it is optional; it saves to the family journal.</p>
+   <textarea id="takeText" placeholder="${esc(c.name)}'s takeaway…">${esc(e.text||"")}</textarea>`}
+  <button class="btn w" id="passStick" style="margin-top:14px;min-height:58px">Next person →</button>`;
+}
+function drawQuiz(d){
+ if(!quiz||quiz.n!==d.n){
+  const pl=[...new Set(DAYS.map(x=>x.place))].filter(p=>p!==d.place);
+  const bk=[...new Set(DAYS.flatMap(x=>x.readings.map(r=>r.label.replace(/\s\d+.*$/,""))))];
+  const myB=d.readings[0].label.replace(/\s\d+.*$/,"");const ob=bk.filter(b=>b!==myB);
+  const pick=(arr,seed,n)=>{const a=[...arr];const o=[];for(let i=0;i<n&&a.length;i++)o.push(a.splice(rnd(a.length,seed+i),1)[0]);return o};
+  const mix=(opts,seed)=>{const a=[...opts];for(let i=a.length-1;i>0;i--){const j=rnd(i+1,seed*7+i);[a[i],a[j]]=[a[j],a[i]]}return a};
+  const wk=weekDays(d).length?weekDays(d):[d];
+  quiz={n:d.n,q:0,score:0,left:20,ans:null,qs:wk.slice(-4).map((x,i)=>i%2?{q:`Which book was the main reading for "${x.title}"?`,a:x.readings[0].label.replace(/\s\d+.*$/,""),o:mix([x.readings[0].label.replace(/\s\d+.*$/,""),...pick(bk.filter(b=>b!==x.readings[0].label.replace(/\s\d+.*$/,"")),x.n,2)],x.n)}:{q:`Where did "${x.title}" happen?`,a:x.place,o:mix([x.place,...pick([...new Set(DAYS.map(y=>y.place))].filter(p=>p!==x.place),x.n,2)],x.n)}).concat([{q:"Which memory verse is this from? \u201c"+d.verse.text.split(" ").slice(0,6).join(" ")+"\u2026\u201d",a:d.verse.ref,o:mix([d.verse.ref,...pick(DAYS.filter(y=>y.n!==d.n).map(y=>y.verse.ref),d.n,2)],d.n+9)}])};
+ }
+ const z=quiz;
+ const head=`<p class="big">Saturday review: one team against the clock. Agree on each answer together.</p>`;
+ if(z.q>=z.qs.length) return head+`<div class="note big">We beat the clock on <b>${z.score} of ${z.qs.length}</b>! ${z.score===z.qs.length?"Perfect crew!":"Great teamwork."}</div><button class="btn g" id="quizAgain">Play again</button>`;
+ const Q=z.qs[z.q];
+ return head+`<div class="clock"><b id="clk" style="width:${z.left/20*100}%"></b></div>
+  <p class="big"><b>${z.q+1}.</b> ${esc(Q.q)}</p>
+  <div class="opts">${Q.o.map(o=>`<button class="opt ${z.ans==null?"":o===Q.a?"ok":o===z.ans?"no":""}" data-opt="${esc(o)}">${esc(o)}</button>`).join("")}</div>
+  ${z.ans!=null?`<button class="btn l" id="quizNext">${z.q+1<z.qs.length?"Next question":"See our score"}</button>`:`<button class="btn g" id="quizGo">${z.timer?"Clock running…":"Start the clock"}</button>`}`;
+}
+function openFlow(){step=0;share=null;quiz=null;lift={n:CUR.n,arrived:false,seen:{}};$("#flow").classList.add("on");document.body.style.overflow="hidden";drawFlow()}
+function closeFlow(){try{speechSynthesis.cancel()}catch(e){}$("#flow").classList.remove("on");document.body.style.overflow="";stopQuiz();save();renderAll()}
+function drawFlow(){
+ const d=CUR,L=leaderOf(d);
+ const ST=stepsFor(d);$("#dots").innerHTML=ST.map((s,i)=>`<i class="${i<step?"d":i===step?"c":""}"></i>`).join("");
+ $("#fin").innerHTML=`<div class="lead">${av(L,28)} Led by ${esc(crew(L).name)} · Step ${step+1} of ${ST.length}</div><h2 class="stepname">${ST[step].name}</h2>`+ST[step].draw(d);
+ $("#fBack").style.visibility=step?"visible":"hidden";
+ $("#fNext").textContent=step===ST.length-1?"Finish":"Next";
+ bindFlow(d); $(".fbody").scrollTop=0;
+}
+function bindFlow(d){
+ const j=J(d),q=s=>$("#fin").querySelector(s);
+ q("#liftBtn")&&(q("#liftBtn").onclick=()=>liftOff(d));
+ q("#again")&&(q("#again").onclick=()=>speak([d.scene]));
+ q("#kid")&&(q("#kid").onclick=()=>speak([d.jian],true));
+ q("#chibiiAmen")&&(q("#chibiiAmen").onclick=playClip);
+ q("#chibiiClip")&&(q("#chibiiClip").onclick=playClip);
+ q("#hush")&&(q("#hush").onclick=()=>{try{speechSynthesis.cancel()}catch(e){}});
+ q("#relaunch")&&(q("#relaunch").onclick=()=>liftOff(d));
+ $("#fin").querySelectorAll("[data-hot]").forEach(b=>b.onclick=()=>{const k=+b.dataset.hot;lift.seen[k]=1;b.classList.add("seen");const H=hotInfo(d)[k];const p=q("#hotpop");p.innerHTML=`<b>${esc(H[0])}</b><br>${esc(H[1])}`;p.style.display="block";sfx("bell")});
+ q("#shuffle")&&(q("#shuffle").onclick=()=>{castSeed[d.n]=(castSeed[d.n]||0)+1;sfx("drum");drawFlow()});
+ q("#narr")&&(q("#narr").onclick=()=>speak([d.scene]));
+ $("#fin").querySelectorAll("[data-snd]").forEach(b=>b.onclick=()=>sfx(b.dataset.snd));
+ // share
+ if(q("#drawCard")) q("#drawCard").onclick=()=>{const id=sharersFor(d)[share.i];const p=PROMPTS[Math.floor(Math.random()*PROMPTS.length)];j.entries[id]=Object.assign(j.entries[id]||{},{prompt:p});const f=q("#pcard");f.classList.remove("flip");void f.offsetWidth;f.classList.add("flip");setTimeout(()=>f.textContent=p,250);save()};
+ if(q("#takeText")) q("#takeText").oninput=e=>{const id=sharersFor(d)[share.i];j.entries[id]=Object.assign(j.entries[id]||{},{text:e.target.value});save()};
+ $("#fin").querySelectorAll("[data-stk]").forEach(b=>b.onclick=()=>{j.entries.chibii={prompt:"Feeling",text:b.dataset.stk};save();sfx("bell");drawFlow()});
+ if(q("#passStick")) q("#passStick").onclick=()=>{share.i++;sfx("drum");drawFlow()};
+ if(q("#bigIdea")) q("#bigIdea").oninput=e=>{j.big=e.target.value;save()};
+ if(q("#againShare")) q("#againShare").onclick=()=>{share.i=0;drawFlow()};
+ // quiz
+ if(q("#quizGo")&&!quiz.timer) q("#quizGo").onclick=()=>{quiz.timer=setInterval(()=>{quiz.left--;const c=$("#clk");if(c)c.style.width=Math.max(0,quiz.left/20*100)+"%";if(quiz.left<=0){stopQuiz();quiz.ans="";drawFlow()}},1000);drawFlow()};
+ $("#fin").querySelectorAll("[data-opt]").forEach(b=>b.onclick=()=>{if(quiz.ans!=null)return;stopQuiz();quiz.ans=b.dataset.opt;if(quiz.ans===quiz.qs[quiz.q].a){quiz.score++;sfx("bell")}else sfx("drum");drawFlow()});
+ if(q("#quizNext")) q("#quizNext").onclick=()=>{quiz.q++;quiz.ans=null;quiz.left=20;drawFlow()};
+ if(q("#quizAgain")) q("#quizAgain").onclick=()=>{quiz=null;drawFlow()};
+ // wonder
+ $("#fin").querySelectorAll("[data-wq]").forEach(b=>b.onclick=()=>{j.wonder=+b.dataset.wq;save();drawFlow()});
+ // verse
+ $("#fin").querySelectorAll(".verse .w").forEach(w=>w.onclick=()=>w.classList.toggle("h"));
+ if(q("#hideOne")) q("#hideOne").onclick=()=>{const ws=[...$("#fin").querySelectorAll(".verse .w:not(.h)")];ws.length&&ws[Math.floor(Math.random()*ws.length)].classList.add("h")};
+ if(q("#showAll")) q("#showAll").onclick=()=>$("#fin").querySelectorAll(".verse .w").forEach(w=>w.classList.remove("h"));
+ if(q("#stampBtn")) q("#stampBtn").onclick=()=>{S.stamps[d.n]=S.stamps[d.n]||new Date().toISOString();j.leader=leaderOf(d);save();sfx("horn");portal("Stamped: "+d.place,"✓");drawFlow()};
+}
+function stopQuiz(){if(quiz&&quiz.timer){clearInterval(quiz.timer);quiz.timer=null}}
+$("#fNext").onclick=()=>{stopQuiz();if(step<stepsFor(CUR).length-1){step++;drawFlow()}else{closeFlow();go("journal")}};
+$("#fBack").onclick=()=>{stopQuiz();if(step>0){step--;drawFlow()}};
+$("#closeFlow").onclick=closeFlow;
+
+/* ================= LIFT-OFF + SCENES + VOICE ================= */
+const FEM=/^(Eve|Sarai|Elizabeth|Mary)$/,MAL=/^(Adam|Abram|Samuel|David|Jesse|King Ahaz|Isaiah|Micah|King Herod|Philip|Malachi|Zechariah|Joseph|John the writer|Ethiopian official|Assyrian soldier)$/;
+const GEN={dad:"m",kuya:"m",mom:"f",achii:"f"};
+function castFor(d){const base=CAST[d.n]||[["Narrator helper","Help tell the story"],["Main character","Act out the main part"],["Crowd","React with big faces"],["Sound crew","Make the sounds"]];
+ const L=leaderOf(d),free=["dad","mom","kuya","achii"].filter(x=>x!==L),sh=castSeed[d.n]||0,first=base.slice(0,3);
+ const roles=first.map((_,i)=>first[(i+sh)%3]),out=[];
+ for(const r of roles){const g=FEM.test(r[0])?"f":MAL.test(r[0])?"m":"";let k=g?free.findIndex(id=>GEN[id]===g):-1;if(k<0)k=0;out.push([free.splice(k,1)[0],r[0],r[1]])}
+ out.sort((a,b)=>["dad","mom","kuya","achii"].indexOf(a[0])-["dad","mom","kuya","achii"].indexOf(b[0]));
+ return out.concat([["chibii",base[3][0],base[3][1]]]);}
+function hotInfo(d){const names=(CAST[d.n]||[]).map(c=>c[0]).filter(x=>!/voice|sheep|lamb|star|smoke|trumpet|light|dove|wolf|stump|shoot|darkness/i.test(x));
+ return [["Where & when",d.place+" · "+d.when+" · Era: "+d.era],["Who's here",(names.length?names.join(", "):"Look closely at the story")+"."],["Secret fact",d.fact.b]]}
+const HOTS={garden:[[22,30],[44,70],[86,34]],desert:[[75,22],[22,62],[62,82]],village:[[86,24],[44,48],[14,78]],city:[[30,45],[50,74],[86,72]],
+ light:[[62,20],[18,66],[78,74]],stump:[[62,34],[40,74],[86,74]],temple:[[64,74],[60,32],[14,44]],cosmos:[[64,44],[16,32],[82,78]],house:[[66,46],[40,84],[88,48]]};
+function stars(n,seed,maxY){let s="";for(let i=0;i<n;i++){const x=rnd(400,seed+i*3),y=rnd(maxY,seed+i*7+1),r=(rnd(3,seed+i)+2)/3;s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity="${.4+rnd(6,i)/10}"/>`}return s}
+function sceneSVG(type,n){
+ const G=(id,a,b)=>`<linearGradient id="${id}${n}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+ const sky={garden:["#7cc4ea","#fdebc4"],desert:["#0b1838","#3a3f78"],village:["#2a2f66","#f0a35a"],city:["#8fc9ea","#f8e6c2"],light:["#060a1c","#1d2348"],stump:["#a9d8ef","#f7ecd0"],temple:["#3a1d0e","#a8632e"],cosmos:["#02030c","#14123a"],house:["#3b356e","#f3a866"]}[type];
+ let b=`<svg viewBox="0 0 400 240" role="img" aria-label="Illustrated scene"><defs>${G("sk",sky[0],sky[1])}<radialGradient id="glow${n}"><stop offset="0" stop-color="#fff7cf"/><stop offset=".4" stop-color="#ffd76a" stop-opacity=".8"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></radialGradient></defs><rect width="400" height="240" fill="url(#sk${n})"/>`;
+ const hills=(c1,c2)=>`<path d="M0 170 Q80 130 170 160 T400 150 V240 H0Z" fill="${c1}"/><path d="M0 200 Q120 170 230 195 T400 185 V240 H0Z" fill="${c2}"/>`;
+ const house=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="0" y="0" width="40" height="30" fill="${c}"/><rect x="-3" y="-4" width="46" height="5" fill="#8b6a45"/><rect x="15" y="12" width="10" height="18" fill="#3b2a1a"/><rect x="5" y="8" width="7" height="6" fill="#ffd98a"/></g>`;
+ const sheep=(x,y)=>`<g transform="translate(${x} ${y})"><ellipse cx="0" cy="0" rx="12" ry="8" fill="#fbf7ee"/><circle cx="11" cy="-3" r="5" fill="#3b3226"/><path d="M-6 6v6M6 6v6" stroke="#3b3226" stroke-width="2"/></g>`;
+ if(type==="garden") b+=`<circle cx="330" cy="48" r="26" fill="#fff3b0"/>${hills("#7fb069","#4e8b4a")}<rect x="108" y="95" width="18" height="90" rx="6" fill="#6b4423"/><circle cx="117" cy="85" r="50" fill="#3f7d3a"/><circle cx="85" cy="100" r="30" fill="#4b9145"/><circle cx="150" cy="100" r="32" fill="#4b9145"/>${[[95,80],[130,70],[150,105],[100,112],[120,98]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="6" fill="#d33b2c"/>`).join("")}<path d="M126 185 q20 -15 0 -30 q-20 -15 5 -30" stroke="#2f6b2a" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="133" cy="124" r="5" fill="#2f6b2a"/>${[[260,200],[300,190],[340,205]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="#f6c3d0"/>`).join("")}`;
+ if(type==="desert") b+=stars(60,n,140)+`<circle cx="300" cy="50" r="7" fill="#fff"/><path d="M0 175 Q100 150 200 172 T400 165 V240 H0Z" fill="#a9824f"/><path d="M0 205 Q150 185 260 205 T400 200 V240 H0Z" fill="#c69a5c"/><path d="M80 175 L112 135 L144 175Z" fill="#6b4a2b"/><path d="M112 135 L144 175 H120Z" fill="#4e341e"/><path d="M150 230 Q230 205 270 190 T380 170" stroke="#e8cfa0" stroke-width="6" fill="none" stroke-dasharray="2 10" stroke-linecap="round"/>${sheep(230,205)}${sheep(258,212)}<g fill="#2a1d12"><circle cx="205" cy="178" r="6"/><rect x="200" y="184" width="10" height="20" rx="3"/></g>`;
+ if(type==="village") b+=stars(25,n,90)+`<circle cx="312" cy="40" r="22" fill="url(#glow${n})"/><circle cx="312" cy="40" r="5" fill="#fff"/>${hills("#5b5a3c","#3f4a2b")}${house(150,130,1.1,"#d9b98a")}${house(205,140,0.9,"#cfae7e")}${house(110,150,0.8,"#e0c497")}${sheep(70,200)}${sheep(100,210)}${sheep(60,215)}`;
+ if(type==="city") b+=`<circle cx="70" cy="45" r="22" fill="#fff3b0"/>${hills("#d8c08e","#bfa36b")}<rect x="60" y="85" width="280" height="100" fill="#e3cf9f"/>${Array.from({length:14},(_,i)=>`<rect x="${60+i*20}" y="75" width="12" height="12" fill="#e3cf9f"/>`).join("")}<rect x="60" y="85" width="280" height="6" fill="#c9b27f"/><path d="M180 185 V140 Q200 118 220 140 V185Z" fill="#5a3d22"/><rect x="40" y="70" width="40" height="115" fill="#d8c290"/><rect x="320" y="70" width="40" height="115" fill="#d8c290"/><g transform="translate(290 190)"><rect x="0" y="0" width="80" height="34" rx="4" fill="#f5e7c4"/><rect x="-8" y="-4" width="12" height="42" rx="6" fill="#a8763d"/><rect x="76" y="-4" width="12" height="42" rx="6" fill="#a8763d"/><path d="M10 10h60M10 18h50M10 26h55" stroke="#8a6a3a" stroke-width="2"/></g>`;
+ if(type==="light") b+=stars(40,n,110)+`<circle cx="200" cy="72" r="110" fill="url(#glow${n})"/><circle cx="200" cy="72" r="16" fill="#fffbe6"/>${Array.from({length:12},(_,i)=>{const a=i*Math.PI/6;return `<path d="M${200+Math.cos(a)*24} ${72+Math.sin(a)*24} L${200+Math.cos(a)*70} ${72+Math.sin(a)*70}" stroke="#ffe9a0" stroke-width="3" opacity=".7"/>`}).join("")}${hills("#1f2a3d","#141c2b")}${[255,272,289,306].map((x,i)=>`<g fill="#0b0f18"><circle cx="${x}" cy="${186-i%2*4}" r="6"/><rect x="${x-5}" y="${192-i%2*4}" width="10" height="20" rx="3"/></g>`).join("")}`;
+ if(type==="stump") b+=`<circle cx="330" cy="45" r="22" fill="#fff3b0"/>${hills("#93bf6e","#6aa152")}<path d="M165 200 L172 150 H228 L235 200Z" fill="#7a5230"/><ellipse cx="200" cy="150" rx="28" ry="8" fill="#c79a62"/><ellipse cx="200" cy="150" rx="16" ry="4" fill="none" stroke="#9c6f3e" stroke-width="2"/><path d="M200 148 Q195 120 205 96" stroke="#3f8f3a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M203 112 q18 -10 24 4 q-14 6 -24 -4Z M200 124 q-18 -8 -24 6 q14 4 24 -6Z M205 98 q8 -14 18 -6 q-8 10 -18 6Z" fill="#59b04f"/><g transform="translate(305 205)"><ellipse cx="0" cy="0" rx="18" ry="9" fill="#8a8f99"/><path d="M14 -6 l10 -8 l2 10Z" fill="#8a8f99"/></g>${sheep(345,210)}`;
+ if(type==="temple") b+=`<rect x="0" y="190" width="400" height="50" fill="#5a2f14"/>${[30,90,290,350].map(x=>`<rect x="${x-12}" y="40" width="24" height="150" fill="#c99a5b"/><rect x="${x-16}" y="34" width="32" height="10" fill="#e0b878"/>`).join("")}<rect x="160" y="150" width="80" height="45" fill="#d4a24c"/><rect x="155" y="145" width="90" height="8" fill="#f0c66a"/><path d="M185 145 q-15 -25 5 -45 q20 -20 0 -45 M210 145 q15 -30 -5 -55 q-15 -20 5 -40" stroke="#f3e6d0" stroke-width="5" fill="none" opacity=".75" stroke-linecap="round"/><circle cx="200" cy="140" r="40" fill="url(#glow${n})" opacity=".7"/><path d="M60 120 v-30 M48 98 h24" stroke="#f0c66a" stroke-width="4"/>${[48,60,72].map(x=>`<circle cx="${x}" cy="86" r="4" fill="#ffd76a"/>`).join("")}`;
+ if(type==="cosmos") b+=stars(120,n,240)+`<circle cx="90" cy="70" r="80" fill="#5b3fa0" opacity=".25"/><circle cx="320" cy="180" r="90" fill="#2f5fa0" opacity=".25"/><circle cx="200" cy="120" r="120" fill="url(#glow${n})"/><circle cx="200" cy="120" r="20" fill="#fffbe6"/>${Array.from({length:16},(_,i)=>{const a=i*Math.PI/8;return `<path d="M${200+Math.cos(a)*28} ${120+Math.sin(a)*28} L${200+Math.cos(a)*(i%2?60:95)} ${120+Math.sin(a)*(i%2?60:95)}" stroke="#ffeeb0" stroke-width="2.5" opacity=".7"/>`}).join("")}`;
+ if(type==="house") b+=stars(15,n,70)+hills("#6b6a45","#4c5a32")+`<rect x="150" y="110" width="120" height="85" fill="#d8bb8c"/><rect x="144" y="104" width="132" height="9" fill="#8b6a45"/><rect x="170" y="150" width="24" height="45" fill="#4a321c"/><rect x="220" y="128" width="26" height="22" fill="#ffd98a"/><path d="M233 128v22M220 139h26" stroke="#8b6a45" stroke-width="2"/><rect x="322" y="140" width="10" height="55" fill="#6b4a2b"/><circle cx="327" cy="130" r="26" fill="#6f8a4a"/><circle cx="310" cy="142" r="16" fill="#7f9a55"/><circle cx="345" cy="142" r="16" fill="#7f9a55"/>`;
+ return b+"</svg>"}
+function drawLift(d){const type=SCENE[d.n]||"village";
+ if(!lift.arrived||lift.n!==d.n) return `
+  <p class="big">Lights low, crew. Tap <b>Lift off</b> to land in tonight's scene.</p>
+  <div class="note"><b>What happens:</b> a short arrival title, then a picture of <b>${esc(d.place)}</b>. <b>${esc(crew(leaderOf(d)).name)}</b> reads the story out loud (your real voice beats any robot). Then the kids tap the 3 glowing spots.</div>
+  <button class="btn w" id="liftBtn" style="min-height:72px;font-size:1.3rem">${ICON.play} Lift off!</button>
+  `;
+ return `<div class="scenebox">${sceneSVG(type,d.n)}<div class="cap"><span>${esc(d.place)}</span><span>${esc(d.when)}</span></div>
+  ${(HOTS[type]||HOTS.village).map(([x,y],k)=>`<button class="hot ${lift.seen[k]?"seen":""}" style="left:${x}%;top:${y}%" data-hot="${k}" aria-label="${esc(hotInfo(d)[k][0])}">${k+1}</button>`).join("")}</div>
+  <div id="hotpop"></div>
+  <div class="note scene" style="margin-top:12px"><div class="eyebrow">${esc(crew(leaderOf(d)).name)} reads aloud</div>${esc(d.scene)}</div>
+  <p class="muted small" style="margin-top:10px">Kids: tap the glowing spots 1, 2, 3. ${Object.keys(lift.seen).length}/3 found.</p>
+  <div class="row"><button class="btn g" id="again">${ICON.ear} Robot narrator</button><button class="btn g" id="kid">Chibii version (kid voice)</button>${clipURL?`<button class="btn g" id="chibiiClip">Chibii&#39;s real voice</button>`:""}<button class="btn g" id="hush">Stop voice</button></div>
+  <button class="btn g w" id="relaunch" style="margin-top:10px">Replay arrival</button>`}
+function voice(){try{const v=speechSynthesis.getVoices();return v.find(x=>/en-(US|GB|AU)/.test(x.lang)&&/Samantha|Daniel|Karen|Google|Natural|Aria|Jenny/i.test(x.name))||v.find(x=>/^en/.test(x.lang))}catch(e){return null}}
+function kidVoice(){try{const v=speechSynthesis.getVoices().filter(x=>/^en/.test(x.lang));return v.find(x=>/Junior|Kid|Child/i.test(x.name))||v.find(x=>/Samantha|Karen|Tessa|Moira|Zira|Jenny|Aria|Female/i.test(x.name))||v[0]}catch(e){return null}}
+function speak(lines,kid){try{speechSynthesis.cancel();const v=kid?kidVoice():voice();lines.forEach(t=>{const u=new SpeechSynthesisUtterance(String(t).replace(/\p{Extended_Pictographic}|️/gu,"").replace(/[–—]/g,", "));if(v)u.voice=v;u.rate=kid?.82:.92;u.pitch=kid?2:1.02;speechSynthesis.speak(u)})}catch(e){toast("Voice isn't available on this device")}}
+/* Chibii's real voice: one audio clip saved in this device's IndexedDB */
+function vdb(){return new Promise((ok,no)=>{try{const r=indexedDB.open("kubo-voice",1);r.onupgradeneeded=()=>r.result.createObjectStore("clips");r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}})}
+async function saveClip(file){const db=await vdb();return new Promise((ok,no)=>{const tx=db.transaction("clips","readwrite");tx.objectStore("clips").put(file,"chibii");tx.oncomplete=ok;tx.onerror=()=>no(tx.error)})}
+async function getClip(){try{const db=await vdb();return await new Promise(ok=>{const g=db.transaction("clips").objectStore("clips").get("chibii");g.onsuccess=()=>ok(g.result||null);g.onerror=()=>ok(null)})}catch(e){return null}}
+let clipURL=null;getClip().then(b=>{if(b){clipURL=URL.createObjectURL(b);try{renderGuide()}catch(e){}}});
+function playClip(){if(!clipURL){toast("Add Chibii's voice in the Guide tab first");return}try{try{speechSynthesis.cancel()}catch(e){}new Audio(clipURL).play().catch(()=>toast("Tap again to play"))}catch(e){toast("Can't play audio here")}}
+function liftOff(d){
+ const el=$("#lift"),lt=$("#liftText");
+ try{speechSynthesis.cancel()}catch(e){}
+ el.classList.add("on");el.classList.remove("show");void el.offsetWidth;el.classList.add("show");
+ lt.innerHTML=`<div class="l1">The Flying Kubo is landing in</div><div class="l2">${esc(d.place)}</div><div class="bar"></div><div class="l3">${esc(d.when)} · ${esc(d.era)}</div>`;
+ sfx("wind");
+ clearTimeout(liftOff.t);liftOff.t=setTimeout(()=>{el.classList.remove("on","show");lift={n:d.n,arrived:true,seen:{}};sfx("bell");drawFlow();
+  if(S.autoVoice)speak([d.scene])},4200);
+}
+try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
+
+/* ================= PORTAL + SOUND ================= */
+function portal(text,mark){const p=$("#portal"),c=$("#pc");$("#pt").textContent=text;p.classList.add("on");
+ if(mark){c.textContent=mark;setTimeout(()=>p.classList.remove("on"),1300);return}
+ let n=3;c.textContent=n;sfx("drum");const t=setInterval(()=>{n--;if(n>0){c.textContent=n;sfx("drum")}else{clearInterval(t);c.textContent="Go!";sfx("horn");setTimeout(()=>p.classList.remove("on"),900)}},900)}
+let AC=null;
+function sfx(kind){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const a=AC,t=a.currentTime,g=a.createGain();g.connect(a.destination);
+ if(kind==="wind"){const len=a.sampleRate*1.6,b=a.createBuffer(1,len,a.sampleRate),ch=b.getChannelData(0);for(let i=0;i<len;i++)ch[i]=Math.random()*2-1;
+  const s=a.createBufferSource();s.buffer=b;const f=a.createBiquadFilter();f.type="bandpass";f.Q.value=3;f.frequency.setValueAtTime(300,t);f.frequency.linearRampToValueAtTime(1200,t+.8);f.frequency.linearRampToValueAtTime(400,t+1.6);
+  s.connect(f);f.connect(g);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.5,t+.4);g.gain.linearRampToValueAtTime(0,t+1.6);s.start(t);s.stop(t+1.6)}
+ else if(kind==="bell"){[880,1320,1760].forEach((f,i)=>{const o=a.createOscillator(),gg=a.createGain();o.frequency.value=f;o.connect(gg);gg.connect(a.destination);gg.gain.setValueAtTime(.25/(i+1),t);gg.gain.exponentialRampToValueAtTime(.001,t+1.4);o.start(t);o.stop(t+1.4)})}
+ else if(kind==="drum"){const o=a.createOscillator();o.frequency.setValueAtTime(160,t);o.frequency.exponentialRampToValueAtTime(45,t+.35);o.connect(g);g.gain.setValueAtTime(.8,t);g.gain.exponentialRampToValueAtTime(.001,t+.4);o.start(t);o.stop(t+.4)}
+ else if(kind==="horn"){[392,523,659].forEach((f,i)=>{const o=a.createOscillator(),gg=a.createGain(),st=t+i*.16;o.type="sawtooth";o.frequency.value=f;const lp=a.createBiquadFilter();lp.type="lowpass";lp.frequency.value=1400;o.connect(lp);lp.connect(gg);gg.connect(a.destination);gg.gain.setValueAtTime(0,st);gg.gain.linearRampToValueAtTime(.18,st+.04);gg.gain.exponentialRampToValueAtTime(.001,st+(i===2?.7:.2));o.start(st);o.stop(st+.75)})}
+}catch(e){}}
+
+/* ================= JOURNEY ================= */
+function renderJourney(){const t=today();
+ $("#v-journey").innerHTML=`<div class="card"><h2>The December journey</h2><p class="muted">From the first promise to the Jordan River. Tap any open night to visit it.</p>${timeline(CUR.era)}</div>
+ <div class="card"><div class="days">${DAYS.map(d=>`<button class="day ${d.date===t?"today":""}" data-day="${d.n}"><b>DEC ${d.n} · ${d.wk}</b><span>${esc(d.title)}</span>${S.stamps[d.n]?`<span class="ok">✓ Stamped</span>`:""}</button>`).join("")}
+ ${COMING.map(([n,ti])=>`<div class="day lock"><b>DEC ${n}</b><span>${esc(ti)}</span><span class="small muted">Coming soon</span></div>`).join("")}</div></div>
+ <div class="card"><h3>Four legs of the trip</h3>
+  <p><b>Dec 1–9 · The Promises.</b> From Eden to the last prophet.</p><p><b>Dec 10–17 · Heaven Speaks.</b> Zechariah, Elizabeth, Mary, Joseph.</p>
+  <p><b>Dec 18–25 · The Road to Bethlehem.</b> Census, shepherds, angels, the birth.</p><p><b>Dec 26–31 · The Boy and the Mission.</b> Simeon, the wise men, Egypt, the temple, the Jordan.</p></div>`;
+ document.querySelectorAll("[data-day]").forEach(b=>b.onclick=()=>{CUR=DAYS.find(d=>d.n==b.dataset.day);renderAll();go("tonight")})}
+
+/* ================= JOURNAL ================= */
+function journalText(){return DAYS.filter(d=>S.journal[d.n]).map(d=>{const j=S.journal[d.n];
+ const lines=Object.entries(j.entries||{}).filter(([,e])=>e&&(e.text||e.prompt)).map(([id,e])=>`• ${crew(id).name}${e.prompt?` (${e.prompt})`:""}: ${e.text||"shared out loud"}`);
+ return `Dec ${d.n} · ${d.title} (led by ${crew(j.leader||leaderOf(d)).name})\n${j.big?"Big idea: "+j.big+"\n":""}${lines.join("\n")}`}).join("\n\n")}
+function renderJournal(){const has=DAYS.filter(d=>S.journal[d.n]);
+ $("#v-journal").innerHTML=`<div class="card"><h2>Family journal</h2><p class="muted">Takeaways from the sharing circle, night by night. Saved on this device.</p>
+ <button class="btn l" id="copyJ">Copy journal to share</button>
+ ${has.length?has.map(d=>{const j=S.journal[d.n];return `<div class="jday"><div class="eyebrow">Dec ${d.n} · led by ${esc(crew(j.leader||leaderOf(d)).name)}</div><h3>${esc(d.title)}</h3>
+  ${j.big?`<p><b>Big idea:</b> ${esc(j.big)}</p>`:""}
+  ${Object.entries(j.entries||{}).filter(([,e])=>e&&(e.text||e.prompt)).map(([id,e])=>`<p class="jline"><b>${esc(crew(id).name)}</b>${e.prompt?` <span class="muted small">· ${esc(e.prompt)}</span>`:""}<br>${esc(e.text||"Shared out loud")}</p>`).join("")}</div>`}).join(""):`<p class="note">No entries yet. They appear after your first sharing circle.</p>`}</div>`;
+ $("#copyJ").onclick=()=>{try{navigator.clipboard.writeText(journalText()||"No entries yet").then(()=>toast("Copied. Paste it in your family chat."))}catch(e){toast("Copy isn't allowed here")}}}
+
+/* ================= PASSPORT ================= */
+function stampSVG(d,got){const r=rnd(16,d.n)-8, col=got?["var(--terra)","var(--lapis)","var(--olive)"][d.n%3]:"var(--line)";
+ return `<svg viewBox="0 0 140 140" role="img" aria-label="${esc(d.place)}${got?" stamped":""}"><g transform="rotate(${got?r:0} 70 70)" fill="none" stroke="${col}" stroke-width="${got?3:2}" ${got?"":'stroke-dasharray="5 5"'}>
+ <circle cx="70" cy="70" r="62"/><circle cx="70" cy="70" r="46"/>
+ <defs><path id="arc${d.n}" d="M70 70m-54 0a54 54 0 1 1 108 0a54 54 0 1 1-108 0"/></defs>
+ <text font-family="Nunito" font-weight="800" font-size="11" fill="${col}" stroke="none" letter-spacing="1"><textPath href="#arc${d.n}" startOffset="2%">${esc(d.place.replace(/\s*\(.*\)/,'').toUpperCase().slice(0,24))} · DEC ${d.n} ·</textPath></text>
+ <text x="70" y="78" text-anchor="middle" font-family="Fraunces" font-weight="800" font-size="${got?30:26}" fill="${col}" stroke="none">${got?esc(d.stamp):d.n}</text></g></svg>`}
+function renderPassport(){const got=Object.keys(S.stamps).length,w=CUR.n<=7?1:CUR.n<=14?2:CUR.n<=21?3:4,lo=(w-1)*7+1,hi=w*7,wk=DAYS.filter(d=>S.stamps[d.n]&&d.n>=lo&&d.n<=hi).length;
+ $("#v-passport").innerHTML=`<div class="card"><h2>Our family passport</h2><p class="muted">One team, one passport.</p>
+ <div class="meter"><b style="width:${Math.round(got/31*100)}%"></b></div><p><b>${got}</b> of 31 places visited.</p>
+ <p>${wk>=5?`<span class="pill o">Week ${w} complete: 5 of 7 nights counts as a full week</span>`:`<span class="pill t">Week ${w}: ${wk} of 5 nights</span>`}</p></div>
+ <div class="card"><div class="stamps">${DAYS.map(d=>stampSVG(d,!!S.stamps[d.n])).join("")}</div></div>`}
+
+/* ================= GUIDE ================= */
+function renderGuide(){
+ $("#v-guide").innerHTML=`<div class="card"><h2>The crew</h2><p class="muted small">Change the names if you like. They stay on this device only.</p>
+ ${S.crew.map(c=>`<div style="display:flex;gap:10px;align-items:center;margin:10px 0">${av(c.id,40)}<div style="flex:1"><input type="text" data-crew="${c.id}" value="${esc(c.name)}" aria-label="${esc(c.role)} name"><div class="muted small">${esc(c.role)}${c.id==="chibii"?" · always Sound Crew":""}</div></div></div>`).join("")}</div>
+ <div class="card"><h3>Chibii&#39;s real voice</h3>
+  <p class="small">Record Chibii saying <b>"Amen!"</b> or <b>"Lift off!"</b> in the iPhone <b>Voice Memos</b> app, tap Share then <b>Save to Files</b>, then add it here. It plays at the closing Amen.</p>
+  <label class="btn g w" style="cursor:pointer">${clipURL?"Replace recording":"Add Chibii&#39;s recording"}<input type="file" accept="audio/*" id="clipIn" style="position:absolute;opacity:0;width:1px;height:1px"></label>
+  ${clipURL?`<button class="btn l w" id="clipPlay" style="margin-top:8px">Play Chibii&#39;s voice</button>`:""}
+  <p class="muted small">Saved on this device only. Never uploaded anywhere.</p></div>
+ <div class="card"><h3>How a night works</h3>
+  <p><b>1. Pick the leader.</b> The rotation suggests Dad → Mom → Kuya → Achii. Tap to change.</p>
+  <p><b>2. Tap Start.</b> The leader moves through 8 steps: Opening prayer, Read, Understand, Discuss, Takeaways, Live it, Memory verse, Closing prayer. Saturdays add a family quiz.</p>
+  <p><b>3. Takeaways.</b> Everyone except the leader shares one thing they learned (a hint button helps if stuck). Chibii taps a face. The leader sums up the big idea.</p>
+  <p class="muted small">Short night? Shorten Understand. Never skip reading, takeaways or prayer. Never skip reading, sharing or prayer.</p></div>
+ <div class="card"><h3>Crew rules</h3><p><b>One team.</b> No points between siblings.</p><p><b>Grace.</b> 5 of 7 nights is a full week.</p><p><b>Every question is welcome.</b> Doubts get talked about.</p><p><b>The Bible is the real time machine.</b> Games just help us listen.</p></div>
+ <div class="card"><h3>Install it</h3><p><b>iPhone/iPad:</b> Safari → Share → Add to Home Screen.</p><p><b>Mac:</b> Safari → File → Add to Dock.</p><p><b>ROG laptop:</b> Edge or Chrome → install icon in the address bar.</p><p class="muted small">The narrator voice uses the device&#39;s built-in speech. On iPhone/iPad, turn the silent switch off. Use the shared iPad as the family device: stamps and journal are saved per device.</p></div>
+ <div class="card"><p class="muted small">Scripture quotations are taken from the <i>Holy Bible</i>, New Living Translation, copyright © 1996, 2004, 2015 by Tyndale House Foundation. Used by permission of Tyndale House Publishers, Carol Stream, Illinois 60188. All rights reserved. Full chapters open in YouVersion. Stories, questions and facts are original to this app. Beta v0.7. "The Flying Kubo" is an original name for this family app.</p>
+ <button class="btn g" id="resetAll">Reset this device</button></div>`;
+ const ci=$("#clipIn");ci&&(ci.onchange=async()=>{const f=ci.files[0];if(!f)return;if(f.size>8e6){toast("Keep it under 8 MB (a few seconds)");return}try{await saveClip(f);clipURL&&URL.revokeObjectURL(clipURL);clipURL=URL.createObjectURL(f);renderGuide();toast("Chibii's voice saved!");playClip()}catch(e){toast("Couldn't save on this device")}});
+ $("#clipPlay")&&($("#clipPlay").onclick=playClip);
+ $("#autoVoice")&&($("#autoVoice").onchange=e=>{S.autoVoice=e.target.checked;save()});
+ document.querySelectorAll("[data-crew]").forEach(i=>i.onchange=()=>{const c=S.crew.find(x=>x.id===i.dataset.crew);c.name=i.value.trim()||DEFAULT_CREW.find(x=>x.id===c.id).name;save();renderAll();go("guide")});
+ $("#resetAll").onclick=()=>{if($("#resetAll").dataset.sure){S=blank();save();renderAll();toast("Reset done")}else{$("#resetAll").dataset.sure=1;$("#resetAll").textContent="Tap again to erase stamps and journal"}};
+}
+
+/* ================= THEME + NAV ================= */
+function applyMode(){const r=document.documentElement;if(S.mode==="auto")r.removeAttribute("data-mode");else r.setAttribute("data-mode",S.mode);
+ r.classList.toggle("big",!!S.big);
+ const dark=S.mode==="night"||(S.mode==="auto"&&(r.dataset.theme==="dark"||(!r.dataset.theme&&matchMedia("(prefers-color-scheme: dark)").matches)));
+ $("#modeBtn").innerHTML=dark?ICON.sun:ICON.lamp;$("#modeBtn").setAttribute("aria-label",dark?"Switch to day theme":"Switch to lamp-lit night theme")}
+$("#modeBtn").onclick=()=>{const r=document.documentElement;const dark=S.mode==="night"||(S.mode==="auto"&&(r.dataset.theme==="dark"||(!r.dataset.theme&&matchMedia("(prefers-color-scheme: dark)").matches)));S.mode=dark?"day":"night";save();applyMode()};
+$("#bigBtn").onclick=()=>{S.big=!S.big;save();applyMode();toast(S.big?"Big text on: readable across the table":"Normal text")};
+function go(v){document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+v));document.querySelectorAll("nav.tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));window.scrollTo({top:0})}
+document.querySelectorAll("nav.tabs button").forEach(b=>b.onclick=()=>go(b.dataset.v));
+function renderAll(){renderTonight();renderJourney();renderJournal();renderPassport();renderGuide();applyMode()}
+renderAll();
+}
+</script>
+</body>
+</html>
