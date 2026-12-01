@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Flying Kubo">
-<title>The Flying Kubo</title>
+<meta name="apple-mobile-web-app-title" content="TLW Family">
+<title>TLW Family</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -198,7 +198,7 @@ nav.tabs button.on{color:var(--terra)}
 <body>
 <div class="wrap">
   <div class="top">
-    <div class="name">The Flying Kubo<small>Family Bible Adventures · Christmas Beta</small></div>
+    <div class="name">The Limitless Way · Family<small>Our Family Bible Journey · Christmas Beta</small></div>
     <button class="ibtn" id="bigBtn" aria-label="Bigger text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 18 9 6l5 12M5.8 14h6.4M16 18l3-7 3 7M16.9 16h4.2"/></svg></button>
     <button class="ibtn" id="modeBtn" aria-label="Day or night theme"></button>
   </div>
@@ -679,9 +679,13 @@ const STEPS=[
    <div class="verse" style="font-size:1.3rem"><i>Lord, open our eyes and our hearts as we read Your Word tonight. Help us understand it and live it. In Jesus' name, Amen.</i></div>
    <p class="muted small" style="margin-top:10px">Use your own words if you like. One minute is enough.</p>`},
  {name:"Read",draw:d=>`
-   <p class="big"><b>${esc(crew(leaderOf(d)).name)}</b> reads aloud, or tap Listen for the NLT audio. Everyone listens for one thing:</p>
-   ${S.crew.map(c=>`<div class="note" style="display:flex;gap:10px;align-items:center;margin:6px 0">${av(c.id,32)}<div><b>${esc(c.name)}</b>: ${esc(LISTEN[c.id]||"one thing that surprised you")}</div></div>`).join("")}
-   ${readBlock(d,true)}`},
+   <div class="note"><b>3 quick steps:</b><br>① <b>${esc(crew(leaderOf(d)).name)}</b> reads the listening jobs below out loud.<br>② Read ${esc(d.readings[0].label)}, verses ${esc(d.readings[0].verses)} (or tap Listen).<br>③ Ask each person: <b>"What did you find?"</b></div>
+   <h3 style="margin:14px 0 6px">① Listening jobs</h3>
+   ${S.crew.map(c=>`<div class="note" style="display:flex;gap:10px;align-items:center;margin:6px 0">${av(c.id,32)}<div><b>${esc(c.name)}</b> listens for ${esc(LISTEN[c.id]||"one thing that surprised you")}</div></div>`).join("")}
+   <h3 style="margin:14px 0 6px">② Read</h3>
+   ${readBlock(d,true)}
+   <h3 style="margin:14px 0 6px">③ Report back</h3>
+   <p class="big">Go around the table: <b>"What did you find?"</b> Start with ${esc(crew("chibii").name)}.</p>`},
  {name:"Understand",draw:d=>{const m=d.readings[0],bk=m.label.replace(/\s\d+.*$/,""),B=BOOKS[bk];return `
    <div class="eyebrow">In plain words</div><p class="scene" style="margin-top:4px">${esc(d.scene)}</p>
    <div class="ctx">
@@ -866,7 +870,7 @@ function liftOff(d){
  const el=$("#lift"),lt=$("#liftText");
  try{speechSynthesis.cancel()}catch(e){}
  el.classList.add("on");el.classList.remove("show");void el.offsetWidth;el.classList.add("show");
- lt.innerHTML=`<div class="l1">The Flying Kubo is landing in</div><div class="l2">${esc(d.place)}</div><div class="bar"></div><div class="l3">${esc(d.when)} · ${esc(d.era)}</div>`;
+ lt.innerHTML=`<div class="l1">Arriving in</div><div class="l2">${esc(d.place)}</div><div class="bar"></div><div class="l3">${esc(d.when)} · ${esc(d.era)}</div>`;
  sfx("wind");
  clearTimeout(liftOff.t);liftOff.t=setTimeout(()=>{el.classList.remove("on","show");lift={n:d.n,arrived:true,seen:{}};sfx("bell");drawFlow();
   if(S.autoVoice)speak([d.scene])},4200);
@@ -938,7 +942,7 @@ function renderGuide(){
   <p class="muted small">Short night? Shorten Understand. Never skip reading, takeaways or prayer. Never skip reading, sharing or prayer.</p></div>
  <div class="card"><h3>Crew rules</h3><p><b>One team.</b> No points between siblings.</p><p><b>Grace.</b> 5 of 7 nights is a full week.</p><p><b>Every question is welcome.</b> Doubts get talked about.</p><p><b>The Bible is the real time machine.</b> Games just help us listen.</p></div>
  <div class="card"><h3>Install it</h3><p><b>iPhone/iPad:</b> Safari → Share → Add to Home Screen.</p><p><b>Mac:</b> Safari → File → Add to Dock.</p><p><b>ROG laptop:</b> Edge or Chrome → install icon in the address bar.</p><p class="muted small">The narrator voice uses the device&#39;s built-in speech. On iPhone/iPad, turn the silent switch off. Use the shared iPad as the family device: stamps and journal are saved per device.</p></div>
- <div class="card"><p class="muted small">Scripture quotations are taken from the <i>Holy Bible</i>, New Living Translation, copyright © 1996, 2004, 2015 by Tyndale House Foundation. Used by permission of Tyndale House Publishers, Carol Stream, Illinois 60188. All rights reserved. Full chapters open in YouVersion. Stories, questions and facts are original to this app. Beta v0.7. "The Flying Kubo" is an original name for this family app.</p>
+ <div class="card"><p class="muted small">Scripture quotations are taken from the <i>Holy Bible</i>, New Living Translation, copyright © 1996, 2004, 2015 by Tyndale House Foundation. Used by permission of Tyndale House Publishers, Carol Stream, Illinois 60188. All rights reserved. Full chapters open in YouVersion. Stories, questions and facts are original to this app. Beta v0.7. The Limitless Way · Family. Jesus said, "I am the way" (John 14:6).</p>
  <button class="btn g" id="resetAll">Reset this device</button></div>`;
  const ci=$("#clipIn");ci&&(ci.onchange=async()=>{const f=ci.files[0];if(!f)return;if(f.size>8e6){toast("Keep it under 8 MB (a few seconds)");return}try{await saveClip(f);clipURL&&URL.revokeObjectURL(clipURL);clipURL=URL.createObjectURL(f);renderGuide();toast("Chibii's voice saved!");playClip()}catch(e){toast("Couldn't save on this device")}});
  $("#clipPlay")&&($("#clipPlay").onclick=playClip);
