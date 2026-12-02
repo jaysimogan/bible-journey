@@ -981,7 +981,9 @@ function drawQuiz(d){
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 /* ================= SETTINGS ================= */
-const SYNC_URL="https://script.google.com/macros/s/AKfycbynRmYDRobei1Tkwx9-G03fo7iwMeJLkxLoPC6rJGuxZuMtvuRLzcaw2jXc1bzOqobI/exec";       // Google Apps Script web app (family sync)
+const FORM_URL="https://docs.google.com/forms/d/e/1FAIpQLSdj-XSsi08ZGo0_vNAQqzfRJOesTGcgwBK6oiJjJV1gSJFzUQ/formResponse"; // family sync: write
+const FORM_ENTRY="entry.1782751945";
+const READ_URL="https://docs.google.com/spreadsheets/d/1vzlp9_7cd-u2PSuTxLy8QlOIFpIUkRluVjYOgbSZyBA/gviz/tq?gid=689623381&headers=1&tqx=out:csv"; // family sync: read
 const TLW_YT="";                     // e.g. "https://www.youtube.com/@yourchannel" for Watch buttons
 const LEADERS=["dad","mom","kuya","achii"];
 const ASKED=["dad","mom","kuya","achii"];
@@ -998,13 +1000,19 @@ const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.par
 let P=Object.assign({crew:DEFAULT_CREW.map(x=>({...x})),mode:"auto",big:false},ls.get("tlw-prefs",{}));
 const saveP=()=>ls.set("tlw-prefs",P);
 
-/* ================= FAMILY DATA (synced) ================= */
-let F=ls.get("tlw-f",{}), PEND=ls.get("tlw-pend",{}), SYNC={state:"local",last:0};
+/* ================= FAMILY DATA (synced via Google Form → Sheet, encrypted with the family code) ================= */
+let F=ls.get("tlw-f",{}), SYNC={state:"local",last:0,pushedAt:0,ok:0};
+let LOG=ls.get("tlw-log",{});            // k -> {v,t}  (merged family log)
+let ROWS=ls.get("tlw-rows",0);           // sheet rows already read
+let PEND=ls.get("tlw-pend2",null);       // k -> {v,t}  (my unsent / unconfirmed changes)
+if(!PEND){PEND={};const old=ls.get("tlw-pend",{});const t=Date.now();for(const k in F)PEND[k]={v:F[k],t};for(const k in old)PEND[k]={v:old[k],t};ls.del("tlw-pend")}
+const DEV=ls.get("tlw-dev","")||(()=>{const d=Math.random().toString(36).slice(2,10);ls.set("tlw-dev",d);return d})();
 (function join(){const m=location.hash.match(/join=([A-Za-z0-9]+)/);if(m){ls.set("tlw-code",m[1]);try{history.replaceState(null,"",location.pathname)}catch(e){}}})();
 const code=()=>ls.get("tlw-code","");
-const persist=()=>{ls.set("tlw-f",F);ls.set("tlw-pend",PEND)};
+const rebuild=()=>{F={};for(const k in LOG)F[k]=LOG[k].v;for(const k in PEND)F[k]=PEND[k].v};
+const persist=()=>{ls.set("tlw-f",F);ls.set("tlw-pend2",PEND);ls.set("tlw-log",LOG);ls.set("tlw-rows",ROWS)};
 const get=k=>F[k];
-function put(k,v){F[k]=v;PEND[k]=v;persist();setDot();clearTimeout(put.t);put.t=setTimeout(push,700)}
+function put(k,v){PEND[k]={v,t:Date.now()};F[k]=v;persist();setDot();clearTimeout(put.t);put.t=setTimeout(push,700)}
 function migrate(){if(ls.get("tlw-migrated",false))return;const o=ls.get("fbj-v3",null);
  if(o){for(const n in (o.stamps||{}))if(!F["stamp:"+n])put("stamp:"+n,o.stamps[n]);
   for(const n in (o.leader||{}))if(!F["lead:"+n])put("lead:"+n,o.leader[n]);
@@ -1012,18 +1020,49 @@ function migrate(){if(ls.get("tlw-migrated",false))return;const o=ls.get("fbj-v3
    for(const id in (j.entries||{})){const e=j.entries[id];if(e&&(e.text||e.prompt)&&!F[`take:${n}:${id}`])put(`take:${n}:${id}`,{w:"",t:e.text||""})}}
   if(o.crew&&o.crew.length)P.crew=o.crew.map(c=>({...c,name:c.name==="Ate"?"Achii":c.name==="Bunso"?"Chibii":c.name==="Papa"?"Dad":c.name==="Mama"?"Mom":c.name}));saveP()}
  ls.set("tlw-migrated",true)}
-const online=()=>SYNC_URL.startsWith("http")&&code();
+const online=()=>FORM_URL.startsWith("http")&&!!code()&&!!(window.crypto&&crypto.subtle);
+/* crypto: AES-GCM key derived from the family code */
+let _key=null,_keyFor="";
+async function key(){const c=code();if(_key&&_keyFor===c)return _key;const enc=new TextEncoder();
+ const base=await crypto.subtle.importKey("raw",enc.encode(c),"PBKDF2",false,["deriveKey"]);
+ _key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:enc.encode("tlw-family-devotion-2027"),iterations:100000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);_keyFor=c;return _key}
+const b64=u=>{let s="";u.forEach(b=>s+=String.fromCharCode(b));return btoa(s)}, unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function seal(obj){const iv=crypto.getRandomValues(new Uint8Array(12));const ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},await key(),new TextEncoder().encode(JSON.stringify(obj))));const all=new Uint8Array(12+ct.length);all.set(iv);all.set(ct,12);return "T1."+b64(all)}
+async function open_(s){if(!s||!s.startsWith("T1."))return null;try{const all=unb64(s.slice(3));const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:all.slice(0,12)},await key(),all.slice(12));return JSON.parse(new TextDecoder().decode(pt))}catch(e){return null}}
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+function csvCol(txt){const out=[];let i=0,row=[],cur="",q=false;
+ for(;i<txt.length;i++){const ch=txt[i];if(q){if(ch==='"'){if(txt[i+1]==='"'){cur+='"';i++}else q=false}else cur+=ch}
+  else if(ch==='"')q=true;else if(ch===","){row.push(cur);cur=""}else if(ch==="\n"){row.push(cur);out.push(row);row=[];cur=""}else if(ch!=="\r")cur+=ch}
+ if(cur||row.length){row.push(cur);out.push(row)}return out}
+let pulling=null;
 async function pull(){if(!online()){SYNC.state="local";setDot();return}
- try{const r=await fetch(`${SYNC_URL}?c=${encodeURIComponent(code())}&t=${Date.now()}`);const j=await r.json();
-  if(j.ok){F=Object.assign({},j.data,PEND);persist();SYNC={state:Object.keys(PEND).length?"pending":"ok",last:Date.now()};softRender()}else{SYNC.state=j.error==="code"?"badcode":"error"}}
- catch(e){SYNC.state="offline"}setDot()}
+ if(pulling)return pulling;
+ pulling=(async()=>{try{
+  const r=await fetch(`${READ_URL}&tq=${encodeURIComponent("select B offset "+ROWS)}&t=${Date.now()}`,{cache:"no-store"});
+  if(!r.ok)throw new Error("http "+r.status);
+  const rows=csvCol(await r.text()).slice(1).filter(x=>x.length);   // first line = header
+  let changed=false;
+  const C=ls.get("tlw-cnt",{e:0,o:0});
+  for(const row of rows){ROWS++;if((row[0]||"").startsWith("T1."))C.e++;const o=await open_(row[0]);if(!o||!o.s)continue;C.o++;
+   for(const k in o.s){const cur=LOG[k];if(!cur||o.t>=cur.t){LOG[k]={v:o.s[k],t:o.t};changed=true}}}
+  for(const k in PEND){const L=LOG[k];if(L&&(same(L.v,PEND[k].v)||L.t>PEND[k].t)){delete PEND[k];changed=true}}
+  ls.set("tlw-cnt",C);rebuild();persist();
+  SYNC.state=(C.e>0&&C.o===0)?"badcode":"ok";SYNC.last=Date.now();
+  if(Object.keys(PEND).length&&Date.now()-SYNC.pushedAt>45000)push();
+  if(changed)softRender()}
+ catch(e){SYNC.state="offline"}finally{pulling=null;setDot()}})();
+ return pulling}
 async function push(){if(!online()||!Object.keys(PEND).length){setDot();return}
- const sent={...PEND};
- try{const r=await fetch(SYNC_URL,{method:"POST",body:JSON.stringify({c:code(),set:sent})});const j=await r.json();
-  if(j.ok){for(const k in sent)if(JSON.stringify(PEND[k])===JSON.stringify(sent[k]))delete PEND[k];F=Object.assign({},j.data,PEND);persist();SYNC={state:"ok",last:Date.now()};softRender()}else SYNC.state="error"}
+ try{const keys=Object.keys(PEND);let batch={},size=0;const sends=[];
+  for(const k of keys){const piece=JSON.stringify(PEND[k].v).length+k.length;if(size+piece>2500&&size){sends.push(batch);batch={};size=0}batch[k]=PEND[k].v;size+=piece}
+  if(size)sends.push(batch);
+  for(const s of sends){let t=0;for(const k in s)t=Math.max(t,PEND[k].t);
+   const body=new URLSearchParams();body.append(FORM_ENTRY,await seal({s,t,d:DEV}));
+   await fetch(FORM_URL,{method:"POST",mode:"no-cors",body})}
+  SYNC.pushedAt=Date.now();SYNC.state="ok";setTimeout(pull,4000)}
  catch(e){SYNC.state="offline"}setDot()}
 function setDot(){const d=$("#syncDot");if(!d)return;const s=!online()?"local":Object.keys(PEND).length?(SYNC.state==="offline"?"offline":"pending"):SYNC.state;
- const M={ok:["#4f9a5b","Synced with family"],pending:["#d9a441","Saving…"],offline:["#b5a68f","Offline: will sync later"],local:["#b5a68f","Not connected: this device only"],badcode:["#c0392b","Wrong family code"],error:["#c0392b","Sync error"]}[s]||["#b5a68f",""];
+ const M={ok:["#4f9a5b","Synced with family"],pending:["#d9a441","Saving to family…"],offline:["#b5a68f","Offline: will sync later"],local:["#b5a68f","Not connected: this device only"],badcode:["#c0392b","Wrong family code"],error:["#c0392b","Sync error"]}[s]||["#b5a68f",""];
  d.style.background=M[0];d.title=M[1];const l=$("#syncLbl");if(l)l.textContent=M[1]}
 setInterval(()=>{if(document.visibilityState==="visible")pull()},15000);
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")pull()});
@@ -1231,7 +1270,7 @@ function renderGuide(){const c=code();
  $("#v-guide").innerHTML=`
  <div class="card"><h2>Family sync</h2>
   <p class="small"><span class="dotx" id="syncDot3"></span> <b id="syncLbl3"></b></p>
-  <p class="small muted">Stamps, leaders, takeaways and missions sync through Dad's private Google Sheet. Install on each device using the family link Dad shares.</p>
+  <p class="small muted">Stamps, leaders, takeaways and missions sync through Dad's Google Sheet, scrambled with your family code so only your family can read them. Install on each device using the family link Dad shares.</p>
   ${c?`<p class="small">This device is connected ✓</p>`:`<label class="lbl">Family code</label><input type="text" id="codeIn" placeholder="Paste the family code"><button class="btn l w" id="codeBtn" style="margin-top:8px">Connect this device</button>`}
   <button class="btn g w" id="syncNow" style="margin-top:8px">Sync now</button></div>
  <div class="card"><h2>The crew</h2><p class="small muted">Nicknames shown in the app (this device).</p>
@@ -1254,13 +1293,13 @@ function renderGuide(){const c=code();
  <div class="card"><h2>Crew rules</h2><p><b>One team.</b> No points between siblings.</p><p><b>Grace.</b> 5 of 7 nights is a full week.</p><p><b>Every question is welcome.</b></p><p><b>Missions are agreed, never forced.</b></p></div>
  <div class="card"><h2>Fix a stuck device</h2><p class="small">This only clears <b>this device's offline copy</b> and its settings. <b>Family data stays safe</b> in Dad's Google Sheet and comes back on the next sync. Use it only if this device shows wrong information.</p>
   <label class="lbl">Type CLEAR to confirm</label><input type="text" id="clrIn" placeholder="CLEAR"><button class="btn g w" id="clrBtn" style="margin-top:8px" disabled>Clear this device's copy</button>
-  <p class="muted small" style="margin-top:12px">Scripture quotations are taken from the <i>Holy Bible</i>, New Living Translation, copyright © 1996, 2004, 2015 by Tyndale House Foundation. Used by permission of Tyndale House Publishers, Carol Stream, Illinois 60188. All rights reserved. The Limitless Way · Family Bible Devotion 2027 · v1.0</p></div>`;
+  <p class="muted small" style="margin-top:12px">Scripture quotations are taken from the <i>Holy Bible</i>, New Living Translation, copyright © 1996, 2004, 2015 by Tyndale House Foundation. Used by permission of Tyndale House Publishers, Carol Stream, Illinois 60188. All rights reserved. The Limitless Way · Family Bible Devotion 2027 · v1.1</p></div>`;
  const d1=$("#syncDot");if(d1){$("#syncDot3").style.background=d1.style.background;$("#syncLbl3").textContent=d1.title}
  $("#codeBtn")&&($("#codeBtn").onclick=()=>{const v=$("#codeIn").value.trim();if(!v)return;ls.set("tlw-code",v);toast("Connecting…");pull().then(()=>{push();renderGuide()})});
  $("#syncNow").onclick=()=>{push();pull().then(()=>toast($("#syncDot").title))};
  document.querySelectorAll("[data-crew]").forEach(i=>i.onchange=()=>{const c=P.crew.find(x=>x.id===i.dataset.crew);c.name=i.value.trim()||DEFAULT_CREW.find(x=>x.id===c.id).name;saveP();renderAll();go("guide")});
  $("#clrIn").oninput=e=>{$("#clrBtn").disabled=e.target.value.trim().toUpperCase()!=="CLEAR"};
- $("#clrBtn").onclick=()=>{const k=code();["tlw-f","tlw-pend","tlw-prefs"].forEach(ls.del);F={};PEND={};P={crew:DEFAULT_CREW.map(x=>({...x})),mode:"auto",big:false};if(k)ls.set("tlw-code",k);toast("Cleared. Re-syncing…");pull();renderAll()};
+ $("#clrBtn").onclick=()=>{const k=code();["tlw-f","tlw-pend","tlw-pend2","tlw-log","tlw-rows","tlw-cnt","tlw-prefs"].forEach(ls.del);F={};PEND={};LOG={};ROWS=0;P={crew:DEFAULT_CREW.map(x=>({...x})),mode:"auto",big:false};if(k)ls.set("tlw-code",k);toast("Cleared. Re-syncing…");pull();renderAll()};
 }
 
 /* ================= THEME + NAV ================= */
@@ -1272,6 +1311,7 @@ function go(v){document.querySelectorAll(".view").forEach(x=>x.classList.toggle(
 document.querySelectorAll("nav.tabs button").forEach(b=>b.onclick=()=>go(b.dataset.v));
 function renderAll(){renderTonight();renderJourney();renderJournal();renderPassport();renderGuide();applyMode();setDot()}
 migrate();renderAll();pull().then(push);
+window.__tlw={get F(){return F},get PEND(){return PEND},get ROWS(){return ROWS},put,pull,push};
 
 }
 </script>
