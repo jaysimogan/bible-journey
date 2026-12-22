@@ -256,6 +256,18 @@ nav.tabs button.on{color:var(--terra)}
 @keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.6}}
 @media(prefers-reduced-motion:reduce){#confetti i{animation:none}}
 button:disabled{opacity:.5;cursor:not-allowed}
+.month{display:flex;flex-direction:column;gap:2px;background:color-mix(in srgb,var(--star) 18%,var(--card));border-radius:14px;padding:12px 14px;margin:8px 0}
+.kids,.homes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+@media(max-width:640px){.kids,.homes{grid-template-columns:1fr}}
+.kidc{border:1px solid var(--line);border-radius:18px;padding:12px;background:color-mix(in srgb,var(--rc) 8%,var(--card));display:grid;gap:8px}
+.kidh{display:flex;align-items:center;gap:10px;font-size:1.1rem}
+.kl{display:block;width:100%;text-align:left;font:inherit;line-height:1.4;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 12px;cursor:pointer;min-height:48px}
+.kl span{display:block;font-weight:800;font-size:.85rem;margin-bottom:2px}
+.kl.on{border-color:var(--rc);background:color-mix(in srgb,var(--rc) 16%,var(--card))}
+.homec{display:flex;gap:10px;align-items:flex-start;background:color-mix(in srgb,var(--tc) 10%,var(--card));border-radius:14px;padding:12px}
+.homec p{margin:2px 0 0;line-height:1.4}
+.av{flex-shrink:0}
+#mt{min-height:112px}
 
 </style>
 </head>
@@ -295,7 +307,7 @@ const DAYS = [
    bonus:{label:"Galatians 4:4", code:"GAL.4.4", why:"Paul says this promise came true when God sent His Son."},
    focus:"Genesis 3:1–15; Galatians 4:4",
    scene:"The garden is quiet and green. A sneaky serpent whispers to Eve, and Adam and Eve disobey God. Everything changes: they hide, they feel shame, and sin enters the world. But God doesn't leave them hopeless. In verse 15 He makes the very first promise: one day a child of the woman will crush the serpent's head.",
-   jian:"God made a promise: a Rescuer is coming! 🐍❌",
+   chibii:"God made a promise: a Rescuer is coming! 🐍❌",
    prop:"A toy snake or a green leaf",
    fact:{t:"Story night", b:"This is the Bible's first hint of the Rescuer. Christians have long called Genesis 3:15 the \"first gospel\" because it's the first good news after sin entered the world. Paul later says that \"when the right time came, God sent his Son\" (Galatians 4:4)."},
    wonder:["I wonder why Adam and Eve hid from God.","I wonder how it felt to hear a promise right after doing wrong.","Why would God promise rescue to people who disobeyed Him?"],
@@ -309,7 +321,7 @@ const DAYS = [
    bonus:{label:"Galatians 3:8", code:"GAL.3.8", why:"Paul says this promise to Abraham was the Good News about Jesus, announced early."},
    focus:"Genesis 12:1–3; 22:15–18; Galatians 3:8",
    scene:"Abram is 75 years old, living in Haran. God says: \"Leave your country and go to the land I will show you.\" No map, no GPS. Abram packs up tents, sheep and family and starts walking. God promises that through his family all the families on earth will be blessed. Years later, Paul explains that this promise points to Jesus.",
-   jian:"Abraham walked and walked because he trusted God! 🚶‍♂️⭐",
+   chibii:"Abraham walked and walked because he trusted God! 🚶‍♂️⭐",
    prop:"A backpack or a flashlight (count the stars!)",
    fact:{t:"Time stamp", b:"The ESV Study Bible's timeline puts Abraham around 2166–1991 BC, about 4,000 years ago. His journey from Ur to Haran to Canaan was over 1,500 km, on foot and with animals."},
    wonder:["I wonder what Abram packed first.","I wonder how it feels to obey before you know where you're going.","How could one old man's family bless the whole world?"],
@@ -323,7 +335,7 @@ const DAYS = [
    bonus:{label:"2 Samuel 7:12–16", code:"2SA.7.12-16", why:"God's 'forever King' promise to David."},
    focus:"Genesis 49:10; 1 Samuel 16:1–13; 2 Samuel 7:12–16",
    scene:"Samuel the prophet visits Jesse's house in little Bethlehem. One by one the tall, strong sons walk past, but God says no each time. Then they call the youngest, David, from the sheep field. God picks him. Later God promises David that his family's throne will last forever. That promise waits for a King who never dies.",
-   jian:"God picked the little shepherd boy David to be king! 🐑👑",
+   chibii:"God picked the little shepherd boy David to be king! 🐑👑",
    prop:"A paper crown and a toy sheep",
    fact:{t:"Archaeology", b:"In 2012 archaeologists in Jerusalem found a tiny clay seal, about 1.5 cm wide, with the word \"Bethlehem\" on it, dated to the 8th–7th century BC. It's the oldest mention of Bethlehem outside the Bible from that period."},
    wonder:["I wonder why God skipped the tall brothers.","I wonder what \"forever\" means to God.","Which king could actually rule forever?"],
@@ -337,7 +349,7 @@ const DAYS = [
    bonus:{label:"Matthew 1:22–23", code:"MAT.1.22-23", why:"Matthew says Isaiah's sign came true in Jesus."},
    focus:"Isaiah 7:10–14 → Matthew 1:22–23",
    scene:"King Ahaz is scared: two enemy kings are marching toward Jerusalem. The prophet Isaiah says, \"Ask God for a sign!\" Ahaz refuses. So God gives a sign anyway: a virgin will have a son named Immanuel, which means \"God is with us\". About 700 years later, Matthew says: this is about Jesus.",
-   jian:"Jesus' name means God is with us! 🤗",
+   chibii:"Jesus' name means God is with us! 🤗",
    prop:"A rolled-up paper scroll",
    fact:{t:"Archaeology", b:"The Great Isaiah Scroll, found near the Dead Sea in 1947, is about 24 feet (7.3 m) long with 54 columns. It was copied around 125 BC, over a century before Jesus was born, so Isaiah's promises were written down long before they came true."},
    wonder:["I wonder why Ahaz didn't want a sign.","When do you most need to know God is with you?","How does \"God with us\" change a scary day?"],
@@ -351,7 +363,7 @@ const DAYS = [
    bonus:{label:"Matthew 4:13–16", code:"MAT.4.13-16", why:"Jesus brings the light to Galilee, just as Isaiah said."},
    focus:"Isaiah 9:1–7 → Matthew 4:13–16",
    scene:"Galilee, in the north, was the first region hit when the Assyrian army invaded. It felt like the darkest place in the land. Isaiah promises that a great light will shine right there, and that a child will be born with four amazing names. Centuries later Jesus grows up in Nazareth and begins preaching in Galilee. The light came first to the darkest place.",
-   jian:"Jesus is the big light! 💡✨",
+   chibii:"Jesus is the big light! 💡✨",
    prop:"Turn off the lights, then switch on one flashlight",
    fact:{t:"History", b:"2 Kings 15:29 records the Assyrian king Tiglath-pileser III capturing Galilee around 732 BC. Isaiah's promise of light was given to the very region that suffered first. 🎉 Saturday = Review Night: quiz each other on Days 1–4!"},
    wonder:["Which of the four names do you like best, and why?","I wonder what \"darkness\" felt like for those people.","Where in our world needs Jesus' light?"],
@@ -365,7 +377,7 @@ const DAYS = [
    bonus:{label:"Romans 15:12", code:"ROM.15.12", why:"Paul says Jesus is the Root of Jesse."},
    focus:"Isaiah 11:1–5, 10; Romans 15:12",
    scene:"Picture a big tree chopped down: only a stump is left. That's what David's royal family would look like after the kings were gone. But look closer: a tiny green shoot is growing! Isaiah promises a new King from Jesse's family, full of God's Spirit, who will be fair to the poor and bring peace so deep that wolves and lambs play together.",
-   jian:"A little green plant grew from the old stump! 🌱",
+   chibii:"A little green plant grew from the old stump! 🌱",
    prop:"A cut branch or stump photo, and a small green leaf",
    fact:{t:"Connect the dots", b:"Jesse is David's father from Bethlehem, the same town on Day 3's clay seal. The \"stump\" picture fits history: David's family stopped ruling when Babylon took Jerusalem in 586 BC. 🏠 Sunday = Light / Guest Night: invite someone or keep it short."},
    wonder:["I wonder what the wolf and lamb would talk about.","Have you ever felt like a stump, finished?","How can something new grow from something that looks dead?"],
@@ -379,7 +391,7 @@ const DAYS = [
    bonus:{label:"Matthew 2:4–6", code:"MAT.2.4-6", why:"Herod's Bible experts quote Micah: Bethlehem!"},
    focus:"Micah 5:2–4 → Matthew 2:4–6",
    scene:"The prophet Micah, a country man from a small town, names the exact village where the great Ruler will be born: Bethlehem, \"only a small village\". About 700 years later, worried King Herod asks the Bible experts where the Messiah will be born. They answer straight from Micah: Bethlehem.",
-   jian:"Jesus was born in a little town called Bethlehem! 🏘️⭐",
+   chibii:"Jesus was born in a little town called Bethlehem! 🏘️⭐",
    prop:"A small toy house or a box with a star on top",
    fact:{t:"Map + debate", b:"Bethlehem is about 9 km (6 miles) south of Jerusalem. Its older name, Ephrathah, appears in Genesis 35:19. Scholars debate dating: many critical scholars date Micah 4–5 later than Micah himself; evangelicals hold that Micah wrote it in the late 700s BC."},
    wonder:["Why would God choose a small village?","I wonder how Herod felt hearing \"Bethlehem\".","Do you ever feel too small for God to use?"],
@@ -393,7 +405,7 @@ const DAYS = [
    bonus:{label:"Acts 8:32–35", code:"ACT.8.32-35", why:"Philip explains Isaiah 53 is about Jesus."},
    focus:"Isaiah 52:13–53:12 → Acts 8:32–35",
    scene:"Isaiah sees something strange: God's chosen Servant isn't a mighty king on a horse. He is hurt, mocked and treated like a criminal, and he stays silent like a lamb. Then the surprise: he suffers for OUR wrongs, not his own. Hundreds of years later, an official from Ethiopia is reading this exact chapter in his chariot. Philip runs up and explains: this is Jesus.",
-   jian:"Jesus loves us so much He took our 'owies' of sin. ❤️🐑",
+   chibii:"Jesus loves us so much He took our 'owies' of sin. ❤️🐑",
    prop:"A toy lamb or cotton ball",
    fact:{t:"Archaeology + debate", b:"Isaiah 53 is in the Great Isaiah Scroll from about 125 BC. That copy is older than Christianity, so Christians didn't add this chapter after the fact. Debated: many critical scholars say chapters 40–55 came from a later prophet in the 500s BC; evangelicals hold that Isaiah wrote the whole book."},
    wonder:["Why would anyone choose to suffer for someone else?","I wonder what the Ethiopian official felt when Philip explained it.","Which line of Isaiah 53 sounds most like the cross?"],
@@ -407,7 +419,7 @@ const DAYS = [
    bonus:{label:"Mark 1:2–4", code:"MRK.1.2-4", why:"Mark says the messenger is John the Baptist."},
    focus:"Malachi 3:1; 4:5–6 → Mark 1:2–4",
    scene:"The people are back home after exile, and the temple has been rebuilt, but hearts have gone cold. Malachi, the last Old Testament prophet, brings one more promise: God will send a messenger to prepare the way, and then the Lord Himself will come. Then… silence. No new prophet for about 400 years. Until a wild man appears in the desert, shouting \"Get ready!\"",
-   jian:"God said: 'Get ready! Someone is coming!' 📯",
+   chibii:"God said: 'Get ready! Someone is coming!' 📯",
    prop:"A toy trumpet, or a rolled paper horn",
    fact:{t:"History", b:"The Second Temple was finished around 516/515 BC. By Malachi's day (around 433 BC) worship there had grown careless, and the problems he names match what Nehemiah found on his second visit around 432 BC. After Malachi come about 400 \"silent years\" before John the Baptist."},
    wonder:["What would it feel like to wait 400 years for a promise?","I wonder what the messenger would look like.","What does \"preparing the way\" for Jesus mean in our home?"],
@@ -420,7 +432,7 @@ const DAYS = [
    readings:[{label:"John 1", code:"JHN.1", verses:"1–14"}],
    focus:"John 1:1–14 (focus 1–5, 14)",
    scene:"Before the Time Machine can even start, before stars, before Eden, Jesus already was. John calls Him \"the Word\": God speaking Himself to us. Everything was made through Him. He is Light that darkness can't put out. Then the most amazing sentence in history: the Word became human and moved into our neighborhood.",
-   jian:"Jesus was there before everything, and He came to live with us! 🌟🏠",
+   chibii:"Jesus was there before everything, and He came to live with us! 🌟🏠",
    prop:"A flashlight in a dark room (the light the dark can't beat)",
    fact:{t:"About the book", b:"John's Gospel opens with \"In the beginning\", the same first words as Genesis 1:1, on purpose. Tradition says the apostle John wrote it. Britannica notes many scholars place it around AD 100, perhaps in Ephesus; evangelical scholars often date it around AD 85–95. Authorship is debated."},
    wonder:["What was there before the world? John says: Jesus.","I wonder why God would want to live with us.","What does it mean that darkness can never win against this Light?"],
@@ -433,7 +445,7 @@ const DAYS = [
    readings:[{label:"Luke 1", code:"LUK.1", verses:"1–17"}],
    focus:"Luke 1:1–17",
    scene:"Silence is about to break. Old priest Zechariah is chosen by lot to burn incense in the holy place. Smoke curls up, the crowd prays outside. Suddenly an angel stands beside the altar! Zechariah shakes with fear. The angel says his old wife Elizabeth will have a son named John, who will prepare people for the Lord, just like Malachi promised.",
-   jian:"An angel surprised Zechariah: 'You'll have a baby!' 👼",
+   chibii:"An angel surprised Zechariah: 'You'll have a baby!' 👼",
    prop:"A candle (adults light it) or an incense smell",
    fact:{t:"About Luke", b:"Luke opens by saying he carefully investigated everything from eyewitnesses (Luke 1:1–4), like a detective. Tradition names him as Paul's companion and \"beloved doctor\" (Colossians 4:14). Dates differ: Britannica says around AD 80; many evangelical scholars argue for the 60s. Luke 1:9 says Zechariah was picked by lot, like drawing straws."},
    wonder:["How long do you think Zechariah had prayed for a baby?","I wonder what the angel looked like.","Why start Jesus' story with a quiet, ordinary old couple?"],
@@ -446,7 +458,7 @@ const DAYS = [
    readings:[{label:"Luke 1", code:"LUK.1", verses:"18–25"}],
    focus:"Luke 1:18–25",
    scene:"Zechariah asks, \"How can I be sure?\" Because he doesn't believe, the angel says he will not be able to speak until the baby is born. He walks out of the temple and can only wave his hands! Back home, Elizabeth becomes pregnant and stays out of sight for five months, full of joy: God has been kind to her.",
-   jian:"Zechariah couldn't talk, shhh! 🤫 But Elizabeth was so happy! 😄",
+   chibii:"Zechariah couldn't talk, shhh! 🤫 But Elizabeth was so happy! 😄",
    prop:"Play charades: Zechariah explains with hands only",
    fact:{t:"Story night", b:"Luke doesn't name their town, only \"the hill country of Judea\". A later Christian tradition points to Ein Karem near Jerusalem, but that is tradition, not proven. 🎉 Saturday = Review Night: quiz each other on Days 8–11!"},
    wonder:["Was it fair that Zechariah couldn't talk?","I wonder what Zechariah tried to say with his hands.","Elizabeth said God was kind. When has God been kind to you?"],
@@ -459,7 +471,7 @@ const DAYS = [
    readings:[{label:"Luke 1", code:"LUK.1", verses:"26–38"}],
    focus:"Luke 1:26–38",
    scene:"Six months later, the same angel, Gabriel, goes to tiny Nazareth, to a young woman named Mary, engaged to Joseph. \"Don't be afraid! You will have a son and name Him Jesus. He will be the Son of the Most High and His kingdom will never end.\" Mary asks how. Gabriel answers: the Holy Spirit. Mary says yes: \"I am the Lord's servant.\"",
-   jian:"Mary said YES to God! 🙋‍♀️👶",
+   chibii:"Mary said YES to God! 🙋‍♀️👶",
    prop:"An envelope with a 'message from heaven' inside",
    fact:{t:"Archaeology + caution", b:"In Nazareth, archaeologist Ken Dark (University of Reading) studied a well-kept 1st-century house cut partly into the hillside, with cooking pots and a spindle whorl, signs of an ordinary Jewish family. He says plainly it cannot be proven to be Jesus' home. 🏠 Sunday = Light / Guest Night."},
    wonder:["What would you say if an angel brought you news like that?","I wonder how Mary slept that night.","What is God asking our family to say YES to?"],
@@ -473,7 +485,7 @@ const DAYS = [
    bonus:{label:"1 Samuel 2:1–10", code:"1SA.2.1-10", why:"Hannah's song. Compare it with Mary's!"},
    focus:"Luke 1:39–56 (compare 1 Samuel 2:1–10)",
    scene:"Mary hurries south to visit Elizabeth. The moment Mary says hello, baby John jumps for joy inside Elizabeth! Elizabeth is filled with the Spirit and shouts a blessing. Then Mary bursts into a song: God lifts up the humble, feeds the hungry and keeps His promises to Abraham. Two cousins, two miracle babies, one big celebration.",
-   jian:"Baby John jumped for joy! 🦘🎶",
+   chibii:"Baby John jumped for joy! 🦘🎶",
    prop:"Make music: shakers, a drum, or clapping",
    fact:{t:"Connect the dots", b:"Mary's song sounds a lot like Hannah's song in 1 Samuel 2:1–10. Mary knew her Scriptures by heart! Luke later says Mary \"treasured\" these things (Luke 2:19, 51), which many evangelical scholars read as a hint that Mary was one of Luke's eyewitness sources."},
    wonder:["Why did baby John jump?","Which line of Mary's song do you like best?","Who could our family visit to share good news with?"],
@@ -487,7 +499,7 @@ const DAYS = [
    bonus:{label:"Isaiah 7:14", code:"ISA.7.14", why:"The angel's message to Joseph points back to the Immanuel promise from Night 4."},
    focus:"Matthew 1:18–25",
    scene:"Joseph is a carpenter in Nazareth, engaged to Mary. Then he hears she is expecting a baby, and he knows it isn't his. He is hurt, but he is also kind: he plans to end the engagement quietly so Mary won't be shamed. That night an angel speaks to him in a dream: don't be afraid, this baby is from the Holy Spirit. Name Him Jesus, because He will save His people from their sins. Joseph wakes up and obeys right away.",
-   jian:"An angel told Joseph in a dream: the baby's name is Jesus! 😴👼",
+   chibii:"An angel told Joseph in a dream: the baby's name is Jesus! 😴👼",
    prop:"A pillow and a blanket",
    fact:{t:"History", b:"In Jewish custom, an engagement (betrothal) was legally binding. That is why Matthew says Joseph planned to \"divorce\" Mary quietly. The Mishnah (Ketubbot 5:2) suggests the betrothal period usually lasted about a year, with the bride still living in her father's home."},
    wonder:["What did the angel tell Joseph to name the baby?","Why do you think Joseph obeyed so quickly?","How was Joseph kind even before the angel came? When is it hard to be kind like that?"],
@@ -501,7 +513,7 @@ const DAYS = [
    bonus:{label:"Malachi 3:1", code:"MAL.3.1", why:"Zechariah's song says his son will prepare the way, the promise from Night 9."},
    focus:"Luke 1:57–80",
    scene:"Elizabeth's baby boy is born, and all the neighbors celebrate! On the eighth day they want to name him Zechariah, after his dad. Elizabeth says no, his name is John. Everyone turns to Zechariah, who still can't speak. He asks for a writing tablet and writes: \"His name is John.\" Instantly his voice comes back, and the first thing he does is praise God with a song about a mighty Savior from David's family.",
-   jian:"Baby John is born! Zechariah can talk again! 🎉",
+   chibii:"Baby John is born! Zechariah can talk again! 🎉",
    prop:"A small whiteboard or paper to write \"His name is John\"",
    fact:{t:"Connect the dots", b:"In Zechariah's song, he says his son will \"prepare the way\" for the Lord (Luke 1:76), echoing Malachi 3:1 (Night 9) and Isaiah 40:3. John's Hebrew name, Yohanan, is usually explained as \"the LORD is gracious.\""},
    wonder:["What was the first thing Zechariah did when he could talk again?","I wonder why everyone was so surprised by the name John.","Zechariah used his voice to praise God first. What do we use our voices for most?"],
@@ -515,7 +527,7 @@ const DAYS = [
    bonus:{label:"Luke 3:23–38", code:"LUK.3.23-38", why:"Luke's family tree goes all the way back to Adam. Compare the two!"},
    focus:"Matthew 1:1–17",
    scene:"Before Matthew tells the Christmas story, he does something surprising: he lists Jesus' family tree. Abraham, Isaac, Jacob, King David, King Solomon… all the way to Joseph. It's like flipping through a family photo album, and it includes people we've already met this month! There are heroes in it, and also people who made big mistakes. God kept His promise through real, imperfect families.",
-   jian:"Jesus has a family tree, just like us! 🌳👨‍👩‍👧‍👦",
+   chibii:"Jesus has a family tree, just like us! 🌳👨‍👩‍👧‍👦",
    prop:"Draw our own family tree on paper",
    fact:{t:"Debate", b:"Matthew arranges the names into three groups of 14 generations (Matthew 1:17) and includes women like Tamar, Rahab and Ruth. Luke's list (Luke 3) differs from Matthew's. Christians explain this in different ways: one view says Luke traces Mary's line; another says one list is Joseph's legal line and the other his natural line. Scholars still discuss it."},
    wonder:["Which names in the list do you recognize from this month?","Why would God include people who made mistakes in Jesus' family?","Our family is part of God's story too. What do we want our family to be known for?"],
@@ -529,7 +541,7 @@ const DAYS = [
    bonus:{label:"Micah 5:2", code:"MIC.5.2", why:"Caesar's order moved Mary to the very town God named 700 years earlier (Night 7)."},
    focus:"Luke 2:1–3",
    scene:"Far away in Rome, the most powerful man in the world, Caesar Augustus, gives an order: everyone must be registered, each in his own town. He has no idea he is helping God keep a promise. Because of that order, a young couple in Nazareth will have to travel to Bethlehem, exactly where Micah said the King would be born.",
-   jian:"The big king said: everyone go to your hometown! 📜",
+   chibii:"The big king said: everyone go to your hometown! 📜",
    prop:"A rolled-up paper \"decree\"",
    fact:{t:"Debate", b:"Luke links the census to Quirinius, governor of Syria. The historian Josephus dates a census under Quirinius to AD 6, about ten years after Herod's death. Tyndale House (Cambridge) sets out the main views: Luke made a mistake; Josephus did; Luke's Greek means an earlier registration; or Luke looks ahead to the later census. Its conclusion: no answer is perfect, but Luke has not been shown to be wrong."},
    wonder:["Who gave the order, and what did everyone have to do?","Caesar didn't know God was using him. How can God use things we don't understand?","When plans change on us, how can we trust that God is still guiding?"],
@@ -543,7 +555,7 @@ const DAYS = [
    bonus:{label:"Joshua 1:9", code:"JOS.1.9", why:"God's promise to be with His people wherever they go."},
    focus:"Luke 2:4–5",
    scene:"Joseph and Mary pack up and leave Nazareth. It's a long trip south through hills and valleys, on foot, and Mary is about to have a baby. Joseph goes because he belongs to David's family, and David's town is Bethlehem. Every step brings them closer to the place God promised.",
-   jian:"Mary and Joseph walked and walked to Bethlehem! 🚶‍♂️🚶‍♀️",
+   chibii:"Mary and Joseph walked and walked to Bethlehem! 🚶‍♂️🚶‍♀️",
    prop:"A backpack. Walk around the house together",
    fact:{t:"Did you know?", b:"Luke never mentions a donkey! The donkey comes from later Christmas art and tradition. The trip from Nazareth to Bethlehem took several days on foot. 🎉 Saturday = Review Night with the family quiz."},
    wonder:["Why did Joseph have to go to Bethlehem?","I wonder what was the hardest part of the trip for Mary.","When God asks us to do something hard, what helps us keep going?"],
@@ -557,7 +569,7 @@ const DAYS = [
    bonus:{label:"John 6:35", code:"JHN.6.35", why:"Jesus, born in the 'house of bread', calls Himself the Bread of Life."},
    focus:"Ruth 4:13–22",
    scene:"Long before Mary and Joseph arrive, Bethlehem already has a story. A foreign widow named Ruth came here with her mother-in-law Naomi, and a kind farmer named Boaz married her. Their baby, Obed, became the grandfather of King David. So when Jesus is born in Bethlehem, He is coming home to His family's town, a town whose name means \"house of bread.\"",
-   jian:"Bethlehem means house of bread! 🍞 Jesus is the Bread of Life!",
+   chibii:"Bethlehem means house of bread! 🍞 Jesus is the Bread of Life!",
    prop:"A piece of bread or pandesal to share",
    fact:{t:"Did you know?", b:"Bethlehem comes from the Hebrew Beit Lechem, \"house of bread.\" Ruth 4:17 says Ruth and Boaz's son Obed was the grandfather of David. Ruth was a Moabite, not an Israelite, yet she became part of Jesus' family line (Matthew 1:5). 🏠 Sunday = Light / Guest Night."},
    wonder:["What does the name Bethlehem mean?","Why is it special that Ruth, a foreigner, is in Jesus' family?","Jesus calls Himself the Bread of Life. What does it mean to be 'hungry' for Jesus?"],
@@ -571,7 +583,7 @@ const DAYS = [
    bonus:{label:"Luke 1:5", code:"LUK.1.5", why:"Luke also says this all happened when Herod was king of Judea."},
    focus:"Matthew 2:1–3",
    scene:"Who was in charge of the land when Jesus came? King Herod the Great: a builder of palaces, fortresses and a huge temple, and also a jealous, frightened ruler who trusted no one. When visitors from the east arrive asking, \"Where is the newborn king of the Jews?\", Herod is deeply disturbed. A baby king is the last thing he wants.",
-   jian:"King Herod was grumpy and scared of baby Jesus. 😠👑",
+   chibii:"King Herod was grumpy and scared of baby Jesus. 😠👑",
    prop:"A paper crown",
    fact:{t:"Archaeology + debate", b:"In 2007 archaeologist Ehud Netzer announced he had found Herod's tomb at Herodium, his hilltop fortress near Bethlehem. Most scholars date Herod's death to 4 BC, after a lunar eclipse mentioned by Josephus. A minority argue for 1 BC. Since Jesus was born while Herod was alive, many place His birth around 6–4 BC."},
    wonder:["Why was King Herod upset by the visitors' question?","Herod had palaces but no peace. Why?","Is there anything we hold onto so tightly that Jesus can't be King of it?"],
@@ -586,20 +598,116 @@ const DAYS = [
    bonus:{label:"2 Corinthians 8:9", code:"2CO.8.9", why:"Jesus chose to become poor so that we could become rich in Him."},
    focus:"Luke 2:6–7",
    scene:"Mary and Joseph have reached Bethlehem. While they are there, the time comes for the baby to be born. There is no lodging available for them, so Mary wraps her firstborn son snugly in strips of cloth and lays him in a manger, a feeding box for animals. The King of kings begins His life in the humblest spot.",
-   jian:"Baby Jesus had no bed, so He slept where the animals eat. 👶🌾",
+   chibii:"Baby Jesus had no bed, so He slept where the animals eat. 👶🌾",
    prop:"A small box or basket with a towel, as a manger",
    fact:{t:"One Greek word", b:"The word behind 'lodging' is kataluma. Luke uses it again for the upstairs room of the Last Supper (Luke 22:11), so many scholars think the family guest room was full. It is an interpretation, and Bible translations differ."},
    wonder:["Why would God's Son start life in a feeding box?","Who around us has no room made for them?","What is filling up our hearts and schedule, leaving no room for Jesus?"],
    mission:"Make room tomorrow: give one person your seat, your time or your full attention, with no phone.",
    verse:{text:"She wrapped him snugly in strips of cloth and laid him in a manger, because there was no lodging available for them.", ref:"Luke 2:7 (NLT)"},
    prayer:"Jesus, there is room for You in our hearts and in our home."
- }
+ },
+ { n:23, date:"2026-12-23", wk:"Wed", kind:"A", title:"Shepherds at Night",
+   stamp:"🐑", place:"Fields near Bethlehem", when:"c. 6–4 BC", era:"Life of Jesus", who:"Shepherds, an angel of the Lord",
+   readings:[{label:"Luke 2", code:"LUK.2", verses:"8–12"}],
+   bonus:{label:"John 10:11", code:"JHN.10.11", why:"The baby announced to shepherds grows up to call Himself the Good Shepherd."},
+   focus:"Luke 2:8–12",
+   scene:"It is night. Shepherds are awake, doing their ordinary job, guarding their sheep. Suddenly an angel stands among them and God's glory shines around them. They are terrified. The angel tells them not to be afraid: the Savior has been born today in Bethlehem. The sign is simple: a baby wrapped in cloth, lying in a manger.",
+   chibii:"The shepherds saw a bright light! 🐑✨", prop:"A flashlight in a dark room",
+   fact:{t:"Were shepherds outcasts?", b:"Many Christmas talks say shepherds were despised. New Testament scholar David Croteau found no first-century Jewish source that says so. In the Bible, Moses and David were shepherds, and God is called one.", s:"https://www.psephizo.com/biblical-studies/three-christmas-surprises/"},
+   wonder:[], mission:"Do one ordinary job tomorrow faithfully, the first time you are asked, as if God were watching. He is.",
+   verse:{text:"The Savior—yes, the Messiah, the Lord—has been born today in Bethlehem, the city of David!", ref:"Luke 2:11 (NLT)"},
+   prayer:"Lord, find us faithful in our ordinary work." },
+ { n:24, date:"2026-12-24", wk:"Thu", kind:"F", title:"Christmas Eve: Jesus Is Born",
+   stamp:"🌟", place:"Bethlehem", when:"c. 6–4 BC", era:"Life of Jesus", who:"Mary, Joseph, baby Jesus, the shepherds, the armies of heaven",
+   readings:[{label:"Luke 2", code:"LUK.2", verses:"1–14"}],
+   bonus:{label:"John 3:16", code:"JHN.3.16", why:"Why He came: God loved the world and gave His only Son."},
+   focus:"Luke 2:1–14",
+   scene:"Tonight we read the whole birth story in one sitting. An emperor gives an order, a couple takes a long road, there is no lodging, and a baby is laid in a manger. Out in the fields, the sky fills with the armies of heaven praising God. Everything we read since December 1 was pointing to this night.",
+   chibii:"Happy birthday, Jesus! 🎂", prop:"One candle",
+   fact:{t:"Born 'before Christ'?", b:"King Herod was alive when Jesus was born, and most scholars date Herod's death to 4 BC. So Jesus was probably born about 6–4 BC. The person who later counted our calendar years was simply off by a few.", s:"https://www.biblicalarchaeology.org/daily/people-cultures-in-the-bible/jesus-historical-jesus/herods-death-jesus-birth-and-a-lunar-eclipse/"},
+   wonder:[], mission:"Before opening any gift, tell each person in our family one thing you thank God for in them.",
+   verse:{text:"For this is how God loved the world: He gave his one and only Son, so that everyone who believes in him will not perish but have eternal life.", ref:"John 3:16 (NLT)"},
+   prayer:"Father, thank You for giving Your one and only Son." },
+ { n:25, date:"2026-12-25", wk:"Fri", kind:"F", title:"Christmas Day: Glory to God!",
+   stamp:"🎺", place:"Bethlehem", when:"c. 6–4 BC", era:"Life of Jesus", who:"The shepherds, Mary, Joseph, baby Jesus",
+   readings:[{label:"Luke 2", code:"LUK.2", verses:"15–20"}],
+   bonus:{label:"Philippians 2:6–11", code:"PHP.2.6-11", why:"The baby in the manger is the Lord every knee will bow to."},
+   focus:"Luke 2:15–20",
+   scene:"The shepherds do not say 'maybe later'. They hurry to Bethlehem and find Mary, Joseph and the baby, just as the angel said. Then they tell everyone. Mary stays quiet and keeps these things in her heart. The shepherds go back to the same job, but they go back praising God.",
+   chibii:"The shepherds ran to see baby Jesus! 🏃👶", prop:"A bell to ring for good news",
+   fact:{t:"Why December 25?", b:"The Bible gives no date for Jesus' birth. The earliest surviving record of December 25 as His birthday is in a Roman almanac from AD 354. We celebrate the Person, not a proven date.", s:"https://www.nationalgeographic.com/history/article/christmas-jesus-birthday-ancient-rome-saturnalia-sol-invictus"},
+   wonder:[], mission:"Tell one person outside our home why Jesus came: by call, message or in person.",
+   verse:{text:"Glory to God in highest heaven, and peace on earth to those with whom God is pleased.", ref:"Luke 2:14 (NLT)"},
+   prayer:"Glory to God in our home today." },
+ { n:26, date:"2026-12-26", wk:"Sat", kind:"F", title:"Simeon and Anna",
+   stamp:"🕊️", place:"The Temple, Jerusalem", when:"About 40 days after the birth", era:"Life of Jesus", who:"Simeon, Anna, Mary, Joseph, baby Jesus",
+   readings:[{label:"Luke 2", code:"LUK.2", verses:"22–38"}],
+   bonus:{label:"Isaiah 49:6", code:"ISA.49.6", why:"Simeon's song echoes this promise: a light to the nations."},
+   focus:"Luke 2:22–38",
+   scene:"Mary and Joseph obey God's law and bring Jesus to the Temple. Simeon has waited years to see the Messiah. He takes the baby in his arms and praises God. Anna, a very old widow who prays day and night, comes up at that moment and tells everyone who was waiting. Two elders who never quit see what kings missed.",
+   chibii:"Lolo Simeon hugged baby Jesus! 🤗", prop:"Hug a baby doll or a pillow",
+   fact:{t:"Two small birds", b:"Mary and Joseph offered two birds. God's law allowed this for a mother who could not afford a lamb (Leviticus 12:8). It suggests the family did not have much money.", s:"https://www.bible.com/bible/116/LEV.12.8.NLT"},
+   wonder:[], mission:"Call or visit an older person tomorrow. Ask for one story of how God has been faithful.",
+   verse:{text:"I have seen your salvation, which you have prepared for all people.", ref:"Luke 2:30–31 (NLT)"},
+   prayer:"Lord, teach us to wait without quitting." },
+ { n:27, date:"2026-12-27", wk:"Sun", kind:"F", title:"The Wise Men's Star",
+   stamp:"⭐", place:"Jerusalem → Bethlehem", when:"Within about 2 years of the birth", era:"Life of Jesus", who:"The wise men, King Herod, the leading priests and teachers",
+   readings:[{label:"Matthew 2", code:"MAT.2", verses:"1–10"}],
+   bonus:{label:"Jeremiah 29:13", code:"JER.29.13", why:"God promises that people who seek Him with all their heart will find Him."},
+   focus:"Matthew 2:1–10",
+   scene:"Wise men travel from eastern lands because they saw a star. In Jerusalem the religious experts know exactly where the Messiah will be born, yet none of them makes the short trip. The strangers who know less travel farther. When the star stops over the place, they are filled with joy.",
+   chibii:"Twinkle, twinkle, special star! ⭐", prop:"A paper star",
+   fact:{t:"How many wise men?", b:"Matthew never says three. He gives no number, no names, and does not call them kings. People later guessed three because there were three gifts.", s:"https://www.nationalgeographic.com/history/article/who-were-the-magi-three-kings-wise-men-star-of-bethlehem-jesus-christmas-story-gospel-of-matthew"},
+   wonder:[], mission:"Seek God first tomorrow: read one Bible verse before touching any screen.",
+   verse:{text:"When they saw the star, they were filled with joy!", ref:"Matthew 2:10 (NLT)"},
+   prayer:"Lord, make us people who go, not only people who know." },
+ { n:28, date:"2026-12-28", wk:"Mon", kind:"F", title:"Gifts of Gold, Frankincense, Myrrh",
+   stamp:"🎁", place:"Bethlehem", when:"Within about 2 years of the birth", era:"Life of Jesus", who:"The wise men, Mary, Jesus",
+   readings:[{label:"Matthew 2", code:"MAT.2", verses:"11–12"}],
+   bonus:{label:"Romans 12:1", code:"ROM.12.1", why:"The gift God wants most is our whole life."},
+   focus:"Matthew 2:11–12",
+   scene:"The wise men enter a house and see the child with His mother, Mary. They bow down and worship before they open their gifts: gold, frankincense and myrrh. That night God warns them in a dream not to go back to Herod. They obey and go home by another road.",
+   chibii:"Presents for Jesus! 🎁", prop:"Three small boxes",
+   fact:{t:"Gifts from far away", b:"Frankincense and myrrh come from the sap of trees in southern Arabia and the Horn of Africa. Camel caravans carried them along the Incense Route, all the way to the Mediterranean port of Gaza.", s:"https://www.metmuseum.org/en/essays/trade-between-arabia-and-the-empires-of-rome-and-asia"},
+   wonder:[], mission:"Give a gift that costs time, not money: do someone else's chore without telling them.",
+   verse:{text:"Then they opened their treasure chests and gave him gifts of gold, frankincense, and myrrh.", ref:"Matthew 2:11b (NLT)"},
+   prayer:"Jesus, our best gift to You is us." },
+ { n:29, date:"2026-12-29", wk:"Tue", kind:"F", title:"Escape to Egypt",
+   stamp:"🐫", place:"Bethlehem → Egypt → Nazareth", when:"Until after Herod's death, c. 4 BC", era:"Life of Jesus", who:"Joseph, Mary, Jesus, an angel of the Lord, King Herod",
+   readings:[{label:"Matthew 2", code:"MAT.2", verses:"13–23"}],
+   bonus:{label:"Hosea 11:1", code:"HOS.11.1", why:"The prophet's words Matthew quotes: God called His son out of Egypt."},
+   focus:"Matthew 2:13–23",
+   scene:"An angel warns Joseph in a dream: get up and run to Egypt, because Herod wants to kill the child. Joseph does not argue or wait for morning. He leaves that same night. Herod does a terrible thing in Bethlehem, and families weep. Evil is real, but it cannot stop God's plan. After Herod dies, God leads the family home to Nazareth.",
+   chibii:"Joseph carried Jesus to a safe place. 🐫", prop:"A small backpack",
+   fact:{t:"Neighbors in Egypt", b:"Egypt already had a large Jewish community. Around that time, perhaps 30–40 percent of the city of Alexandria was Jewish. The Bible does not say where in Egypt Joseph's family stayed.", s:"https://www.posenlibrary.com/node/11647"},
+   wonder:[], mission:"Obey right away tomorrow. The first time Mom or Dad asks, move within 10 seconds. Parents: keep one promise right away too.",
+   verse:{text:"That night Joseph left for Egypt with the child and Mary, his mother.", ref:"Matthew 2:14 (NLT)"},
+   prayer:"Father, give us quick obedience." },
+ { n:30, date:"2026-12-30", wk:"Wed", kind:"F", title:"The Boy in the Temple",
+   stamp:"📖", place:"The Temple, Jerusalem", when:"When Jesus was 12", era:"Life of Jesus", who:"Jesus at 12, Mary, Joseph, the teachers in the Temple",
+   readings:[{label:"Luke 2", code:"LUK.2", verses:"41–52"}],
+   bonus:{label:"Ephesians 6:1–4", code:"EPH.6.1-4", why:"God's word to children about obeying, and to fathers about being gentle."},
+   focus:"Luke 2:41–52",
+   scene:"Jesus is twelve. After the Passover festival His parents start home and discover He is missing. They search for three days and find Him in the Temple, listening to the teachers and asking questions. He says He must be in His Father's house. Then comes a surprising line: the Son of God goes home and obeys Mary and Joseph.",
+   chibii:"Mommy and Daddy found Jesus! 🙌", prop:"A Bible or storybook",
+   fact:{t:"The missing years", b:"This is the only story the Bible tells about Jesus between His toddler years and about age thirty. Luke sums up the quiet years in one sentence: He grew.", s:"https://www.bible.com/bible/116/LUK.2.51-52.NLT"},
+   wonder:[], mission:"Kids: do one thing for Mom or Dad before they ask. Parents: listen to each child for 10 full minutes, no phone.",
+   verse:{text:"Then he returned to Nazareth with them and was obedient to them. And his mother stored all these things in her heart.", ref:"Luke 2:51 (NLT)"},
+   prayer:"Jesus, You obeyed at home. Teach us to do the same." },
+ { n:31, date:"2026-12-31", wk:"Thu", kind:"F", title:"The Jordan & Launch 2027",
+   stamp:"🌊", place:"The Jordan River", when:"c. AD 26–29", era:"Life of Jesus", who:"Jesus, John the Baptist, the Spirit like a dove, the Father's voice",
+   readings:[{label:"Matthew 3", code:"MAT.3", verses:"13–17"}],
+   bonus:{label:"Joshua 24:15", code:"JOS.24.15", why:"A family decision for 2027: our home will serve the Lord."},
+   focus:"Matthew 3:13–17",
+   scene:"Jesus is now a grown man, about thirty. He asks John to baptize Him. John feels unworthy, but Jesus says it is right. As Jesus comes up from the water, the Spirit comes down like a dove and the Father says He is pleased with His Son. Jesus has not yet done one public miracle. He is loved first, then He is sent.",
+   chibii:"Splash! God said, I love my Son! 🌊🕊️", prop:"A bowl of water",
+   fact:{t:"The place today", b:"Al-Maghtas in Jordan, on the river's east bank, has been a UNESCO World Heritage Site since 2015. Many churches accept it as the baptism place, though another tradition points to the west bank.", s:"https://www.biblicalarchaeology.org/daily/news/baptismal-site-bethany-beyond-the-jordan-added-to-unesco-world-heritage-list/"},
+   wonder:[], mission:"Family decision tonight: each of us names one habit to leave in 2026 and one to start in 2027.",
+   verse:{text:"And a voice from heaven said, “This is my dearly loved Son, who brings me great joy.”", ref:"Matthew 3:17 (NLT)"},
+   prayer:"As for our family, we will serve the Lord in 2027." }
 ];
 
-const COMING = [
-[23,"Shepherds at Night"],[24,"Christmas Eve: Jesus Is Born"],[25,"Christmas Day: Glory to God!"],
- [26,"Simeon and Anna"],[27,"The Wise Men's Star"],[28,"Gifts of Gold, Frankincense, Myrrh"],[29,"Escape to Egypt"],[30,"The Boy in the Temple"],[31,"The Jordan & Launch 2027"]
-];
+const COMING = [];
 
 /* Scene type + cast for each night. Cast = 4 roles: first 3 go to the non-leaders, the 4th is always Chibii's (toddler-easy). The leader is the Narrator. */
 const SCENE={1:"garden",2:"desert",3:"village",4:"city",5:"light",6:"stump",7:"village",8:"city",9:"temple",10:"cosmos",11:"temple",12:"house",13:"house",14:"house"};
@@ -908,6 +1016,128 @@ const N2={
  pray:["Make room for Jesus in our hearts and schedule","Pray for families with no home this Christmas","Ask for eyes to notice who is left out"]}
 };
 const SCENE_EXTRA={15:"house",16:"house",17:"garden",18:"city",19:"desert",20:"village",21:"city",22:"house"};
+Object.assign(N2,{
+23:{open:"Lord, You spoke to people who were simply doing their job. Speak to us tonight in our ordinary home. Amen.",
+ analogy:"Like the best news of the year reaching the night-shift guard first, before the boss, the mayor or the news.",
+ watch:"BibleProject Luke 2 shepherds angels",
+ reflect:{me:"What ordinary job do I do carelessly because I think nobody notices?",family:"Which of us does quiet work at home that we forget to thank?",school:"Do I work the same way when no one is checking?",memory:"Share a time good news came when you least expected it."},
+ facts:[{c:"Myth check",t:"You may hear that these shepherds guarded special Temple lambs at 'Migdal Eder'. The old Jewish text behind this is a rule about lost animals found near Jerusalem. It is a theory, not something Luke says.",s:"https://www.1517.org/articles/debunking-popular-christmastime-myths-temple-shepherds-migdal-eder-and-swaddling-lambs"},
+        {c:"Geography",t:"Bethlehem is only about 10 km south of Jerusalem.",s:"https://whc.unesco.org/en/list/1433/"}],
+ vmean:"Three titles in one sentence. Savior: He rescues us. Messiah: He is the promised King. Lord: He is God.",
+ pray:["Thank God for people who work at night","Ask to be faithful in small jobs","Pray for someone who is afraid tonight"]},
+24:{open:"Father, tonight we remember the night You gave Your Son. Quiet our hearts so we do not miss Him. Amen.",
+ analogy:"Like tracking a parcel for weeks, then hearing the knock on the door. God's promise has arrived, and it is a Person.",
+ watch:"BibleProject Birth of Jesus Luke 1-2",
+ reflect:{me:"If Jesus is God's gift, have I really received Him?",family:"What do we want our children to remember about our Christmas?",school:"Who may feel alone tonight, and how can we reach them?",memory:"Share your favorite Christmas Eve and why it mattered."},
+ facts:[{c:"Place",t:"A church over the traditional birthplace was first completed in AD 339. The building there today dates mostly from the 500s.",s:"https://whc.unesco.org/en/list/1433/"},
+        {c:"Check the text",t:"Read Luke 2:13 closely. The armies of heaven were praising God and saying these words. Luke does not actually say they sang.",s:YVV("LUK.2.13-14")}],
+ vmean:"God did not send a message only. He gave His Son. Believing means trusting Him with your life, like leaning your full weight on a strong chair.",
+ pray:["Thank the Father for giving His Son","Pray for anyone in the family who has not trusted Jesus yet","Pray for people spending Christmas alone"]},
+25:{open:"Glory to God in highest heaven! Jesus, today is about You. We give You our joy and our whole day. Amen.",
+ analogy:"Like getting amazing exam results: you do not whisper it, you run home and tell everyone.",
+ watch:"BibleProject Luke 2 Christmas",
+ reflect:{me:"When God tells me to do something, do I hurry or say 'later'?",family:"What did each person do this Christmas that showed love?",school:"Who needs to hear good news from me this week?",memory:"Share the gift you remember most that was not a thing."},
+ facts:[{c:"History",t:"By the 300s, churches in the West were celebrating Jesus' birth on December 25, and many in the East on January 6.",s:"https://www.biblicalarchaeology.org/daily/people-cultures-in-the-Bible/Jesus-historical-Jesus/how-december-25-became-christmas/"},
+        {c:"Check the text",t:"The shepherds 'hurried' (2:16), and afterward they went back to their flocks (2:20). They met Jesus, then returned to work as changed men.",s:YVV("LUK.2.16-20")}],
+ vmean:"Two directions: glory goes up to God, and peace comes down to people. When God gets the glory at home, peace follows.",
+ pray:["Praise Jesus for who He is, one word each","Pray for peace between us","Pray for countries at war"]},
+26:{open:"Holy Spirit, You led Simeon to Jesus at the right moment. Lead our family to see Jesus tonight. Amen.",
+ analogy:"Like Lolo waiting at the gate for a child working abroad. He keeps looking down the road, because he trusts the promise.",
+ watch:"Simeon and Anna Luke 2 Bible story",
+ reflect:{me:"What am I tired of waiting for?",family:"What can we learn from the oldest people in our family?",school:"What good thing did I start and quit too early?",memory:"Share a prayer God answered after a long wait."},
+ facts:[{c:"Who is Anna?",t:"Anna was a prophet from the tribe of Asher. Her husband died after seven years of marriage, and she was still serving at the Temple in her old age.",s:YVV("LUK.2.36-37")},
+        {c:"Architecture",t:"The Temple platform that Herod built covers about 36 acres, bigger than 20 football fields. Some of its stones weigh about 80 tons.",s:"https://faith.nd.edu/temple-mount/"}],
+ vmean:"Simeon held a baby and called Him 'salvation'. Being saved is not a list to finish. It is a Person to hold on to. And He is for all people.",
+ pray:["Pray for our Lolos and Lolas","Ask for patience in one thing we are waiting for","Thank God His salvation is for all people"]},
+27:{open:"Lord, the wise men left home to look for You. Give us hearts that search for You more than anything else. Amen.",
+ analogy:"Like classmates who know the answer but never raise a hand, while the new student walks to the front. Knowing is not the same as going.",
+ watch:"BibleProject Matthew 2 wise men",
+ reflect:{me:"What do I know about God but not yet do?",family:"What takes first place in our mornings?",school:"Do people around me seek God? How can I help them?",memory:"Share a time you searched hard for something and found it."},
+ facts:[{c:"Word",t:"Matthew calls them magoi. The word was used for a Persian priestly class, and more widely for learned men and diviners. We get the word 'magic' from it.",s:"https://www.britannica.com/topic/Magus"},
+        {c:"Check the text",t:"The wise men did not arrive on Christmas night. Matthew says they entered a house and saw a child, and Herod asked about boys up to two years old.",s:YVV("MAT.2.11-16")}],
+ vmean:"Joy came at the end of a long search. God does not hide from people who really look for Him.",
+ pray:["Ask God to make us seekers","Pray for people who have never heard of Jesus","Give God our mornings"]},
+28:{open:"King Jesus, the wise men bowed before they gave. We bow our hearts to You first. Amen.",
+ analogy:"Like a birthday where the guest hugs you first, then hands you the gift. The bow came before the box.",
+ watch:"frankincense and myrrh how it is harvested",
+ reflect:{me:"What is the hardest thing for me to give Jesus: time, phone, money or attitude?",family:"What gift can we give Jesus together in 2027?",school:"What skill has God given me that I can use for others?",memory:"Share a gift that cost someone a real sacrifice."},
+ facts:[{c:"Later in the story",t:"Myrrh appears again at the end of Jesus' life. Nicodemus brought myrrh and aloes to prepare His body for burial.",s:YVV("JHN.19.39-40")},
+        {c:"Meaning",t:"Christians have long read the gifts as signs: gold for a king, frankincense for worship, myrrh for His death. Matthew himself does not explain them.",s:"https://www.worldhistory.org/Magi/"}],
+ vmean:"They brought their best, not their leftovers. God is worth our first hour, not our last five minutes.",
+ pray:["Offer Jesus one thing by name","Thank God for people who gave to us","Pray for families with nothing to give or receive"]},
+29:{open:"Father, You guided Joseph in the dark. Guide our family, and make us quick to obey. Amen.",
+ analogy:"Like a parent shouting 'Stop!' at the edge of a road. You obey first and ask why later, because you trust the voice.",
+ watch:"BibleProject Matthew 2 Egypt",
+ reflect:{me:"Where do I say 'later' when I should move now?",family:"How do we protect one another when things get hard?",school:"When is it right to walk away from danger or a bad group?",memory:"Share a time obeying quickly kept you safe."},
+ facts:[{c:"Bible detail",t:"Matthew records four dreams given to Joseph, and each time he did what God said. The Bible does not record a single word Joseph spoke.",s:YVV("MAT.2.13-23")},
+        {c:"Prophecy",t:"Matthew connects this trip to Hosea 11:1. God once brought Israel out of Egypt. Now Jesus walks the same road.",s:YVV("HOS.11.1")}],
+ vmean:"'That night.' Not next week. Joseph's love for God showed in how fast he moved.",
+ pray:["Pray for refugees and children in danger","Ask forgiveness for slow obedience","Thank God for protecting our family"]},
+30:{open:"Jesus, You were once twelve years old. You understand us. Teach our family to grow like You. Amen.",
+ analogy:"Like a champion who still washes the dishes at home. Being great did not make Jesus too big to obey.",
+ watch:"boy Jesus in the temple Luke 2 explained",
+ reflect:{me:"In which of the four areas do I need to grow: wisdom, body, God, or people?",family:"Do our children feel safe to ask us hard questions?",school:"Do I listen and ask, or only talk?",memory:"Parents: share a time you disobeyed your parents and what you learned."},
+ facts:[{c:"Archaeology",t:"Wide stone steps on the south side of the Temple Mount have been uncovered. Visitors to the Temple used them in Jesus' time.",s:"https://faith.nd.edu/temple-mount/"},
+        {c:"Check the text",t:"Mary and Joseph traveled a full day before they noticed. They thought Jesus was with relatives and friends in the group.",s:YVV("LUK.2.43-45")}],
+ vmean:"Jesus knew more than His parents, and He still obeyed them. Obedience is not for people who are small. It is for people who are strong.",
+ pray:["Kids: thank God for Mom and Dad","Parents: ask God for patience and gentleness","Ask to grow in wisdom, health, faith and friendships"]},
+31:{open:"Father, thank You for 31 nights. As this year ends, speak Your love over each of us. Amen.",
+ analogy:"Like a father who hugs his child before the game, not only after a win. The Father said 'I am pleased' before Jesus' public work began.",
+ watch:"BibleProject Baptism of Jesus",
+ reflect:{me:"Do I live to earn God's love, or because I already have it?",family:"What changed in our family these 31 nights?",school:"What kind of person do I want to be in 2027?",memory:"Share the night this December that touched you most."},
+ facts:[{c:"See all three",t:"The Son is in the water, the Spirit comes down like a dove, and the Father speaks from heaven. All three appear in one scene.",s:YVV("MAT.3.16-17")},
+        {c:"Timeline",t:"Luke says Jesus was about thirty when He began His public work. That means about eighteen quiet years after the Temple story.",s:YVV("LUK.3.23")}],
+ vmean:"Say this to each child tonight: 'You are my dearly loved child, and you bring me great joy.' That is how God speaks over all who belong to Jesus.",
+ pray:["Thank God for one gift from 2026","Give 2027 to Him: one word each","Pray that we finish the whole Bible together"]}
+});
+Object.assign(SCENE_EXTRA,{23:"light",24:"village",25:"light",26:"temple",27:"desert",28:"house",29:"desert",30:"temple",31:"river"});
+
+/* ================= FAMILY MONTH (December theme) =================
+   kuya/achii: [to parents, to each other, beating "later", to God]
+   live: this week's mission as a son / a daughter     home: one line to carry, per person */
+const MONTH={title:"Family month",line:"Better sons and daughters, better brothers and sisters, better parents."};
+const FAM={
+22:{kuya:["Make room for Mom and Dad: answer them with your eyes up, not on a screen.","Give Achii a turn before she has to ask.","Do the task that takes two minutes now, not later.","Give God the first ten minutes, not the leftover ones."],
+ achii:["Say 'Yes, Mom' or 'Yes, Dad' the first time.","Let your brothers join your game, even when it is slower.","Fix your things before you play.","Tell Jesus one thing you will make room for."],
+ live:{kuya:"Offer your seat or your turn to someone at home, without being told.",achii:"Share one thing you usually keep for yourself."},
+ home:{dad:"Make room: ten minutes with each child, phone away.",mom:"You do not need a perfect house. Jesus came to a full one.",kuya:"A strong man makes space for others.",achii:"There is always room for one more.",chibii:"Jesus slept in a manger."}},
+23:{kuya:["Do your chore the way you would if Dad were watching.","Protect your younger ones like a shepherd. Do not tease the one who is weaker.","The shepherds were awake and working. Start before you feel like it.","God notices faithful work that nobody claps for."],
+ achii:["Finish the job Mom gave you before you say you are done.","Help Chibii gently, like a small lamb.","Start with the smallest part. Then keep going.","Tell God 'I'm listening' before you sleep."],
+ live:{kuya:"Take one house job as yours this week. Do it daily without a reminder.",achii:"Pack or fix your own things tonight, before anyone asks."},
+ home:{dad:"Lead like a shepherd: be present, awake and gentle.",mom:"God sees the night work nobody sees.",kuya:"Be faithful when no one is watching.",achii:"Do not be afraid. Jesus is here.",chibii:"Baa! Jesus is born!"}},
+24:{kuya:["Thank Mom and Dad tonight for one real sacrifice they made for you.","Give Achii a sincere compliment. No jokes attached.","Do not leave everything for the last minute. Help prepare early.","Jesus is a gift you receive, not a prize you earn."],
+ achii:["Hug Mom and Dad and say why you love them.","Say sorry first if you had a fight today.","Help set the table before you are called.","Thank Jesus for coming for you, by name."],
+ live:{kuya:"Serve first tonight: food, chairs or cleanup.",achii:"Make a thank-you note for someone in the family."},
+ home:{dad:"The best gift to my children is a father who loves Jesus.",mom:"I can rest tonight. The Savior has come.",kuya:"I am loved so much that God gave His Son.",achii:"God's best gift to me has a name: Jesus.",chibii:"Happy birthday, Jesus!"}},
+25:{kuya:["When Mom or Dad calls, hurry like the shepherds.","Celebrate what Achii received. Do not compare gifts.","'Later' is often another word for 'no'. Go now.","Tell one friend why Christmas matters to you."],
+ achii:["Come the first time you are called.","Share your new things with your brothers.","Put away the wrapping and mess before you play more.","Sing or say one praise to God today."],
+ live:{kuya:"Lead the cleanup today and make it fun for the others.",achii:"Let someone else choose first today."},
+ home:{dad:"Glory to God first, then peace in my home.",mom:"Like Mary, I will keep these days in my heart.",kuya:"Hurry toward Jesus.",achii:"Good news is for sharing.",chibii:"Glory to God!"}},
+26:{kuya:["Ask Dad or Mom for advice this week, and really listen.","Be patient when Achii takes long. Someone waited for you too.","Anna did not quit. Finish one thing you left half-done.","Pray even when nothing seems to happen."],
+ achii:["Wait your turn to speak when Mom and Dad are talking.","Wait for your brothers without shouting.","Finish one thing before you start another.","Talk to God every night this week, even for one minute."],
+ live:{kuya:"Finish one unfinished school or house task before Sunday night.",achii:"Practice one skill for ten minutes a day this week."},
+ home:{dad:"God keeps His promises on His schedule.",mom:"Faithful prayer is never wasted.",kuya:"Finishers see what quitters miss.",achii:"Waiting with God is not wasting time.",chibii:"Big hug for Lolo and Lola!"}},
+27:{kuya:["You know what Mom and Dad expect. Do it before they say it.","Set the example. Achii and Chibii are following your star.","The wise men started a long trip with one step. Open the book and start.","Look for God before you look at your phone."],
+ achii:["Ask Mom, 'How can I help?' once today.","Say one kind thing to each brother.","Do your hardest task first, while you have energy.","Read or listen to one Bible verse in the morning."],
+ live:{kuya:"One week: Bible verse before any screen in the morning.",achii:"One week: make your bed before breakfast."},
+ home:{dad:"My children will follow where I walk, not where I point.",mom:"Seek Him first. The rest can wait.",kuya:"Do not only know it. Go and do it.",achii:"When I look for Jesus, I find joy.",chibii:"Follow the star!"}},
+28:{kuya:["Give Mom and Dad your best attitude, not what is left after gaming.","Do one of Achii's chores in secret.","Give your first hour to what matters, then play.","Offer God your talent, not only your prayers."],
+ achii:["Give Mom a gift of help today.","Let your brother have the bigger share once.","Give your homework your best writing, not your fastest.","Offer God your voice, your drawing or your kindness."],
+ live:{kuya:"Use one skill this week to help the family. Teach, fix or build.",achii:"Make or do one gift for someone who cannot repay you."},
+ home:{dad:"My family needs my time more than my money.",mom:"What I give in love, Jesus receives as worship.",kuya:"Bring your best, not your leftovers.",achii:"The best gift I can give Jesus is me.",chibii:"I give Jesus a flying kiss!"}},
+29:{kuya:["Joseph moved that same night. When Dad speaks, move within ten seconds.","If you see danger for Achii or Chibii, protect first and tell a parent.","Put your phone in another room when it is time to work.","If God says stop, stop, even if friends continue."],
+ achii:["Obey first, then ask why kindly.","Warn your brothers gently. Do not shout or tell on them just to win.","Count 5-4-3-2-1 and get up.","Trust God when you do not understand."],
+ live:{kuya:"Three days of first-time obedience. No 'wait' and no 'later'.",achii:"Three days of first-time obedience with a happy voice."},
+ home:{dad:"I will listen to God, then act for my family.",mom:"God goes ahead of us, even at night.",kuya:"Slow obedience is a kind of 'no'. Move now.",achii:"I obey because I trust.",chibii:"Go, go, go! Jesus is safe."}},
+30:{kuya:["At twelve, Jesus obeyed His parents. So can you.","Use what you know to help Achii learn, not to show off.","Growing takes daily practice: study, sleep and move your body.","Ask God and your parents your hard questions."],
+ achii:["Tell Mom and Dad where you are going, every time.","Ask your brother to teach you something, and say thank you.","Grow a little each day: ten minutes of reading.","God's house is a place where you belong."],
+ live:{kuya:"Pick one area to grow in 2027: wisdom, body, God or people. Tell the family.",achii:"Pick one area to grow in 2027: wisdom, body, God or people. Tell the family."},
+ home:{dad:"Fathers: do not provoke. Teach with patience.",mom:"I can treasure who my child is becoming.",kuya:"Strong people obey.",achii:"I am growing like Jesus.",chibii:"I obey Mommy and Daddy!"}},
+31:{kuya:["Tell Mom and Dad one thing you will do better in 2027.","Ask Achii: 'How can I be a better big brother?' Then listen.","Choose one lazy habit to leave in 2026. Say it out loud.","You are loved before you perform. Start 2027 from there."],
+ achii:["Thank Mom and Dad for one thing they taught you this year.","Tell your brothers: 'I'm glad you are my brother.'","Choose one 'later' habit to leave in 2026.","God is pleased with you because you belong to Jesus."],
+ live:{kuya:"Write one goal as a son, one as a brother and one with God for 2027.",achii:"Write one goal as a daughter, one as a sister and one with God for 2027."},
+ home:{dad:"I will tell my children I love them before they succeed.",mom:"God finishes what He starts in our family.",kuya:"Loved first, then sent.",achii:"I bring God joy.",chibii:"Splash! Happy New Year!"}}
+};
 
 const ERAS=[["Before Time","∞",""],["Creation","Creation",""],["Patriarchs","Abraham","c. 2000 BC"],["Exodus","Exodus","c. 1446 BC"],["Judges","Judges",""],["United Kingdom","Kings","c. 1010 BC"],["Divided Kingdom","Divided","931 BC"],["Exile","Exile","586 BC"],["Return & Rebuilding","Return","538 BC"],["Life of Jesus","Jesus","c. 5 BC"]];
 const KIND={F:["Promise fulfilled","l"],P:["Promise",""],A:["Heaven speaks","t"],B:["Before time","o"]};
@@ -934,9 +1164,9 @@ const BOOKS={
  "Matthew":["Matthew (also called Levi), a former tax collector and one of the twelve apostles (traditional)","Many evangelical scholars date it to the AD 50s–60s; many others say after AD 70"],
  "Ruth":["Unknown. Jewish tradition credits Samuel","Set in the time of the judges; written in or after King David's time, since it ends with David's family line"],
  "Luke":["Luke, the doctor and Paul's travel companion","Early 60s AD by many evangelical scholars; around AD 80 by others"]};
-const PIN={22:"bethlehem",15:"nazareth",16:"judea",19:"bethlehem",20:"bethlehem",21:"jerusalem",3:"bethlehem",4:"jerusalem",5:"galilee",6:"judah",7:"bethlehem",8:"jerusalem",9:"jerusalem",11:"jerusalem",12:"judea",13:"nazareth",14:"judea"};
-const MAPNOTE={22:"Bethlehem is a small hill town just south of Jerusalem. Jesus was born here.",17:"Jesus' family tree covers about 2,000 years, from Abraham to Joseph.",18:"Caesar's order came from Rome, far to the west across the Mediterranean Sea.",19:"Joseph and Mary walked south from Nazareth to Bethlehem.",21:"Herod ruled from Jerusalem. His hilltop fortress Herodium was near Bethlehem.",1:"Exact place unknown. Genesis 2 names the Tigris and Euphrates rivers, in today's Iraq.",2:"Haran is far to the north-east (in today's Turkey). Abram walked south into Canaan; Genesis 12:6 says he stopped at Shechem.",10:"Before creation, so no map tonight. Tonight's big idea: the Word came to live with us."};
-function mapSVG(n){const P={jerusalem:[118,196,"Jerusalem"],bethlehem:[114,212,"Bethlehem"],nazareth:[108,86,"Nazareth"],galilee:[124,70,"Galilee"],judah:[100,226,"Judah"],judea:[96,218,"Hill country of Judea"],shechem:[110,142,"Shechem"]};
+const PIN={23:"bethlehem",24:"bethlehem",25:"bethlehem",26:"jerusalem",27:"bethlehem",28:"bethlehem",29:"bethlehem",30:"jerusalem",31:"jordan",22:"bethlehem",15:"nazareth",16:"judea",19:"bethlehem",20:"bethlehem",21:"jerusalem",3:"bethlehem",4:"jerusalem",5:"galilee",6:"judah",7:"bethlehem",8:"jerusalem",9:"jerusalem",11:"jerusalem",12:"judea",13:"nazareth",14:"judea"};
+const MAPNOTE={23:"The shepherds were in fields near Bethlehem.",26:"The Temple stood in Jerusalem, about 10 km north of Bethlehem.",27:"The wise men came from the east to Jerusalem, then south to Bethlehem.",29:"The family fled south-west to Egypt, off this map, then settled north in Nazareth.",30:"Nazareth families walked south for several days to reach Jerusalem for Passover.",31:"The traditional site is on the east bank, north of the Dead Sea.",22:"Bethlehem is a small hill town just south of Jerusalem. Jesus was born here.",17:"Jesus' family tree covers about 2,000 years, from Abraham to Joseph.",18:"Caesar's order came from Rome, far to the west across the Mediterranean Sea.",19:"Joseph and Mary walked south from Nazareth to Bethlehem.",21:"Herod ruled from Jerusalem. His hilltop fortress Herodium was near Bethlehem.",1:"Exact place unknown. Genesis 2 names the Tigris and Euphrates rivers, in today's Iraq.",2:"Haran is far to the north-east (in today's Turkey). Abram walked south into Canaan; Genesis 12:6 says he stopped at Shechem.",10:"Before creation, so no map tonight. Tonight's big idea: the Word came to live with us."};
+function mapSVG(n){const P={jerusalem:[118,196,"Jerusalem"],bethlehem:[114,212,"Bethlehem"],nazareth:[108,86,"Nazareth"],galilee:[124,70,"Galilee"],judah:[100,226,"Judah"],judea:[96,218,"Hill country of Judea"],shechem:[110,142,"Shechem"],jordan:[140,192,"Baptism site"]};
  const k=n===2?"shechem":PIN[n];
  const pin=k?P[k]:null;
  return `<svg viewBox="0 0 220 300" role="img" aria-label="Map of the land of Israel" style="width:100%;max-width:300px;display:block;margin:0 auto">
@@ -948,7 +1178,9 @@ function mapSVG(n){const P={jerusalem:[118,196,"Jerusalem"],bethlehem:[114,212,"
  <text x="148" y="140" font-size="9" fill="var(--muted)" font-family="Nunito">Jordan River</text><text x="152" y="226" font-size="9" fill="var(--muted)" font-family="Nunito">Dead Sea</text>
  <text x="146" y="80" font-size="9" fill="var(--muted)" font-family="Nunito">Sea of Galilee</text>
  ${Object.entries(P).filter(([x])=>["jerusalem","bethlehem","nazareth"].includes(x)&&x!==k).map(([,v])=>`<circle cx="${v[0]}" cy="${v[1]}" r="3" fill="var(--muted)"/><text x="${v[0]-6}" y="${v[1]+3}" font-size="9" text-anchor="end" fill="var(--muted)" font-family="Nunito">${v[2]}</text>`).join("")}
- ${pin?`<circle cx="${pin[0]}" cy="${pin[1]}" r="12" fill="var(--terra)" opacity=".25"/><circle cx="${pin[0]}" cy="${pin[1]}" r="6" fill="var(--terra)"/><text x="${pin[0]-12}" y="${pin[1]+4}" font-size="12" font-weight="800" text-anchor="end" fill="var(--terra)" font-family="Nunito">${pin[2]}</text>`:""}
+ ${pin?`<circle cx="${pin[0]}" cy="${pin[1]}" r="12" fill="var(--terra)" opacity=".25"/><circle cx="${pin[0]}" cy="${pin[1]}" r="6" fill="var(--terra)"/><text x="${pin[0]+(k==="jordan"?12:-12)}" y="${pin[1]+4}" font-size="12" font-weight="800" text-anchor="${k==="jordan"?"start":"end"}" fill="var(--terra)" font-family="Nunito">${pin[2]}</text>`:""}
+ ${n===27||n===28?`<path d="M212 178 Q165 180 124 208" stroke="var(--terra)" stroke-width="3" stroke-dasharray="6 5" fill="none"/><text x="214" y="170" font-size="10" font-weight="800" text-anchor="end" fill="var(--terra)" font-family="Nunito">from the east</text>`:""}
+ ${n===29?`<path d="M111 222 Q108 262 98 292" stroke="var(--terra)" stroke-width="3" stroke-dasharray="6 5" fill="none"/><text x="110" y="284" font-size="10" font-weight="800" fill="var(--terra)" font-family="Nunito">↙ to Egypt</text>`:""}
  ${n===19?`<path d="M108 86 Q140 150 114 212" stroke="var(--terra)" stroke-width="3" stroke-dasharray="6 5" fill="none"/>`:""}
  ${n===2?`<path d="M200 20 L130 128" stroke="var(--terra)" stroke-width="3" stroke-dasharray="6 5" fill="none"/><text x="214" y="16" font-size="10" font-weight="800" text-anchor="end" fill="var(--terra)" font-family="Nunito">from Haran ↗</text>`:""}
  </svg>`}
@@ -957,7 +1189,7 @@ function hotInfo(d){const names=(CAST[d.n]||[]).map(c=>c[0]).filter(x=>!/voice|s
 function stars(n,seed,maxY){let s="";for(let i=0;i<n;i++){const x=rnd(400,seed+i*3),y=rnd(maxY,seed+i*7+1),r=(rnd(3,seed+i)+2)/3;s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity="${.4+rnd(6,i)/10}"/>`}return s}
 function sceneSVG(type,n){
  const G=(id,a,b)=>`<linearGradient id="${id}${n}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
- const sky={garden:["#7cc4ea","#fdebc4"],desert:["#0b1838","#3a3f78"],village:["#2a2f66","#f0a35a"],city:["#8fc9ea","#f8e6c2"],light:["#060a1c","#1d2348"],stump:["#a9d8ef","#f7ecd0"],temple:["#3a1d0e","#a8632e"],cosmos:["#02030c","#14123a"],house:["#3b356e","#f3a866"]}[type];
+ const sky={garden:["#7cc4ea","#fdebc4"],desert:["#0b1838","#3a3f78"],village:["#2a2f66","#f0a35a"],city:["#8fc9ea","#f8e6c2"],light:["#060a1c","#1d2348"],stump:["#a9d8ef","#f7ecd0"],temple:["#3a1d0e","#a8632e"],cosmos:["#02030c","#14123a"],house:["#3b356e","#f3a866"],river:["#7cc0e6","#fbeecb"]}[type];
  let b=`<svg viewBox="0 0 400 240" role="img" aria-label="Illustrated scene"><defs>${G("sk",sky[0],sky[1])}<radialGradient id="glow${n}"><stop offset="0" stop-color="#fff7cf"/><stop offset=".4" stop-color="#ffd76a" stop-opacity=".8"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></radialGradient></defs><rect width="400" height="240" fill="url(#sk${n})"/>`;
  const hills=(c1,c2)=>`<path d="M0 170 Q80 130 170 160 T400 150 V240 H0Z" fill="${c1}"/><path d="M0 200 Q120 170 230 195 T400 185 V240 H0Z" fill="${c2}"/>`;
  const house=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="0" y="0" width="40" height="30" fill="${c}"/><rect x="-3" y="-4" width="46" height="5" fill="#8b6a45"/><rect x="15" y="12" width="10" height="18" fill="#3b2a1a"/><rect x="5" y="8" width="7" height="6" fill="#ffd98a"/></g>`;
@@ -971,6 +1203,7 @@ function sceneSVG(type,n){
  if(type==="temple") b+=`<rect x="0" y="190" width="400" height="50" fill="#5a2f14"/>${[30,90,290,350].map(x=>`<rect x="${x-12}" y="40" width="24" height="150" fill="#c99a5b"/><rect x="${x-16}" y="34" width="32" height="10" fill="#e0b878"/>`).join("")}<rect x="160" y="150" width="80" height="45" fill="#d4a24c"/><rect x="155" y="145" width="90" height="8" fill="#f0c66a"/><path d="M185 145 q-15 -25 5 -45 q20 -20 0 -45 M210 145 q15 -30 -5 -55 q-15 -20 5 -40" stroke="#f3e6d0" stroke-width="5" fill="none" opacity=".75" stroke-linecap="round"/><circle cx="200" cy="140" r="40" fill="url(#glow${n})" opacity=".7"/><path d="M60 120 v-30 M48 98 h24" stroke="#f0c66a" stroke-width="4"/>${[48,60,72].map(x=>`<circle cx="${x}" cy="86" r="4" fill="#ffd76a"/>`).join("")}`;
  if(type==="cosmos") b+=stars(120,n,240)+`<circle cx="90" cy="70" r="80" fill="#5b3fa0" opacity=".25"/><circle cx="320" cy="180" r="90" fill="#2f5fa0" opacity=".25"/><circle cx="200" cy="120" r="120" fill="url(#glow${n})"/><circle cx="200" cy="120" r="20" fill="#fffbe6"/>${Array.from({length:16},(_,i)=>{const a=i*Math.PI/8;return `<path d="M${200+Math.cos(a)*28} ${120+Math.sin(a)*28} L${200+Math.cos(a)*(i%2?60:95)} ${120+Math.sin(a)*(i%2?60:95)}" stroke="#ffeeb0" stroke-width="2.5" opacity=".7"/>`}).join("")}`;
  if(type==="house") b+=stars(15,n,70)+hills("#6b6a45","#4c5a32")+`<rect x="150" y="110" width="120" height="85" fill="#d8bb8c"/><rect x="144" y="104" width="132" height="9" fill="#8b6a45"/><rect x="170" y="150" width="24" height="45" fill="#4a321c"/><rect x="220" y="128" width="26" height="22" fill="#ffd98a"/><path d="M233 128v22M220 139h26" stroke="#8b6a45" stroke-width="2"/><rect x="322" y="140" width="10" height="55" fill="#6b4a2b"/><circle cx="327" cy="130" r="26" fill="#6f8a4a"/><circle cx="310" cy="142" r="16" fill="#7f9a55"/><circle cx="345" cy="142" r="16" fill="#7f9a55"/>`;
+ if(type==="river") b+=`<circle cx="200" cy="40" r="90" fill="url(#glow${n})"/>${hills("#c9b478","#a9945a")}<path d="M150 158 Q230 185 190 205 Q150 222 210 240 H330 Q250 222 275 200 Q300 180 210 157Z" fill="#4f9fd0"/><path d="M200 185 q14 6 28 0 M205 210 q16 6 32 0" stroke="#cfeaf7" stroke-width="3" fill="none"/><path d="M200 62 q-22 -16 -34 -4 q14 4 20 14 q-4 10 -14 14 q20 6 34 -8 q14 6 26 -2 q-10 -4 -14 -12 q6 -12 22 -14 q-20 -10 -40 12Z" fill="#fff"/>${[60,75,90,330,345,360].map((x,i)=>`<path d="M${x} 200 q${i%2?6:-6} -26 0 -48" stroke="#5f7f3a" stroke-width="4" fill="none"/>`).join("")}`;
  return b+"</svg>"}
 let AC=null;
 function sfx(kind){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const a=AC,t=a.currentTime,g=a.createGain();g.connect(a.destination);
@@ -1019,7 +1252,7 @@ const ASKED=["dad","mom","kuya","achii"];
 const DEFAULT_CREW=[{id:"dad",name:"Dad",role:"Captain",c:"#2c4a9a"},{id:"mom",name:"Mom",role:"Captain",c:"#8a3f8f"},{id:"kuya",name:"Kuya",role:"Pilot",c:"#b8532a"},{id:"achii",name:"Achii",role:"Navigator",c:"#3f7a5a"},{id:"chibii",name:"Chibii",role:"Sound Crew",c:"#b9821d"}];
 const HINTS=["Something I noticed","Something I learned about God","A question I still have","Something I'll do tomorrow","A line that stuck with me"];
 const STICKERS=["❤️","😮","😄","🙏","⭐"];
-const PLACEQ={1:"Euphrates River",2:"Harran, Turkey",3:"Bethlehem",4:"Old City, Jerusalem",5:"Sea of Galilee",6:"Judean Mountains",7:"Bethlehem",8:"Old City, Jerusalem",9:"Temple Mount, Jerusalem",11:"Temple Mount, Jerusalem",12:"Ein Karem, Jerusalem",13:"Nazareth",14:"Ein Karem, Jerusalem",15:"Nazareth",16:"Ein Karem, Jerusalem",17:"Bethlehem",18:"Roman Forum, Rome",19:"Nazareth to Bethlehem",20:"Bethlehem",21:"Herodium",22:"Bethlehem"};
+const PLACEQ={1:"Euphrates River",2:"Harran, Turkey",3:"Bethlehem",4:"Old City, Jerusalem",5:"Sea of Galilee",6:"Judean Mountains",7:"Bethlehem",8:"Old City, Jerusalem",9:"Temple Mount, Jerusalem",11:"Temple Mount, Jerusalem",12:"Ein Karem, Jerusalem",13:"Nazareth",14:"Ein Karem, Jerusalem",15:"Nazareth",16:"Ein Karem, Jerusalem",17:"Bethlehem",18:"Roman Forum, Rome",19:"Nazareth to Bethlehem",20:"Bethlehem",21:"Herodium",22:"Bethlehem",23:"Shepherds' Field, Beit Sahour",24:"Church of the Nativity, Bethlehem",25:"Manger Square, Bethlehem",26:"Temple Mount, Jerusalem",27:"Bethlehem",28:"Bethlehem",29:"Alexandria, Egypt",30:"Southern Steps, Jerusalem",31:"Al-Maghtas, Jordan"};
 const YV=c=>`https://www.bible.com/bible/116/${c}.NLT`, YA=c=>`https://www.bible.com/audio-bible/116/${c}.NLT`;
 const YT=q=>TLW_YT?`${TLW_YT}/search?query=${encodeURIComponent(q)}`:`https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`;
 Object.assign(SCENE,SCENE_EXTRA);
@@ -1108,7 +1341,7 @@ const toast=m=>{const t=$("#toast");t.textContent=m;t.style.display="block";clea
 const rnd=(n,seed)=>{let x=Math.sin(seed*9301+49297)*233280;return Math.floor((x-Math.floor(x))*n)};
 const rng=v=>String(v).replace(/[–—]/g,"-");
 const N=d=>N2[d.n]||{q:{},facts:[],reflect:{},pray:[]};
-function who(d){return hotInfo(d)[1][1].replace(/, The /g,", the ")}
+function who(d){return d.who?d.who+".":hotInfo(d)[1][1].replace(/, The /g,", the ")}
 function weekDays(d){return DAYS.filter(x=>x.n<d.n&&x.n>=d.n-6)}
 const missionOf=d=>get("mt:"+d.n)||d.mission;
 
@@ -1149,24 +1382,14 @@ function renderTonight(){
 /* ================= GUIDED SESSION ================= */
 let step=0, quiz=null, share=0;
 const STEPS=[
- {name:"Opening prayer",draw:d=>`
+ {name:"OPENING PRAYER",draw:d=>`
    <p class="big"><b>${esc(crew(leaderOf(d)).name)}</b> opens in prayer. Everyone gets quiet first.</p>
    <div class="verse pray"><i>${esc(N(d).open)}</i></div>
    <p class="muted small">Pray it as written or in your own words.</p>`},
- {name:"Read",draw:d=>{const x=N(d);return `
-   <div class="note"><b>3 quick steps</b><br>① <b>${esc(crew(leaderOf(d)).name)}</b> reads each person's question <b>before</b> the reading.<br>② Read the passage (or Listen / Watch).<br>③ Next step: everyone answers.</div>
-   <h3 class="sh">① Questions to listen for</h3>
-   ${ASKED.map(id=>`<div class="qcard">${av(id,38)}<div><div class="qn">${esc(crew(id).name)}</div><div class="qq">${esc((x.q[id]||["Listen for one thing that surprised you"])[0])}</div></div></div>`).join("")}
-   <p class="muted small">${esc(crew("chibii").name)}: listen for an animal or a sound.</p>
-   <h3 class="sh">② Read</h3>${readBlock(d)}`}},
- {name:"Report back",draw:d=>{const x=N(d);return `
-   <p class="big">Each person answers their question. ${esc(crew(leaderOf(d)).name)} can tap <b>Show answer</b> to check.</p>
-   ${ASKED.map(id=>{const q=x.q[id]||["",""],f=get(`found:${d.n}:${id}`);return `<div class="qcard col">
-     <div class="qtop">${av(id,38)}<div><div class="qn">${esc(crew(id).name)}</div><div class="qq">${esc(q[0])}</div></div></div>
-     <div class="ans" id="ans-${id}" hidden><b>Answer:</b> ${esc(q[1])}</div>
-     <div class="row"><button class="btn g" data-show="${id}">Show answer</button><button class="btn ${f?"o":"g"}" data-found="${id}">${f?"✓ Found it!":"Found it?"}</button></div></div>`}).join("")}`}},
- {name:"Understand",draw:d=>{const x=N(d),m=d.readings[0],bk=m.label.replace(/\s\d+.*$/,""),B=BOOKS[bk],pq=PLACEQ[d.n];
-   const facts=[{c:d.fact.t,t:d.fact.b,s:""},...(x.facts||[])];return `
+ {name:"READ",draw:d=>`
+   <p class="big"><b>${esc(crew(leaderOf(d)).name)}</b> picks who reads aloud. Take turns, or tap Listen.</p>${readBlock(d)}`},
+ {name:"UNDERSTAND",draw:d=>{const x=N(d),m=d.readings[0],bk=m.label.replace(/\s\d+.*$/,""),B=BOOKS[bk],pq=PLACEQ[d.n];
+   const facts=[{c:d.fact.t,t:d.fact.b,s:d.fact.s||""},...(x.facts||[])];return `
    <div class="eyebrow">In plain words</div><p class="scene">${esc(d.scene)}</p>
    ${x.analogy?`<div class="analogy"><b>Think of it like this</b><br>${esc(x.analogy)}</div>`:""}
    ${x.watch?`<a class="btn g w" href="${YT(x.watch)}" target="_blank" rel="noopener" style="margin-top:10px">${ICON.play} Watch a short visual explainer</a>`:""}
@@ -1183,19 +1406,25 @@ const STEPS=[
    ${timeline(d.era)}
    <h3 class="sh">Real facts</h3>
    <div class="facts">${facts.map((f,i)=>`<div class="factc c${i%3}"><span class="chip">${esc(f.c)}</span><p>${esc(f.t)}</p>${f.s?`<a class="small" href="${esc(f.s)}" target="_blank" rel="noopener">Source</a>`:""}</div>`).join("")}</div>`}},
- {name:"Discuss",draw:d=>{const r=N(d).reflect||{};const A=[["me","Me","#2c4a9a"],["family","Our family","#8a3f8f"],["school","School & work","#3f7a5a"],["memory","Memories","#b8532a"]];return `
-   <p class="big">Pick one or two. Answer honestly: happy, sad, painful or challenging stories are all welcome here.</p>
+ {name:"REFLECTIONS",draw:d=>{const r=N(d).reflect||{},f=FAM[d.n];const A=[["me","Me","#2c4a9a"],["family","Our family","#8a3f8f"],["school","School & work","#3f7a5a"],["memory","Memories","#b8532a"]];
+   const K=["To Mom and Dad","To each other","No more 'later'","To God"];return `
+   ${f?`<div class="month"><b>${esc(MONTH.title)}</b><span>${esc(MONTH.line)}</span></div>`:""}
+   <h3 class="sh">1. Talk about it</h3>
+   <p>Pick one or two. Happy, sad, painful or challenging stories are all welcome. Parents, go first.</p>
    <div class="refl">${A.map(([k,l,c])=>r[k]?`<button class="rcard" data-r="${k}" style="--rc:${c}"><span class="rl">${l}</span><span class="rq">${esc(r[k])}</span></button>`:"").join("")}</div>
-   <p class="muted small">Parents, go first and be real. Listening is more important than fixing.</p>`}},
- {name:"Takeaways",draw:d=>drawTake(d)},
- {name:"Family quiz",sat:true,draw:d=>drawQuiz(d)},
- {name:"Live it",draw:d=>drawLive(d)},
- {name:"Memory verse",draw:d=>{const ty=SCENE[d.n]||"village";return `
+   ${f?`<h3 class="sh">2. For ${esc(crew("kuya").name)} and ${esc(crew("achii").name)}</h3>
+   <p>Each one reads their own card aloud, then picks <b>one line</b> to work on.</p>
+   <div class="kids">${["kuya","achii"].map(id=>`<div class="kidc" style="--rc:${crew(id).c}"><div class="kidh">${av(id,38)}<b>${esc(crew(id).name)}</b></div>${f[id].map((t,i)=>{const on=get(`pick:${d.n}:${id}`)===i;return `<button class="kl ${on?"on":""}" data-pick="${id}:${i}" aria-pressed="${on}"><span>${K[i]}${on?" · ✓ My pick":""}</span>${esc(t)}</button>`}).join("")}</div>`).join("")}</div>`:""}
+   <h3 class="sh" id="words">${f?"3":"2"}. My word and takeaway</h3>${drawTake(d)}`}},
+ {name:"FAMILY QUIZ",sat:true,draw:d=>drawQuiz(d)},
+ {name:"LIVE IT",draw:d=>drawLive(d)},
+ {name:"MEMORY VERSE",draw:d=>{const ty=SCENE[d.n]||"village";return `
    <div class="art">${sceneSVG(ty,d.n)}<div class="artv"><div class="verse2" id="verse">${d.verse.text.split(" ").map((w,i)=>`<span class="w">${esc(w)}</span>`).join(" ")}</div><div class="ref2">${esc(d.verse.ref)}</div></div></div>
    <div class="row" style="margin-top:12px"><button class="btn g" id="hideOne">Hide a word</button><button class="btn g" id="showAll">Show all</button></div>
    <p class="muted small">${esc(crew("achii").name)} runs it: read it 3 times together, then hide words one by one.</p>
-   <div class="analogy"><b>What it means</b><br>${esc(N(d).vmean||"")}</div>`}},
- {name:"Closing prayer",draw:d=>{const words=P.crew.map(c=>get(`take:${d.n}:${c.id}`)).filter(t=>t&&t.w).map(t=>t.w);return `
+   <div class="analogy"><b>What it means</b><br>${esc(N(d).vmean||"")}</div>
+   ${FAM[d.n]?`<h3 class="sh">Take it with you</h3><p>Each person reads their own line aloud.</p><div class="homes">${P.crew.map(c=>`<div class="homec" style="--tc:${crew(c.id).c}">${av(c.id,34)}<div><b>${esc(crew(c.id).name)}</b><p>${esc(FAM[d.n].home[c.id]||"")}</p></div></div>`).join("")}</div>`:""}`}},
+ {name:"CLOSING PRAYER",draw:d=>{const words=P.crew.map(c=>get(`take:${d.n}:${c.id}`)).filter(t=>t&&t.w).map(t=>t.w);return `
    <p class="big"><b>${esc(crew(leaderOf(d)).name)}</b> closes in prayer, in your own words, from tonight's reading and sharing.</p>
    <div class="note"><b>Pray about</b><ul>${(N(d).pray||[]).map(p=>`<li>${esc(p)}</li>`).join("")}${words.length?`<li>Tonight's words: <b>${words.map(esc).join(", ")}</b></li>`:""}<li>Tomorrow's mission: ${esc(missionOf(d))}</li></ul></div>
    <p class="big">${esc(crew("chibii").name)} says the big <b>Amen!</b></p>
@@ -1208,7 +1437,7 @@ function drawTake(d){const ids=P.crew.map(c=>c.id);
   <h3 class="sh">${esc(crew(leaderOf(d)).name)}: the ONE big idea</h3><textarea id="bigIdea" placeholder="Sum up tonight in one sentence">${esc(get("big:"+d.n)||"")}</textarea>
   <button class="btn g" id="againShare" style="margin-top:10px">Edit someone's takeaway</button>`;
  const id=ids[share],c=crew(id),t=get(`take:${d.n}:${id}`)||{};
- return `<p class="muted">Everyone shares, including the leader. <b>One word</b> for tonight, then <b>one sentence</b>: what will you remember?</p>
+ return `<p>Everyone shares, including the leader: <b>one word</b> for tonight, then <b>one sentence</b>.</p>
   <div class="stick">${ids.map((x,k)=>`<span class="chip2 ${k<share?"done":k===share?"now":""}">${esc(crew(x).name)}</span>`).join("")}</div>
   <div class="sharer">${av(id,60)}<h2>${esc(c.name)}</h2></div>
   ${id==="chibii"?`<p class="big">How did tonight's story make you feel?</p><div class="stickers">${STICKERS.map(s=>`<button data-stk="${s}" class="${t.w===s?"on":""}">${s}</button>`).join("")}</div>`:`
@@ -1221,34 +1450,35 @@ function drawLive(d){const prev=DAYS.find(x=>x.n===d.n-1),ids=P.crew.map(c=>c.id
  return `${prev?`<h3 class="sh">First: yesterday's mission</h3><div class="note">${esc(missionOf(prev))}</div>
    <p class="small muted">Tap each person who did it.</p>
    <div class="toggles">${ids.map(id=>{const v=get(`md:${prev.n}:${id}`);return `<button class="tg ${v?"on":""}" data-md="${id}">${av(id,28)} ${esc(crew(id).name)} ${v?"✓":""}</button>`}).join("")}</div>`:""}
-  <h3 class="sh">Tonight's mission (agree together)</h3>
+  <h3 class="sh">Our family mission</h3>
   <textarea id="mt">${esc(missionOf(d))}</textarea>
   <p class="small muted">Change the words until everyone is happy, then each person taps "I agree". No one is forced.</p>
   <div class="toggles">${ids.map(id=>{const v=get(`agree:${d.n}:${id}`);return `<button class="tg ${v?"on":""}" data-ag="${id}">${av(id,28)} ${esc(crew(id).name)} ${v?"✓ agree":""}</button>`}).join("")}</div>
-  <p class="big">${agree}/${ids.length} agreed${agree===ids.length?" 🎉":""}</p>`}
+  <p class="big">${agree}/${ids.length} agreed${agree===ids.length?" 🎉":""}</p>
+  ${FAM[d.n]?`<h3 class="sh">My own mission</h3><div class="homes">${[["kuya","as a son and brother"],["achii","as a daughter and sister"]].map(([id,w])=>`<div class="homec" style="--tc:${crew(id).c}">${av(id,34)}<div><b>${esc(crew(id).name)}</b> <span class="small muted">${w}</span><p>${esc(FAM[d.n].live[id])}</p></div></div>`).join("")}</div>`:""}`}
 function openFlow(){step=0;quiz=null;share=0;$("#flow").classList.add("on");document.body.style.overflow="hidden";drawFlow();pull()}
 function closeFlow(){$("#flow").classList.remove("on");document.body.style.overflow="";stopQuiz();renderAll()}
 function drawFlow(){const d=CUR,L=leaderOf(d),ST=stepsFor(d);
  $("#dots").innerHTML=ST.map((s,i)=>`<i class="${i<step?"d":i===step?"c":""}"></i>`).join("");
  $("#fin").innerHTML=`<div class="lead">${av(L,28)} Led by ${esc(crew(L).name)} · Step ${step+1} of ${ST.length}</div><h2 class="stepname">${ST[step].name}</h2>`+ST[step].draw(d);
  $("#fBack").style.visibility=step?"visible":"hidden";$("#fNext").textContent=step===ST.length-1?"Finish":"Next";bindFlow(d)}
+function keepScroll(){const y=$(".fbody").scrollTop;drawFlow();$(".fbody").scrollTop=y}
 function softRender(){const a=document.activeElement;if(a&&/INPUT|TEXTAREA/.test(a.tagName))return;
  if($("#flow").classList.contains("on")){const y=$(".fbody").scrollTop;drawFlow();$(".fbody").scrollTop=y}else renderAll()}
 function bindFlow(d){const q=s=>$("#fin").querySelector(s),qa=s=>$("#fin").querySelectorAll(s);
- qa("[data-show]").forEach(b=>b.onclick=()=>{const a=q("#ans-"+b.dataset.show);a.hidden=!a.hidden;b.textContent=a.hidden?"Show answer":"Hide answer"});
- qa("[data-found]").forEach(b=>b.onclick=()=>{const k=`found:${d.n}:${b.dataset.found}`;put(k,!get(k));if(get(k))sfx("bell");drawFlow()});
+ qa("[data-pick]").forEach(b=>b.onclick=()=>{const [id,i]=b.dataset.pick.split(":"),k=`pick:${d.n}:${id}`;put(k,get(k)===+i?null:+i);if(get(k)!=null)sfx("bell");keepScroll()});
  qa("[data-r]").forEach(b=>b.onclick=()=>b.classList.toggle("on"));
  const tw=q("#tw"),tt=q("#tt"),id=P.crew.map(c=>c.id)[share];
  const saveT=()=>put(`take:${d.n}:${id}`,{w:tw.value.trim(),t:tt.value.trim()});
  if(tw){tw.oninput=saveT;tt.oninput=saveT}
  q("#hint")&&(q("#hint").onclick=()=>{q("#hintx").textContent="Try: "+HINTS[Math.floor(Math.random()*HINTS.length)]});
- qa("[data-stk]").forEach(b=>b.onclick=()=>{put(`take:${d.n}:chibii`,{w:b.dataset.stk,t:""});sfx("bell");drawFlow()});
- q("#nextPerson")&&(q("#nextPerson").onclick=()=>{share++;sfx("drum");drawFlow();$(".fbody").scrollTop=0});
+ qa("[data-stk]").forEach(b=>b.onclick=()=>{put(`take:${d.n}:chibii`,{w:b.dataset.stk,t:""});sfx("bell");keepScroll()});
+ q("#nextPerson")&&(q("#nextPerson").onclick=()=>{share++;sfx("drum");keepScroll();const w=$("#words");w&&w.scrollIntoView({block:"start"})});
  q("#bigIdea")&&(q("#bigIdea").oninput=e=>put("big:"+d.n,e.target.value));
- q("#againShare")&&(q("#againShare").onclick=()=>{share=0;drawFlow()});
+ q("#againShare")&&(q("#againShare").onclick=()=>{share=0;keepScroll()});
  const prev=DAYS.find(x=>x.n===d.n-1);
- qa("[data-md]").forEach(b=>b.onclick=()=>{const k=`md:${prev.n}:${b.dataset.md}`;put(k,!get(k));drawFlow()});
- qa("[data-ag]").forEach(b=>b.onclick=()=>{const k=`agree:${d.n}:${b.dataset.ag}`;put(k,!get(k));if(get(k))sfx("bell");drawFlow()});
+ qa("[data-md]").forEach(b=>b.onclick=()=>{const k=`md:${prev.n}:${b.dataset.md}`;put(k,!get(k));keepScroll()});
+ qa("[data-ag]").forEach(b=>b.onclick=()=>{const k=`agree:${d.n}:${b.dataset.ag}`;put(k,!get(k));if(get(k))sfx("bell");keepScroll()});
  q("#mt")&&(q("#mt").onchange=e=>put("mt:"+d.n,e.target.value.trim()||d.mission));
  if(q("#quizGo")&&!quiz.timer)q("#quizGo").onclick=()=>{quiz.timer=setInterval(()=>{quiz.left--;const c=$("#clk");if(c)c.style.width=Math.max(0,quiz.left/20*100)+"%";if(quiz.left<=0){stopQuiz();quiz.ans="";drawFlow()}},1000);drawFlow()};
  qa("[data-opt]").forEach(b=>b.onclick=()=>{if(quiz.ans!=null)return;stopQuiz();quiz.ans=b.dataset.opt;if(quiz.ans===quiz.qs[quiz.q].a){quiz.score++;sfx("bell")}else sfx("drum");drawFlow()});
@@ -1282,7 +1512,8 @@ function renderJournal(){const has=DAYS.filter(dayHas);
  ${has.length?has.slice().reverse().map(d=>{const ids=P.crew.map(c=>c.id),agree=ids.filter(id=>get(`agree:${d.n}:${id}`)).length,did=ids.filter(id=>get(`md:${d.n}:${id}`)).length;return `<div class="card"><div class="eyebrow">Dec ${d.n} · led by ${esc(crew(leaderOf(d)).name)}</div><h3>${d.stamp} ${esc(d.title)}</h3>
   ${get("big:"+d.n)?`<p class="analogy"><b>Big idea:</b> ${esc(get("big:"+d.n))}</p>`:""}
   <div class="wall">${ids.map(id=>{const t=get(`take:${d.n}:${id}`);return t&&(t.w||t.t)?`<div class="tile" style="--tc:${crew(id).c}"><div class="tw">${esc(t.w||"…")}</div><div class="tt">${esc(t.t||"")}</div><div class="tn">${esc(crew(id).name)}</div></div>`:""}).join("")}</div>
-  <p class="small"><b>Mission:</b> ${esc(missionOf(d))}<br><span class="muted">${agree}/5 agreed · ${did}/5 did it</span></p></div>`}).join(""):`<div class="card"><p class="note">No entries yet. They appear after your first Takeaways step.</p></div>`}`;
+  ${["kuya","achii"].map(id=>{const i=get(`pick:${d.n}:${id}`);return i!=null&&FAM[d.n]?`<p class="small"><b>${esc(crew(id).name)} is working on:</b> ${esc(FAM[d.n][id][i])}</p>`:""}).join("")}
+  <p class="small"><b>Mission:</b> ${esc(missionOf(d))}<br><span class="muted">${agree}/5 agreed · ${did}/5 did it</span></p></div>`}).join(""):`<div class="card"><p class="note">No entries yet. They appear after your first Reflections step.</p></div>`}`;
  $("#copyJ").onclick=()=>{try{navigator.clipboard.writeText(journalText()||"No entries yet").then(()=>toast("Copied. Paste it in your family chat."))}catch(e){toast("Copy isn't allowed here")}}}
 
 /* ================= PASSPORT ================= */
@@ -1306,13 +1537,11 @@ function renderGuide(){const c=code();
   ${P.crew.map(c=>`<div style="display:flex;gap:10px;align-items:center;margin:10px 0">${av(c.id,40)}<div style="flex:1"><input type="text" data-crew="${c.id}" value="${esc(c.name)}" aria-label="${esc(c.role)} name"><div class="muted small">${esc(c.role)}</div></div></div>`).join("")}</div>
  <div class="card"><h2>How a night works (about 45 min)</h2><ol class="how2">
   <li><b>Opening prayer</b>: the leader prays a prayer tied to tonight's reading.</li>
-  <li><b>Read</b>: the leader first reads each person's question, then the passage is read (Read, Listen or Watch).</li>
-  <li><b>Report back</b>: everyone answers; the leader can show the answer.</li>
+  <li><b>Read</b>: the main passage and the connection verse (Read, Listen or Watch).</li>
   <li><b>Understand</b>: plain words, an everyday analogy, who/where/when/writer, a then-and-now map, real facts.</li>
-  <li><b>Discuss</b>: reflection questions about me, our family, school/work and memories.</li>
-  <li><b>Takeaways</b>: everyone gives one word and one sentence. The leader sums up the big idea.</li>
-  <li><b>Live it</b>: check yesterday's mission, then agree together on tomorrow's.</li>
-  <li><b>Memory verse</b>: verse art, hide-a-word game, and what it means.</li>
+  <li><b>Reflections</b>: talk about it, a card each for Kuya and Achii, then everyone gives one word and one sentence.</li>
+  <li><b>Live it</b>: check yesterday's mission, agree on the family mission, then Kuya and Achii read their own.</li>
+  <li><b>Memory verse</b>: verse art, hide-a-word game, what it means, and one line for each person.</li>
   <li><b>Closing prayer</b>: the leader prays from tonight's reading and sharing, Chibii's Amen, then stamp the passport.</li>
   <li><b>Saturdays</b>: add a family quiz on the week.</li></ol></div>
  <div class="card"><h2>Install (use Chrome)</h2>
@@ -1322,7 +1551,7 @@ function renderGuide(){const c=code();
  <div class="card"><h2>Crew rules</h2><p><b>One team.</b> No points between siblings.</p><p><b>Grace.</b> 5 of 7 nights is a full week.</p><p><b>Every question is welcome.</b></p><p><b>Missions are agreed, never forced.</b></p></div>
  <div class="card"><h2>Fix a stuck device</h2><p class="small">This only clears <b>this device's offline copy</b> and its settings. <b>Family data stays safe</b> in Dad's Google Sheet and comes back on the next sync. Use it only if this device shows wrong information.</p>
   <label class="lbl">Type CLEAR to confirm</label><input type="text" id="clrIn" placeholder="CLEAR"><button class="btn g w" id="clrBtn" style="margin-top:8px" disabled>Clear this device's copy</button>
-  <p class="muted small" style="margin-top:12px">Scripture quotations are taken from the <i>Holy Bible</i>, New Living Translation, copyright © 1996, 2004, 2015 by Tyndale House Foundation. Used by permission of Tyndale House Publishers, Carol Stream, Illinois 60188. All rights reserved. The Limitless Way · Family Bible Devotion 2027 · v1.2</p></div>`;
+  <p class="muted small" style="margin-top:12px">Scripture quotations are taken from the <i>Holy Bible</i>, New Living Translation, copyright © 1996, 2004, 2015 by Tyndale House Foundation. Used by permission of Tyndale House Publishers, Carol Stream, Illinois 60188. All rights reserved. The Limitless Way · Family Bible Devotion 2027 · v1.3</p></div>`;
  const d1=$("#syncDot");if(d1){$("#syncDot3").style.background=d1.style.background;$("#syncLbl3").textContent=d1.title}
  $("#codeBtn")&&($("#codeBtn").onclick=()=>{const v=$("#codeIn").value.trim();if(!v)return;ls.set("tlw-code",v);toast("Connecting…");pull().then(()=>{push();renderGuide()})});
  $("#syncNow").onclick=()=>{push();pull().then(()=>toast($("#syncDot").title))};

@@ -28,9 +28,8 @@ Removed on request: questions before reading, Report back. Do not bring them bac
 YouVersion links; one family, no logins; offline entries queue then sync; one calendar alert; zero budget; no live AI; nicknames only (never real names, ages or birthdays in this public repo); success = finished, shared, enjoyed.
 
 ## Status (22 Dec 2026)
-- LIVE: v1.2 (nights 1-22, old 9-step flow).
-- src/ here is v1.3: nights 1-31 and the new flow. WAITING FOR DAD'S REVIEW. Do not publish index.html until he approves.
-- Pending: TLW YouTube channel link (TLW_YT in main.js.part), 2027 reading plan (order being confirmed; starts 1 Jan), logo choice.
+- LIVE: v1.3 (nights 1-31, 7-step flow). Approved by Dad on 22 Dec 2026. src/ matches index.html.
+- Pending: TLW YouTube channel link (TLW_YT in main.js.part), 2027 reading plan (order being confirmed; starts 1 Jan), logo choice, app name.
 
 ## Handover (Claude or ChatGPT)
 After each session, update Status above: done, pending, decisions.
