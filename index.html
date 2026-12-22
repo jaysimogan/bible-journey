@@ -579,10 +579,25 @@ const DAYS = [
    verse:{text:"Where is the newborn king of the Jews? We saw his star as it rose, and we have come to worship him.", ref:"Matthew 2:2 (NLT)"},
    prayer:"Jesus, You are our King. Take the throne of our hearts."
  }
+ ,
+ { n:22, date:"2026-12-22", wk:"Tue", kind:"F", title:"No Guest Room",
+   stamp:"🚪", place:"Bethlehem", when:"c. 6–4 BC", era:"Life of Jesus",
+   readings:[{label:"Luke 2", code:"LUK.2", verses:"6–7"}],
+   bonus:{label:"2 Corinthians 8:9", code:"2CO.8.9", why:"Jesus chose to become poor so that we could become rich in Him."},
+   focus:"Luke 2:6–7",
+   scene:"Mary and Joseph have reached Bethlehem. While they are there, the time comes for the baby to be born. There is no lodging available for them, so Mary wraps her firstborn son snugly in strips of cloth and lays him in a manger, a feeding box for animals. The King of kings begins His life in the humblest spot.",
+   jian:"Baby Jesus had no bed, so He slept where the animals eat. 👶🌾",
+   prop:"A small box or basket with a towel, as a manger",
+   fact:{t:"One Greek word", b:"The word behind 'lodging' is kataluma. Luke uses it again for the upstairs room of the Last Supper (Luke 22:11), so many scholars think the family guest room was full. It is an interpretation, and Bible translations differ."},
+   wonder:["Why would God's Son start life in a feeding box?","Who around us has no room made for them?","What is filling up our hearts and schedule, leaving no room for Jesus?"],
+   mission:"Make room tomorrow: give one person your seat, your time or your full attention, with no phone.",
+   verse:{text:"She wrapped him snugly in strips of cloth and laid him in a manger, because there was no lodging available for them.", ref:"Luke 2:7 (NLT)"},
+   prayer:"Jesus, there is room for You in our hearts and in our home."
+ }
 ];
 
 const COMING = [
- [22,"No Guest Room"],[23,"Shepherds at Night"],[24,"Christmas Eve: Jesus Is Born"],[25,"Christmas Day: Glory to God!"],
+[23,"Shepherds at Night"],[24,"Christmas Eve: Jesus Is Born"],[25,"Christmas Day: Glory to God!"],
  [26,"Simeon and Anna"],[27,"The Wise Men's Star"],[28,"Gifts of Gold, Frankincense, Myrrh"],[29,"Escape to Egypt"],[30,"The Boy in the Temple"],[31,"The Jordan & Launch 2027"]
 ];
 
@@ -611,7 +626,8 @@ Object.assign(CAST,{
  18:[["Caesar Augustus","Unroll the decree and read it"],["Messenger","Run around the house announcing it"],["Joseph","Scratch your head: 'Bethlehem?'"],["The scroll","Roll and unroll"]],
  19:[["Joseph","Lead the way and carry the bag"],["Mary","Walk slowly and carefully"],["Traveler","Wave as you pass by"],["The donkey (not in the Bible!)","Hee-haw, then giggle"]],
  20:[["Ruth","Pick up grain in the field"],["Boaz","Welcome Ruth kindly"],["Naomi","Hold baby Obed and smile"],["The baker","Pass out the bread"]],
- 21:[["King Herod","Pace around, worried and grumpy"],["Wise man","Ask: 'Where is the newborn king?'"],["Palace guard","Stand at attention"],["The star","Twinkle with your fingers"]]
+ 21:[["King Herod","Pace around, worried and grumpy"],["Wise man","Ask: 'Where is the newborn king?'"],["Palace guard","Stand at attention"],["The star","Twinkle with your fingers"]],
+ 22:[["Mary","Wrap the baby snugly in a towel"],["Joseph","Knock and look for a place"],["Busy host","Say: 'Our room is full!'"],["The manger","Hold the box steady like a little bed"]]
 });
 
 /* ===== Nightly devotion content (v1.0). Edit freely; one entry per night. =====
@@ -876,9 +892,22 @@ const N2={
  facts:[{c:"Archaeology",t:"In 2007 archaeologist Ehud Netzer announced he had found Herod's tomb at Herodium, his hilltop fortress near Bethlehem.",s:"https://embassies.gov.il/MFA/IsraelExperience/history/Pages/Tomb%20of%20King%20Herod%20discovered%2008-May-2007.aspx"},
         {c:"History",t:"Jerusalem's Western Wall is part of the retaining wall Herod built around 19 BC to expand the Temple Mount.",s:"https://www.britannica.com/topic/Western-Wall"}],
  vmean:"The wise men traveled far just to worship the newborn King. Herod had a crown, but they bowed to the real King. Worship means giving Jesus first place.",
- pray:["Crown Jesus King of our hearts","Pray for leaders who rule by fear","Ask God for worshipping hearts like the wise men"]}
+ pray:["Crown Jesus King of our hearts","Pray for leaders who rule by fear","Ask God for worshipping hearts like the wise men"]},
+22:{open:"Lord Jesus, You came low to lift us up. Make room in our hearts tonight as we read. Amen.",
+ q:{dad:["Where were Mary and Joseph when the time came for the baby to be born?","In Bethlehem. 'While they were there' (2:6)."],
+    mom:["What did Mary wrap her son in?","Strips of cloth, snugly (2:7)."],
+    kuya:["Why did Mary lay Him in a manger?","There was no lodging available for them (2:7)."],
+    achii:["Where did baby Jesus sleep?","In a manger, a feeding box for animals (2:7)."]},
+ analogy:"Like a full house at a fiesta: every bed is taken, so the latecomers squeeze in wherever they can. God's Son took the leftover space, so nobody can say they are too low for Him.",
+ watch:"BibleProject Christmas story Luke 2",
+ reflect:{me:"What takes up the room in my heart that belongs to Jesus?",family:"Is our home a place where people feel there is room for them?",school:"Who gets left out at school or work, and how can I make space?",memory:"Share a time someone made room for you."},
+ facts:[{c:"Language",t:"Luke's word kataluma also means the guest room of the Last Supper (Luke 22:11). For the inn in the Good Samaritan story he used a different word (Luke 10:34).",s:"https://tyndale.cam.ac.uk/explore/articles/not-in-that-poor-lowly-stable/"},
+        {c:"Archaeology",t:"Ancient Israelite houses often kept the family's animals indoors at night, on the ground floor, with feeding troughs close by.",s:"https://library.biblicalarchaeology.org/?p=9770"},
+        {c:"Check the text",t:"Read Luke 2:1–7 again: it mentions no donkey, no innkeeper and no stable. Those come from later tradition and storytelling.",s:"https://www.bible.com/bible/116/LUK.2.1-7.NLT"}],
+ vmean:"Jesus did not wait for a perfect place. He came into a crowded, ordinary home life. He still comes to anyone who makes room.",
+ pray:["Make room for Jesus in our hearts and schedule","Pray for families with no home this Christmas","Ask for eyes to notice who is left out"]}
 };
-const SCENE_EXTRA={15:"house",16:"house",17:"garden",18:"city",19:"desert",20:"village",21:"city"};
+const SCENE_EXTRA={15:"house",16:"house",17:"garden",18:"city",19:"desert",20:"village",21:"city",22:"house"};
 
 const ERAS=[["Before Time","∞",""],["Creation","Creation",""],["Patriarchs","Abraham","c. 2000 BC"],["Exodus","Exodus","c. 1446 BC"],["Judges","Judges",""],["United Kingdom","Kings","c. 1010 BC"],["Divided Kingdom","Divided","931 BC"],["Exile","Exile","586 BC"],["Return & Rebuilding","Return","538 BC"],["Life of Jesus","Jesus","c. 5 BC"]];
 const KIND={F:["Promise fulfilled","l"],P:["Promise",""],A:["Heaven speaks","t"],B:["Before time","o"]};
@@ -905,8 +934,8 @@ const BOOKS={
  "Matthew":["Matthew (also called Levi), a former tax collector and one of the twelve apostles (traditional)","Many evangelical scholars date it to the AD 50s–60s; many others say after AD 70"],
  "Ruth":["Unknown. Jewish tradition credits Samuel","Set in the time of the judges; written in or after King David's time, since it ends with David's family line"],
  "Luke":["Luke, the doctor and Paul's travel companion","Early 60s AD by many evangelical scholars; around AD 80 by others"]};
-const PIN={15:"nazareth",16:"judea",19:"bethlehem",20:"bethlehem",21:"jerusalem",3:"bethlehem",4:"jerusalem",5:"galilee",6:"judah",7:"bethlehem",8:"jerusalem",9:"jerusalem",11:"jerusalem",12:"judea",13:"nazareth",14:"judea"};
-const MAPNOTE={17:"Jesus' family tree covers about 2,000 years, from Abraham to Joseph.",18:"Caesar's order came from Rome, far to the west across the Mediterranean Sea.",19:"Joseph and Mary walked south from Nazareth to Bethlehem.",21:"Herod ruled from Jerusalem. His hilltop fortress Herodium was near Bethlehem.",1:"Exact place unknown. Genesis 2 names the Tigris and Euphrates rivers, in today's Iraq.",2:"Haran is far to the north-east (in today's Turkey). Abram walked south into Canaan; Genesis 12:6 says he stopped at Shechem.",10:"Before creation, so no map tonight. Tonight's big idea: the Word came to live with us."};
+const PIN={22:"bethlehem",15:"nazareth",16:"judea",19:"bethlehem",20:"bethlehem",21:"jerusalem",3:"bethlehem",4:"jerusalem",5:"galilee",6:"judah",7:"bethlehem",8:"jerusalem",9:"jerusalem",11:"jerusalem",12:"judea",13:"nazareth",14:"judea"};
+const MAPNOTE={22:"Bethlehem is a small hill town just south of Jerusalem. Jesus was born here.",17:"Jesus' family tree covers about 2,000 years, from Abraham to Joseph.",18:"Caesar's order came from Rome, far to the west across the Mediterranean Sea.",19:"Joseph and Mary walked south from Nazareth to Bethlehem.",21:"Herod ruled from Jerusalem. His hilltop fortress Herodium was near Bethlehem.",1:"Exact place unknown. Genesis 2 names the Tigris and Euphrates rivers, in today's Iraq.",2:"Haran is far to the north-east (in today's Turkey). Abram walked south into Canaan; Genesis 12:6 says he stopped at Shechem.",10:"Before creation, so no map tonight. Tonight's big idea: the Word came to live with us."};
 function mapSVG(n){const P={jerusalem:[118,196,"Jerusalem"],bethlehem:[114,212,"Bethlehem"],nazareth:[108,86,"Nazareth"],galilee:[124,70,"Galilee"],judah:[100,226,"Judah"],judea:[96,218,"Hill country of Judea"],shechem:[110,142,"Shechem"]};
  const k=n===2?"shechem":PIN[n];
  const pin=k?P[k]:null;
@@ -990,7 +1019,7 @@ const ASKED=["dad","mom","kuya","achii"];
 const DEFAULT_CREW=[{id:"dad",name:"Dad",role:"Captain",c:"#2c4a9a"},{id:"mom",name:"Mom",role:"Captain",c:"#8a3f8f"},{id:"kuya",name:"Kuya",role:"Pilot",c:"#b8532a"},{id:"achii",name:"Achii",role:"Navigator",c:"#3f7a5a"},{id:"chibii",name:"Chibii",role:"Sound Crew",c:"#b9821d"}];
 const HINTS=["Something I noticed","Something I learned about God","A question I still have","Something I'll do tomorrow","A line that stuck with me"];
 const STICKERS=["❤️","😮","😄","🙏","⭐"];
-const PLACEQ={1:"Euphrates River",2:"Harran, Turkey",3:"Bethlehem",4:"Old City, Jerusalem",5:"Sea of Galilee",6:"Judean Mountains",7:"Bethlehem",8:"Old City, Jerusalem",9:"Temple Mount, Jerusalem",11:"Temple Mount, Jerusalem",12:"Ein Karem, Jerusalem",13:"Nazareth",14:"Ein Karem, Jerusalem",15:"Nazareth",16:"Ein Karem, Jerusalem",17:"Bethlehem",18:"Roman Forum, Rome",19:"Nazareth to Bethlehem",20:"Bethlehem",21:"Herodium"};
+const PLACEQ={1:"Euphrates River",2:"Harran, Turkey",3:"Bethlehem",4:"Old City, Jerusalem",5:"Sea of Galilee",6:"Judean Mountains",7:"Bethlehem",8:"Old City, Jerusalem",9:"Temple Mount, Jerusalem",11:"Temple Mount, Jerusalem",12:"Ein Karem, Jerusalem",13:"Nazareth",14:"Ein Karem, Jerusalem",15:"Nazareth",16:"Ein Karem, Jerusalem",17:"Bethlehem",18:"Roman Forum, Rome",19:"Nazareth to Bethlehem",20:"Bethlehem",21:"Herodium",22:"Bethlehem"};
 const YV=c=>`https://www.bible.com/bible/116/${c}.NLT`, YA=c=>`https://www.bible.com/audio-bible/116/${c}.NLT`;
 const YT=q=>TLW_YT?`${TLW_YT}/search?query=${encodeURIComponent(q)}`:`https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`;
 Object.assign(SCENE,SCENE_EXTRA);
@@ -1293,7 +1322,7 @@ function renderGuide(){const c=code();
  <div class="card"><h2>Crew rules</h2><p><b>One team.</b> No points between siblings.</p><p><b>Grace.</b> 5 of 7 nights is a full week.</p><p><b>Every question is welcome.</b></p><p><b>Missions are agreed, never forced.</b></p></div>
  <div class="card"><h2>Fix a stuck device</h2><p class="small">This only clears <b>this device's offline copy</b> and its settings. <b>Family data stays safe</b> in Dad's Google Sheet and comes back on the next sync. Use it only if this device shows wrong information.</p>
   <label class="lbl">Type CLEAR to confirm</label><input type="text" id="clrIn" placeholder="CLEAR"><button class="btn g w" id="clrBtn" style="margin-top:8px" disabled>Clear this device's copy</button>
-  <p class="muted small" style="margin-top:12px">Scripture quotations are taken from the <i>Holy Bible</i>, New Living Translation, copyright © 1996, 2004, 2015 by Tyndale House Foundation. Used by permission of Tyndale House Publishers, Carol Stream, Illinois 60188. All rights reserved. The Limitless Way · Family Bible Devotion 2027 · v1.1</p></div>`;
+  <p class="muted small" style="margin-top:12px">Scripture quotations are taken from the <i>Holy Bible</i>, New Living Translation, copyright © 1996, 2004, 2015 by Tyndale House Foundation. Used by permission of Tyndale House Publishers, Carol Stream, Illinois 60188. All rights reserved. The Limitless Way · Family Bible Devotion 2027 · v1.2</p></div>`;
  const d1=$("#syncDot");if(d1){$("#syncDot3").style.background=d1.style.background;$("#syncLbl3").textContent=d1.title}
  $("#codeBtn")&&($("#codeBtn").onclick=()=>{const v=$("#codeIn").value.trim();if(!v)return;ls.set("tlw-code",v);toast("Connecting…");pull().then(()=>{push();renderGuide()})});
  $("#syncNow").onclick=()=>{push();pull().then(()=>toast($("#syncDot").title))};
