@@ -1,0 +1,28 @@
+/* Scene type + cast for each night. Cast = 4 roles: first 3 go to the non-leaders, the 4th is always Chibii's (toddler-easy). The leader is the Narrator. */
+const SCENE={1:"garden",2:"desert",3:"village",4:"city",5:"light",6:"stump",7:"village",8:"city",9:"temple",10:"cosmos",11:"temple",12:"house",13:"house",14:"house"};
+const CAST={
+ 1:[["Adam","Hide behind the 'tree' (a chair)"],["Eve","Point at the fruit, then look sad"],["God's voice","Call out gently: 'Where are you?'"],["The serpent","Slither and hiss: sssss!"]],
+ 2:[["Abram","Pack an imaginary bag and start walking"],["Sarai","Wave goodbye to your old home"],["God's voice","Say: 'Go to the land I will show you!'"],["The sheep","Baa and follow Abram!"]],
+ 3:[["Samuel","Walk past each brother shaking your head"],["David","Run in from the sheep field"],["Jesse","Call your sons in one by one"],["The sheep","Baa from the field!"]],
+ 4:[["King Ahaz","Fold your arms: 'No sign for me!'"],["Isaiah","Unroll the scroll and announce the sign"],["Messenger","Run in: 'Enemy armies are coming!'"],["Scared townsperson","Shiver and hide"]],
+ 5:[["Isaiah","Announce the four names of the child"],["People in the dark","Sit very still, then cheer when the light comes"],["Assyrian soldier","March in, stomp stomp"],["The great light","Switch the flashlight ON!"]],
+ 6:[["The old stump","Crouch low and stay still"],["The new shoot","Grow up slowly from the stump"],["The wolf","Howl, then play nicely"],["The lamb","Baa and play with the wolf"]],
+ 7:[["Micah","Point to the small village"],["King Herod","Pace around worried: 'Where?!'"],["Bible expert","Read out loud: 'Bethlehem!'"],["The star","Twinkle over the little house"]],
+ 8:[["Philip","Run beside the chariot"],["Ethiopian official","Read the scroll, puzzled"],["The Servant","Stay silent and gentle"],["The lamb","Baa softly"]],
+ 9:[["Malachi","Announce: 'I am sending my messenger!'"],["The people","Shrug: 'Why bother?'"],["The messenger","Shout 'Get ready!' from the desert"],["The trumpet","Toot toot!"]],
+ 10:[["John the writer","Write in the air: 'In the beginning…'"],["The darkness","Try to blow out the light (and fail!)"],["Neighbor","Open your door and welcome the Word"],["The Light","Shine the flashlight!"]],
+ 11:[["Zechariah","Burn the incense, then jump in fright"],["Angel Gabriel","Appear suddenly: 'Don't be afraid!'"],["Crowd outside","Pray, then wonder why he's taking so long"],["The incense smoke","Wiggle your fingers up like smoke"]],
+ 12:[["Zechariah","Explain with your hands only, no talking!"],["Elizabeth","Smile big: 'How kind the Lord is!'"],["Neighbor","Guess what Zechariah is saying"],["Baby John","Give a tiny kick!"]],
+ 13:[["Mary","Listen, wonder, then say 'Yes!'"],["Angel Gabriel","Deliver heaven's message"],["Joseph","Look surprised when you hear the news"],["The dove","Flap your wings gently"]],
+ 14:[["Mary","Hurry in and say hello"],["Elizabeth","Shout a blessing"],["Zechariah","Nod happily (still can't talk!)"],["Baby John","Jump for joy!"]]
+};
+Object.assign(CAST,{
+ 15:[["Joseph","Toss and turn, then wake up and obey"],["Mary","Wait quietly and pray"],["Angel","Whisper: 'Don't be afraid! Name Him Jesus'"],["The pillow","Lay your head down and snore"]],
+ 16:[["Zechariah","Write 'His name is John', then sing!"],["Elizabeth","Say: 'His name is John!'"],["Neighbor","Gasp: 'But no one in the family has that name!'"],["Baby John","Cry like a newborn baby"]],
+ 17:[["Abraham","Start the family tree"],["King David","Wear the crown in the middle of the tree"],["Ruth","Wave from the family tree"],["The tree","Stand tall with arms like branches"]],
+ 18:[["Caesar Augustus","Unroll the decree and read it"],["Messenger","Run around the house announcing it"],["Joseph","Scratch your head: 'Bethlehem?'"],["The scroll","Roll and unroll"]],
+ 19:[["Joseph","Lead the way and carry the bag"],["Mary","Walk slowly and carefully"],["Traveler","Wave as you pass by"],["The donkey (not in the Bible!)","Hee-haw, then giggle"]],
+ 20:[["Ruth","Pick up grain in the field"],["Boaz","Welcome Ruth kindly"],["Naomi","Hold baby Obed and smile"],["The baker","Pass out the bread"]],
+ 21:[["King Herod","Pace around, worried and grumpy"],["Wise man","Ask: 'Where is the newborn king?'"],["Palace guard","Stand at attention"],["The star","Twinkle with your fingers"]],
+ 22:[["Mary","Wrap the baby snugly in a towel"],["Joseph","Knock and look for a place"],["Busy host","Say: 'Our room is full!'"],["The manger","Hold the box steady like a little bed"]]
+});

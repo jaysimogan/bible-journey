@@ -1,0 +1,330 @@
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+/* ================= SETTINGS ================= */
+const FORM_URL="https://docs.google.com/forms/d/e/1FAIpQLSdj-XSsi08ZGo0_vNAQqzfRJOesTGcgwBK6oiJjJV1gSJFzUQ/formResponse"; // family sync: write
+const FORM_ENTRY="entry.1782751945";
+const READ_URL="https://docs.google.com/spreadsheets/d/1vzlp9_7cd-u2PSuTxLy8QlOIFpIUkRluVjYOgbSZyBA/gviz/tq?gid=689623381&headers=1&tqx=out:csv"; // family sync: read
+const TLW_YT="";                     // e.g. "https://www.youtube.com/@yourchannel" for Watch buttons
+const LEADERS=["dad","mom","kuya","achii"];
+const ASKED=["dad","mom","kuya","achii"];
+const DEFAULT_CREW=[{id:"dad",name:"Dad",role:"Captain",c:"#2c4a9a"},{id:"mom",name:"Mom",role:"Captain",c:"#8a3f8f"},{id:"kuya",name:"Kuya",role:"Pilot",c:"#b8532a"},{id:"achii",name:"Achii",role:"Navigator",c:"#3f7a5a"},{id:"chibii",name:"Chibii",role:"Sound Crew",c:"#b9821d"}];
+const HINTS=["Something I noticed","Something I learned about God","A question I still have","Something I'll do tomorrow","A line that stuck with me"];
+const STICKERS=["❤️","😮","😄","🙏","⭐"];
+const PLACEQ={1:"Euphrates River",2:"Harran, Turkey",3:"Bethlehem",4:"Old City, Jerusalem",5:"Sea of Galilee",6:"Judean Mountains",7:"Bethlehem",8:"Old City, Jerusalem",9:"Temple Mount, Jerusalem",11:"Temple Mount, Jerusalem",12:"Ein Karem, Jerusalem",13:"Nazareth",14:"Ein Karem, Jerusalem",15:"Nazareth",16:"Ein Karem, Jerusalem",17:"Bethlehem",18:"Roman Forum, Rome",19:"Nazareth to Bethlehem",20:"Bethlehem",21:"Herodium",22:"Bethlehem",23:"Shepherds' Field, Beit Sahour",24:"Church of the Nativity, Bethlehem",25:"Manger Square, Bethlehem",26:"Temple Mount, Jerusalem",27:"Bethlehem",28:"Bethlehem",29:"Alexandria, Egypt",30:"Southern Steps, Jerusalem",31:"Al-Maghtas, Jordan"};
+const YV=c=>`https://www.bible.com/bible/116/${c}.NLT`, YA=c=>`https://www.bible.com/audio-bible/116/${c}.NLT`;
+const YT=q=>TLW_YT?`${TLW_YT}/search?query=${encodeURIComponent(q)}`:`https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`;
+Object.assign(SCENE,SCENE_EXTRA);
+
+/* ================= LOCAL PREFS (per device) ================= */
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+let P=Object.assign({crew:DEFAULT_CREW.map(x=>({...x})),mode:"auto",big:false},ls.get("tlw-prefs",{}));
+const saveP=()=>ls.set("tlw-prefs",P);
+
+/* ================= FAMILY DATA (synced via Google Form → Sheet, encrypted with the family code) ================= */
+let F=ls.get("tlw-f",{}), SYNC={state:"local",last:0,pushedAt:0,ok:0};
+let LOG=ls.get("tlw-log",{});            // k -> {v,t}  (merged family log)
+let ROWS=ls.get("tlw-rows",0);           // sheet rows already read
+let PEND=ls.get("tlw-pend2",null);       // k -> {v,t}  (my unsent / unconfirmed changes)
+if(!PEND){PEND={};const old=ls.get("tlw-pend",{});const t=Date.now();for(const k in F)PEND[k]={v:F[k],t};for(const k in old)PEND[k]={v:old[k],t};ls.del("tlw-pend")}
+const DEV=ls.get("tlw-dev","")||(()=>{const d=Math.random().toString(36).slice(2,10);ls.set("tlw-dev",d);return d})();
+(function join(){const m=location.hash.match(/join=([A-Za-z0-9]+)/);if(m){ls.set("tlw-code",m[1]);try{history.replaceState(null,"",location.pathname)}catch(e){}}})();
+const code=()=>ls.get("tlw-code","");
+const rebuild=()=>{F={};for(const k in LOG)F[k]=LOG[k].v;for(const k in PEND)F[k]=PEND[k].v};
+const persist=()=>{ls.set("tlw-f",F);ls.set("tlw-pend2",PEND);ls.set("tlw-log",LOG);ls.set("tlw-rows",ROWS)};
+const get=k=>F[k];
+function put(k,v){PEND[k]={v,t:Date.now()};F[k]=v;persist();setDot();clearTimeout(put.t);put.t=setTimeout(push,700)}
+function migrate(){if(ls.get("tlw-migrated",false))return;const o=ls.get("fbj-v3",null);
+ if(o){for(const n in (o.stamps||{}))if(!F["stamp:"+n])put("stamp:"+n,o.stamps[n]);
+  for(const n in (o.leader||{}))if(!F["lead:"+n])put("lead:"+n,o.leader[n]);
+  for(const n in (o.journal||{})){const j=o.journal[n];if(j.big&&!F["big:"+n])put("big:"+n,j.big);
+   for(const id in (j.entries||{})){const e=j.entries[id];if(e&&(e.text||e.prompt)&&!F[`take:${n}:${id}`])put(`take:${n}:${id}`,{w:"",t:e.text||""})}}
+  if(o.crew&&o.crew.length)P.crew=o.crew.map(c=>({...c,name:c.name==="Ate"?"Achii":c.name==="Bunso"?"Chibii":c.name==="Papa"?"Dad":c.name==="Mama"?"Mom":c.name}));saveP()}
+ ls.set("tlw-migrated",true)}
+const online=()=>FORM_URL.startsWith("http")&&!!code()&&!!(window.crypto&&crypto.subtle);
+/* crypto: AES-GCM key derived from the family code */
+let _key=null,_keyFor="";
+async function key(){const c=code();if(_key&&_keyFor===c)return _key;const enc=new TextEncoder();
+ const base=await crypto.subtle.importKey("raw",enc.encode(c),"PBKDF2",false,["deriveKey"]);
+ _key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:enc.encode("tlw-family-devotion-2027"),iterations:100000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);_keyFor=c;return _key}
+const b64=u=>{let s="";u.forEach(b=>s+=String.fromCharCode(b));return btoa(s)}, unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function seal(obj){const iv=crypto.getRandomValues(new Uint8Array(12));const ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},await key(),new TextEncoder().encode(JSON.stringify(obj))));const all=new Uint8Array(12+ct.length);all.set(iv);all.set(ct,12);return "T1."+b64(all)}
+async function open_(s){if(!s||!s.startsWith("T1."))return null;try{const all=unb64(s.slice(3));const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:all.slice(0,12)},await key(),all.slice(12));return JSON.parse(new TextDecoder().decode(pt))}catch(e){return null}}
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+function csvCol(txt){const out=[];let i=0,row=[],cur="",q=false;
+ for(;i<txt.length;i++){const ch=txt[i];if(q){if(ch==='"'){if(txt[i+1]==='"'){cur+='"';i++}else q=false}else cur+=ch}
+  else if(ch==='"')q=true;else if(ch===","){row.push(cur);cur=""}else if(ch==="\n"){row.push(cur);out.push(row);row=[];cur=""}else if(ch!=="\r")cur+=ch}
+ if(cur||row.length){row.push(cur);out.push(row)}return out}
+let pulling=null;
+async function pull(){if(!online()){SYNC.state="local";setDot();return}
+ if(pulling)return pulling;
+ pulling=(async()=>{try{
+  const r=await fetch(`${READ_URL}&tq=${encodeURIComponent("select B offset "+ROWS)}&t=${Date.now()}`,{cache:"no-store"});
+  if(!r.ok)throw new Error("http "+r.status);
+  const rows=csvCol(await r.text()).slice(1).filter(x=>x.length);   // first line = header
+  let changed=false;
+  const C=ls.get("tlw-cnt",{e:0,o:0});
+  for(const row of rows){ROWS++;if((row[0]||"").startsWith("T1."))C.e++;const o=await open_(row[0]);if(!o||!o.s)continue;C.o++;
+   for(const k in o.s){const cur=LOG[k];if(!cur||o.t>=cur.t){LOG[k]={v:o.s[k],t:o.t};changed=true}}}
+  for(const k in PEND){const L=LOG[k];if(L&&(same(L.v,PEND[k].v)||L.t>PEND[k].t)){delete PEND[k];changed=true}}
+  ls.set("tlw-cnt",C);rebuild();persist();
+  SYNC.state=(C.e>0&&C.o===0)?"badcode":"ok";SYNC.last=Date.now();
+  if(Object.keys(PEND).length&&Date.now()-SYNC.pushedAt>45000)push();
+  if(changed)softRender()}
+ catch(e){SYNC.state="offline"}finally{pulling=null;setDot()}})();
+ return pulling}
+async function push(){if(!online()||!Object.keys(PEND).length){setDot();return}
+ try{const keys=Object.keys(PEND);let batch={},size=0;const sends=[];
+  for(const k of keys){const piece=JSON.stringify(PEND[k].v).length+k.length;if(size+piece>2500&&size){sends.push(batch);batch={};size=0}batch[k]=PEND[k].v;size+=piece}
+  if(size)sends.push(batch);
+  for(const s of sends){let t=0;for(const k in s)t=Math.max(t,PEND[k].t);
+   const body=new URLSearchParams();body.append(FORM_ENTRY,await seal({s,t,d:DEV}));
+   await fetch(FORM_URL,{method:"POST",mode:"no-cors",body})}
+  SYNC.pushedAt=Date.now();SYNC.state="ok";setTimeout(pull,4000)}
+ catch(e){SYNC.state="offline"}setDot()}
+function setDot(){const d=$("#syncDot");if(!d)return;const s=!online()?"local":Object.keys(PEND).length?(SYNC.state==="offline"?"offline":"pending"):SYNC.state;
+ const M={ok:["#4f9a5b","Synced with family"],pending:["#d9a441","Saving to family…"],offline:["#b5a68f","Offline: will sync later"],local:["#b5a68f","Not connected: this device only"],badcode:["#c0392b","Wrong family code"],error:["#c0392b","Sync error"]}[s]||["#b5a68f",""];
+ d.style.background=M[0];d.title=M[1];const l=$("#syncLbl");if(l)l.textContent=M[1]}
+setInterval(()=>{if(document.visibilityState==="visible")pull()},15000);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")pull()});
+addEventListener("online",()=>{push();pull()});
+
+/* ================= HELPERS ================= */
+const crew=id=>P.crew.find(c=>c.id===id)||DEFAULT_CREW.find(c=>c.id===id);
+const av=(id,sz)=>{const c=crew(id);return `<span class="av" style="background:${c.c}${sz?`;width:${sz}px;height:${sz}px;font-size:${sz*.45}px`:""}">${esc(c.name.charAt(0))}</span>`};
+const today=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Manila",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+const pickDay=()=>{const t=today();return DAYS.find(d=>d.date===t)||(t<DAYS[0].date?DAYS[0]:DAYS[DAYS.length-1])};
+let CUR=pickDay();
+const leaderOf=d=>get("lead:"+d.n)||LEADERS[(d.n-1)%4];
+const toast=m=>{const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display="none",2000)};
+const rnd=(n,seed)=>{let x=Math.sin(seed*9301+49297)*233280;return Math.floor((x-Math.floor(x))*n)};
+const rng=v=>String(v).replace(/[–—]/g,"-");
+const N=d=>N2[d.n]||{q:{},facts:[],reflect:{},pray:[]};
+function who(d){return d.who?d.who+".":hotInfo(d)[1][1].replace(/, The /g,", the ")}
+function weekDays(d){return DAYS.filter(x=>x.n<d.n&&x.n>=d.n-6)}
+const missionOf=d=>get("mt:"+d.n)||d.mission;
+
+
+/* ================= READING BLOCK ================= */
+function btnRow(read,listen,watch){return `<div class="b3"><a class="btn l" href="${read}" target="_blank" rel="noopener">${ICON.book} Read</a><a class="btn g" href="${listen}" target="_blank" rel="noopener">${ICON.ear} Listen</a><a class="btn g" href="${watch}" target="_blank" rel="noopener">${ICON.play} Watch</a></div>`}
+function readBlock(d){const m=d.readings[0],b=d.bonus,x=N(d);
+ let h=`<div class="rd"><div class="rdh"><span class="tag">Main reading</span><h3>${esc(m.label)}:${esc(m.verses)}</h3>
+  <p class="small muted">Read <b>${esc(m.label)}, verses ${esc(m.verses)}</b>. Listen plays the whole chapter: stop after verse ${esc(String(m.verses).split(/[–-]/).pop())}.</p></div>
+  ${btnRow(YV(`${m.code}.${rng(m.verses)}`),YA(m.code),YT(x.watch||m.label))}</div>`;
+ if(b){const ch=b.code.split(".").slice(0,2).join(".");
+  h+=`<div class="rd"><div class="rdh"><span class="tag t">Connection verse</span><h3>${esc(b.label)}</h3><p class="small muted">${esc(b.why)}</p></div>
+  ${btnRow(YV(b.code),YA(ch),YT(b.label+" explained"))}</div>`}
+ return h}
+
+/* ================= TONIGHT ================= */
+function renderTonight(){
+ const d=CUR,L=leaderOf(d),k=KIND[d.kind]||KIND.P,isT=d.date===today(),done=!!get("stamp:"+d.n);
+ $("#v-tonight").innerHTML=`
+ <div class="card hero">
+  <div class="eyebrow">${isT?"Tonight":"Night "+d.n} · ${d.wk}, Dec ${d.n}${done?" · ✓ Completed":""}</div>
+  <h1>${esc(d.title)}</h1>
+  <span class="pill ${k[1]}">${k[0]}</span>
+  <div class="coords"><div class="coord"><b>Place</b>${esc(d.place)}</div><div class="coord"><b>Time</b>${esc(d.when)}</div><div class="coord"><b>Era</b>${esc(d.era)}</div></div>
+  ${timeline(d.era)}
+ </div>
+ <div class="card"><h2 class="ch">Tonight's reading</h2>${readBlock(d)}</div>
+ <button class="btn w big1" id="startBtn">${ICON.play} Start tonight's devotion · led by ${esc(crew(L).name)}</button>
+ <div class="card">
+  <h2 class="ch">Who leads tonight?</h2>
+  <p class="muted small">The leader guides every step and closes in prayer. Synced to everyone's device.</p>
+  <div class="crew">${LEADERS.map(id=>`<button class="who ${id===L?"on":""}" data-lead="${id}">${av(id)}<span>${esc(crew(id).name)}</span>${id===LEADERS[(d.n-1)%4]?"<em>Rotation pick</em>":""}</button>`).join("")}</div>
+ </div>`;
+ document.querySelectorAll("[data-lead]").forEach(b=>b.onclick=()=>{put("lead:"+d.n,b.dataset.lead);renderTonight()});
+ $("#startBtn").onclick=openFlow;
+}
+
+/* ================= GUIDED SESSION ================= */
+let step=0, quiz=null, share=0;
+const STEPS=[
+ {name:"OPENING PRAYER",draw:d=>`
+   <p class="big"><b>${esc(crew(leaderOf(d)).name)}</b> opens in prayer. Everyone gets quiet first.</p>
+   <div class="verse pray"><i>${esc(N(d).open)}</i></div>
+   <p class="muted small">Pray it as written or in your own words.</p>`},
+ {name:"READ",draw:d=>`
+   <p class="big"><b>${esc(crew(leaderOf(d)).name)}</b> picks who reads aloud. Take turns, or tap Listen.</p>${readBlock(d)}`},
+ {name:"UNDERSTAND",draw:d=>{const x=N(d),m=d.readings[0],bk=m.label.replace(/\s\d+.*$/,""),B=BOOKS[bk],pq=PLACEQ[d.n];
+   const facts=[{c:d.fact.t,t:d.fact.b,s:d.fact.s||""},...(x.facts||[])];return `
+   <div class="eyebrow">In plain words</div><p class="scene">${esc(d.scene)}</p>
+   ${x.analogy?`<div class="analogy"><b>Think of it like this</b><br>${esc(x.analogy)}</div>`:""}
+   ${x.watch?`<a class="btn g w" href="${YT(x.watch)}" target="_blank" rel="noopener" style="margin-top:10px">${ICON.play} Watch a short visual explainer</a>`:""}
+   <div class="ctx">
+    <div><b>Who</b>${esc(who(d))}</div><div><b>Where</b>${esc(d.place)}</div>
+    <div><b>When</b>${esc(d.when)}</div><div><b>Era</b>${esc(d.era)}</div>
+    ${B?`<div style="grid-column:1/-1"><b>Who wrote ${esc(bk)}?</b>${esc(B[0])}. ${esc(B[1])}.</div>`:""}
+   </div>
+   <h3 class="sh">Then and now</h3>
+   <div class="thennow"><div><div class="tag">Then: Bible-times map</div>${mapSVG(d.n)}${MAPNOTE[d.n]?`<p class="small muted" style="text-align:center">${esc(MAPNOTE[d.n])}</p>`:""}</div>
+   ${pq?`<div><div class="tag t">Now: see it today</div><p class="small">${esc(pq)}</p>
+    <a class="btn l w" href="${d.n===19?"https://www.google.com/maps/dir/Nazareth/Bethlehem":"https://www.google.com/maps/search/"+encodeURIComponent(pq)}" target="_blank" rel="noopener">Open in Google Maps</a>
+    <a class="btn g w" style="margin-top:8px" href="https://earth.google.com/web/search/${encodeURIComponent(d.n===19?"Bethlehem":pq)}" target="_blank" rel="noopener">Fly there in Google Earth</a></div>`:""}</div>
+   ${timeline(d.era)}
+   <h3 class="sh">Real facts</h3>
+   <div class="facts">${facts.map((f,i)=>`<div class="factc c${i%3}"><span class="chip">${esc(f.c)}</span><p>${esc(f.t)}</p>${f.s?`<a class="small" href="${esc(f.s)}" target="_blank" rel="noopener">Source</a>`:""}</div>`).join("")}</div>`}},
+ {name:"REFLECTIONS",draw:d=>{const r=N(d).reflect||{},f=FAM[d.n];const A=[["me","Me","#2c4a9a"],["family","Our family","#8a3f8f"],["school","School & work","#3f7a5a"],["memory","Memories","#b8532a"]];
+   const K=["To Mom and Dad","To each other","No more 'later'","To God"];return `
+   ${f?`<div class="month"><b>${esc(MONTH.title)}</b><span>${esc(MONTH.line)}</span></div>`:""}
+   <h3 class="sh">1. Talk about it</h3>
+   <p>Pick one or two. Happy, sad, painful or challenging stories are all welcome. Parents, go first.</p>
+   <div class="refl">${A.map(([k,l,c])=>r[k]?`<button class="rcard" data-r="${k}" style="--rc:${c}"><span class="rl">${l}</span><span class="rq">${esc(r[k])}</span></button>`:"").join("")}</div>
+   ${f?`<h3 class="sh">2. For ${esc(crew("kuya").name)} and ${esc(crew("achii").name)}</h3>
+   <p>Each one reads their own card aloud, then picks <b>one line</b> to work on.</p>
+   <div class="kids">${["kuya","achii"].map(id=>`<div class="kidc" style="--rc:${crew(id).c}"><div class="kidh">${av(id,38)}<b>${esc(crew(id).name)}</b></div>${f[id].map((t,i)=>{const on=get(`pick:${d.n}:${id}`)===i;return `<button class="kl ${on?"on":""}" data-pick="${id}:${i}" aria-pressed="${on}"><span>${K[i]}${on?" · ✓ My pick":""}</span>${esc(t)}</button>`}).join("")}</div>`).join("")}</div>`:""}
+   <h3 class="sh" id="words">${f?"3":"2"}. My word and takeaway</h3>${drawTake(d)}`}},
+ {name:"FAMILY QUIZ",sat:true,draw:d=>drawQuiz(d)},
+ {name:"LIVE IT",draw:d=>drawLive(d)},
+ {name:"MEMORY VERSE",draw:d=>{const ty=SCENE[d.n]||"village";return `
+   <div class="art">${sceneSVG(ty,d.n)}<div class="artv"><div class="verse2" id="verse">${d.verse.text.split(" ").map((w,i)=>`<span class="w">${esc(w)}</span>`).join(" ")}</div><div class="ref2">${esc(d.verse.ref)}</div></div></div>
+   <div class="row" style="margin-top:12px"><button class="btn g" id="hideOne">Hide a word</button><button class="btn g" id="showAll">Show all</button></div>
+   <p class="muted small">${esc(crew("achii").name)} runs it: read it 3 times together, then hide words one by one.</p>
+   <div class="analogy"><b>What it means</b><br>${esc(N(d).vmean||"")}</div>
+   ${FAM[d.n]?`<h3 class="sh">Take it with you</h3><p>Each person reads their own line aloud.</p><div class="homes">${P.crew.map(c=>`<div class="homec" style="--tc:${crew(c.id).c}">${av(c.id,34)}<div><b>${esc(crew(c.id).name)}</b><p>${esc(FAM[d.n].home[c.id]||"")}</p></div></div>`).join("")}</div>`:""}`}},
+ {name:"CLOSING PRAYER",draw:d=>{const words=P.crew.map(c=>get(`take:${d.n}:${c.id}`)).filter(t=>t&&t.w).map(t=>t.w);return `
+   <p class="big"><b>${esc(crew(leaderOf(d)).name)}</b> closes in prayer, in your own words, from tonight's reading and sharing.</p>
+   <div class="note"><b>Pray about</b><ul>${(N(d).pray||[]).map(p=>`<li>${esc(p)}</li>`).join("")}${words.length?`<li>Tonight's words: <b>${words.map(esc).join(", ")}</b></li>`:""}<li>Tomorrow's mission: ${esc(missionOf(d))}</li></ul></div>
+   <p class="big">${esc(crew("chibii").name)} says the big <b>Amen!</b></p>
+   <button class="btn w big1" id="stampBtn">${get("stamp:"+d.n)?"✓ Passport stamped":"Stamp our family passport"}</button>`}}
+];
+const stepsFor=d=>STEPS.filter(s=>!s.sat||d.wk==="Sat");
+function drawTake(d){const ids=P.crew.map(c=>c.id);
+ const tiles=ids.map(id=>{const t=get(`take:${d.n}:${id}`)||{};return t.w||t.t?`<div class="tile" style="--tc:${crew(id).c}"><div class="tw">${esc(t.w||"…")}</div><div class="tt">${esc(t.t||"")}</div><div class="tn">${esc(crew(id).name)}</div></div>`:""}).join("");
+ if(share>=ids.length)return `<p class="big">Our family's words tonight:</p><div class="wall">${tiles||'<p class="muted">No takeaways typed. That\'s okay if you shared out loud!</p>'}</div>
+  <h3 class="sh">${esc(crew(leaderOf(d)).name)}: the ONE big idea</h3><textarea id="bigIdea" placeholder="Sum up tonight in one sentence">${esc(get("big:"+d.n)||"")}</textarea>
+  <button class="btn g" id="againShare" style="margin-top:10px">Edit someone's takeaway</button>`;
+ const id=ids[share],c=crew(id),t=get(`take:${d.n}:${id}`)||{};
+ return `<p>Everyone shares, including the leader: <b>one word</b> for tonight, then <b>one sentence</b>.</p>
+  <div class="stick">${ids.map((x,k)=>`<span class="chip2 ${k<share?"done":k===share?"now":""}">${esc(crew(x).name)}</span>`).join("")}</div>
+  <div class="sharer">${av(id,60)}<h2>${esc(c.name)}</h2></div>
+  ${id==="chibii"?`<p class="big">How did tonight's story make you feel?</p><div class="stickers">${STICKERS.map(s=>`<button data-stk="${s}" class="${t.w===s?"on":""}">${s}</button>`).join("")}</div>`:`
+  <label class="lbl">My word for tonight</label><input type="text" id="tw" maxlength="20" placeholder="e.g. Trust" value="${esc(t.w||"")}">
+  <label class="lbl">My takeaway</label><textarea id="tt" placeholder="One sentence I'll remember…">${esc(t.t||"")}</textarea>
+  <button class="btn g" id="hint" style="margin-top:8px">Need a hint?</button><div id="hintx" class="muted small"></div>`}
+  <div class="wall" style="margin-top:14px">${tiles}</div>
+  <button class="btn w" id="nextPerson" style="margin-top:12px">Next person →</button>`}
+function drawLive(d){const prev=DAYS.find(x=>x.n===d.n-1),ids=P.crew.map(c=>c.id),agree=ids.filter(id=>get(`agree:${d.n}:${id}`)).length;
+ return `${prev?`<h3 class="sh">First: yesterday's mission</h3><div class="note">${esc(missionOf(prev))}</div>
+   <p class="small muted">Tap each person who did it.</p>
+   <div class="toggles">${ids.map(id=>{const v=get(`md:${prev.n}:${id}`);return `<button class="tg ${v?"on":""}" data-md="${id}">${av(id,28)} ${esc(crew(id).name)} ${v?"✓":""}</button>`}).join("")}</div>`:""}
+  <h3 class="sh">Our family mission</h3>
+  <textarea id="mt">${esc(missionOf(d))}</textarea>
+  <p class="small muted">Change the words until everyone is happy, then each person taps "I agree". No one is forced.</p>
+  <div class="toggles">${ids.map(id=>{const v=get(`agree:${d.n}:${id}`);return `<button class="tg ${v?"on":""}" data-ag="${id}">${av(id,28)} ${esc(crew(id).name)} ${v?"✓ agree":""}</button>`}).join("")}</div>
+  <p class="big">${agree}/${ids.length} agreed${agree===ids.length?" 🎉":""}</p>
+  ${FAM[d.n]?`<h3 class="sh">My own mission</h3><div class="homes">${[["kuya","as a son and brother"],["achii","as a daughter and sister"]].map(([id,w])=>`<div class="homec" style="--tc:${crew(id).c}">${av(id,34)}<div><b>${esc(crew(id).name)}</b> <span class="small muted">${w}</span><p>${esc(FAM[d.n].live[id])}</p></div></div>`).join("")}</div>`:""}`}
+function openFlow(){step=0;quiz=null;share=0;$("#flow").classList.add("on");document.body.style.overflow="hidden";drawFlow();pull()}
+function closeFlow(){$("#flow").classList.remove("on");document.body.style.overflow="";stopQuiz();renderAll()}
+function drawFlow(){const d=CUR,L=leaderOf(d),ST=stepsFor(d);
+ $("#dots").innerHTML=ST.map((s,i)=>`<i class="${i<step?"d":i===step?"c":""}"></i>`).join("");
+ $("#fin").innerHTML=`<div class="lead">${av(L,28)} Led by ${esc(crew(L).name)} · Step ${step+1} of ${ST.length}</div><h2 class="stepname">${ST[step].name}</h2>`+ST[step].draw(d);
+ $("#fBack").style.visibility=step?"visible":"hidden";$("#fNext").textContent=step===ST.length-1?"Finish":"Next";bindFlow(d)}
+function keepScroll(){const y=$(".fbody").scrollTop;drawFlow();$(".fbody").scrollTop=y}
+function softRender(){const a=document.activeElement;if(a&&/INPUT|TEXTAREA/.test(a.tagName))return;
+ if($("#flow").classList.contains("on")){const y=$(".fbody").scrollTop;drawFlow();$(".fbody").scrollTop=y}else renderAll()}
+function bindFlow(d){const q=s=>$("#fin").querySelector(s),qa=s=>$("#fin").querySelectorAll(s);
+ qa("[data-pick]").forEach(b=>b.onclick=()=>{const [id,i]=b.dataset.pick.split(":"),k=`pick:${d.n}:${id}`;put(k,get(k)===+i?null:+i);if(get(k)!=null)sfx("bell");keepScroll()});
+ qa("[data-r]").forEach(b=>b.onclick=()=>b.classList.toggle("on"));
+ const tw=q("#tw"),tt=q("#tt"),id=P.crew.map(c=>c.id)[share];
+ const saveT=()=>put(`take:${d.n}:${id}`,{w:tw.value.trim(),t:tt.value.trim()});
+ if(tw){tw.oninput=saveT;tt.oninput=saveT}
+ q("#hint")&&(q("#hint").onclick=()=>{q("#hintx").textContent="Try: "+HINTS[Math.floor(Math.random()*HINTS.length)]});
+ qa("[data-stk]").forEach(b=>b.onclick=()=>{put(`take:${d.n}:chibii`,{w:b.dataset.stk,t:""});sfx("bell");keepScroll()});
+ q("#nextPerson")&&(q("#nextPerson").onclick=()=>{share++;sfx("drum");keepScroll();const w=$("#words");w&&w.scrollIntoView({block:"start"})});
+ q("#bigIdea")&&(q("#bigIdea").oninput=e=>put("big:"+d.n,e.target.value));
+ q("#againShare")&&(q("#againShare").onclick=()=>{share=0;keepScroll()});
+ const prev=DAYS.find(x=>x.n===d.n-1);
+ qa("[data-md]").forEach(b=>b.onclick=()=>{const k=`md:${prev.n}:${b.dataset.md}`;put(k,!get(k));keepScroll()});
+ qa("[data-ag]").forEach(b=>b.onclick=()=>{const k=`agree:${d.n}:${b.dataset.ag}`;put(k,!get(k));if(get(k))sfx("bell");keepScroll()});
+ q("#mt")&&(q("#mt").onchange=e=>put("mt:"+d.n,e.target.value.trim()||d.mission));
+ if(q("#quizGo")&&!quiz.timer)q("#quizGo").onclick=()=>{quiz.timer=setInterval(()=>{quiz.left--;const c=$("#clk");if(c)c.style.width=Math.max(0,quiz.left/20*100)+"%";if(quiz.left<=0){stopQuiz();quiz.ans="";drawFlow()}},1000);drawFlow()};
+ qa("[data-opt]").forEach(b=>b.onclick=()=>{if(quiz.ans!=null)return;stopQuiz();quiz.ans=b.dataset.opt;if(quiz.ans===quiz.qs[quiz.q].a){quiz.score++;sfx("bell")}else sfx("drum");drawFlow()});
+ q("#quizNext")&&(q("#quizNext").onclick=()=>{quiz.q++;quiz.ans=null;quiz.left=20;drawFlow()});
+ q("#quizAgain")&&(q("#quizAgain").onclick=()=>{quiz=null;drawFlow()});
+ qa(".verse2 .w").forEach(w=>w.onclick=()=>w.classList.toggle("h"));
+ q("#hideOne")&&(q("#hideOne").onclick=()=>{const ws=[...qa(".verse2 .w:not(.h)")];ws.length&&ws[Math.floor(Math.random()*ws.length)].classList.add("h")});
+ q("#showAll")&&(q("#showAll").onclick=()=>qa(".verse2 .w").forEach(w=>w.classList.remove("h")));
+ q("#stampBtn")&&(q("#stampBtn").onclick=()=>{if(!get("stamp:"+d.n))put("stamp:"+d.n,new Date().toISOString());put("lead:"+d.n,leaderOf(d));sfx("horn");celebrate();drawFlow()});
+}
+function stopQuiz(){if(quiz&&quiz.timer){clearInterval(quiz.timer);quiz.timer=null}}
+$("#fNext").onclick=()=>{stopQuiz();const a=document.activeElement;a&&a.blur&&a.blur();if(step<stepsFor(CUR).length-1){step++;drawFlow();$(".fbody").scrollTop=0}else{closeFlow();go("journal")}};
+$("#fBack").onclick=()=>{stopQuiz();if(step>0){step--;drawFlow();$(".fbody").scrollTop=0}};
+$("#closeFlow").onclick=closeFlow;
+function celebrate(){const c=$("#confetti");c.innerHTML=Array.from({length:40},(_,i)=>`<i style="left:${rnd(100,i)}%;background:${["#b8532a","#2c4a9a","#5f6f2f","#d9a441","#8a3f8f"][i%5]};animation-delay:${(i%10)*.05}s"></i>`).join("");c.classList.add("on");setTimeout(()=>c.classList.remove("on"),2200)}
+
+/* ================= JOURNEY ================= */
+function renderJourney(){const t=today();
+ $("#v-journey").innerHTML=`<div class="card"><h2>The December journey</h2><p class="muted">From the first promise to the Jordan River. Tap any open night.</p>${timeline(CUR.era)}</div>
+ <div class="days">${DAYS.map(d=>`<button class="day ${d.date===t?"today":""} ${get("stamp:"+d.n)?"done":""}" data-day="${d.n}"><span class="dico">${d.stamp}</span><b>DEC ${d.n} · ${d.wk}</b><span class="dt">${esc(d.title)}</span>${get("stamp:"+d.n)?`<span class="ok">✓ Done</span>`:""}</button>`).join("")}
+ ${COMING.map(([n,ti])=>`<div class="day lock"><span class="dico">🔒</span><b>DEC ${n}</b><span class="dt">${esc(ti)}</span></div>`).join("")}</div>`;
+ document.querySelectorAll("[data-day]").forEach(b=>b.onclick=()=>{CUR=DAYS.find(d=>d.n==b.dataset.day);renderAll();go("tonight")})}
+
+/* ================= JOURNAL ================= */
+function dayHas(d){return P.crew.some(c=>get(`take:${d.n}:${c.id}`))||get("big:"+d.n)||get("stamp:"+d.n)}
+function journalText(){return DAYS.filter(dayHas).map(d=>{const L=[];P.crew.forEach(c=>{const t=get(`take:${d.n}:${c.id}`);if(t&&(t.w||t.t))L.push(`• ${c.name}: ${t.w?"["+t.w+"] ":""}${t.t||""}`)});
+ return `Dec ${d.n} · ${d.title} (led by ${crew(leaderOf(d)).name})\n${get("big:"+d.n)?"Big idea: "+get("big:"+d.n)+"\n":""}${L.join("\n")}\nMission: ${missionOf(d)}`}).join("\n\n")}
+function renderJournal(){const has=DAYS.filter(dayHas);
+ $("#v-journal").innerHTML=`<div class="card"><h2>Family journal</h2><p class="muted">Every night's words, takeaways and missions, shared across all our devices.</p>
+ <button class="btn l" id="copyJ">Copy journal to share</button></div>
+ ${has.length?has.slice().reverse().map(d=>{const ids=P.crew.map(c=>c.id),agree=ids.filter(id=>get(`agree:${d.n}:${id}`)).length,did=ids.filter(id=>get(`md:${d.n}:${id}`)).length;return `<div class="card"><div class="eyebrow">Dec ${d.n} · led by ${esc(crew(leaderOf(d)).name)}</div><h3>${d.stamp} ${esc(d.title)}</h3>
+  ${get("big:"+d.n)?`<p class="analogy"><b>Big idea:</b> ${esc(get("big:"+d.n))}</p>`:""}
+  <div class="wall">${ids.map(id=>{const t=get(`take:${d.n}:${id}`);return t&&(t.w||t.t)?`<div class="tile" style="--tc:${crew(id).c}"><div class="tw">${esc(t.w||"…")}</div><div class="tt">${esc(t.t||"")}</div><div class="tn">${esc(crew(id).name)}</div></div>`:""}).join("")}</div>
+  ${["kuya","achii"].map(id=>{const i=get(`pick:${d.n}:${id}`);return i!=null&&FAM[d.n]?`<p class="small"><b>${esc(crew(id).name)} is working on:</b> ${esc(FAM[d.n][id][i])}</p>`:""}).join("")}
+  <p class="small"><b>Mission:</b> ${esc(missionOf(d))}<br><span class="muted">${agree}/5 agreed · ${did}/5 did it</span></p></div>`}).join(""):`<div class="card"><p class="note">No entries yet. They appear after your first Reflections step.</p></div>`}`;
+ $("#copyJ").onclick=()=>{try{navigator.clipboard.writeText(journalText()||"No entries yet").then(()=>toast("Copied. Paste it in your family chat."))}catch(e){toast("Copy isn't allowed here")}}}
+
+/* ================= PASSPORT ================= */
+function renderPassport(){const got=DAYS.filter(d=>get("stamp:"+d.n)).length,w=Math.ceil(CUR.n/7),lo=(w-1)*7+1,hi=w*7,wk=DAYS.filter(d=>get("stamp:"+d.n)&&d.n>=lo&&d.n<=hi).length;
+ $("#v-passport").innerHTML=`<div class="card"><h2>Our family passport</h2><p class="muted">One team, one passport, the same on every device.</p>
+ <div class="meter"><b style="width:${Math.round(got/31*100)}%"></b></div><p><b>${got}</b> of 31 nights completed.</p>
+ <p>${wk>=5?`<span class="pill o">Week ${w} complete: 5 of 7 nights counts as a full week</span>`:`<span class="pill t">Week ${w}: ${wk} of 5 nights</span>`}</p>
+ <p class="small muted"><span class="dotx" id="syncDot2"></span> <span id="syncLbl2"></span></p></div>
+ <div class="card"><div class="stamps">${DAYS.map(d=>stampSVG(d,!!get("stamp:"+d.n))).join("")}</div></div>`;
+ const d2=$("#syncDot2"),d1=$("#syncDot");if(d2&&d1){d2.style.background=d1.style.background;$("#syncLbl2").textContent=d1.title}}
+
+/* ================= GUIDE ================= */
+function renderGuide(){const c=code();
+ $("#v-guide").innerHTML=`
+ <div class="card"><h2>Family sync</h2>
+  <p class="small"><span class="dotx" id="syncDot3"></span> <b id="syncLbl3"></b></p>
+  <p class="small muted">Stamps, leaders, takeaways and missions sync through Dad's Google Sheet, scrambled with your family code so only your family can read them. Install on each device using the family link Dad shares.</p>
+  ${c?`<p class="small">This device is connected ✓</p>`:`<label class="lbl">Family code</label><input type="text" id="codeIn" placeholder="Paste the family code"><button class="btn l w" id="codeBtn" style="margin-top:8px">Connect this device</button>`}
+  <button class="btn g w" id="syncNow" style="margin-top:8px">Sync now</button></div>
+ <div class="card"><h2>The crew</h2><p class="small muted">Nicknames shown in the app (this device).</p>
+  ${P.crew.map(c=>`<div style="display:flex;gap:10px;align-items:center;margin:10px 0">${av(c.id,40)}<div style="flex:1"><input type="text" data-crew="${c.id}" value="${esc(c.name)}" aria-label="${esc(c.role)} name"><div class="muted small">${esc(c.role)}</div></div></div>`).join("")}</div>
+ <div class="card"><h2>How a night works (about 45 min)</h2><ol class="how2">
+  <li><b>Opening prayer</b>: the leader prays a prayer tied to tonight's reading.</li>
+  <li><b>Read</b>: the main passage and the connection verse (Read, Listen or Watch).</li>
+  <li><b>Understand</b>: plain words, an everyday analogy, who/where/when/writer, a then-and-now map, real facts.</li>
+  <li><b>Reflections</b>: talk about it, a card each for Kuya and Achii, then everyone gives one word and one sentence.</li>
+  <li><b>Live it</b>: check yesterday's mission, agree on the family mission, then Kuya and Achii read their own.</li>
+  <li><b>Memory verse</b>: verse art, hide-a-word game, what it means, and one line for each person.</li>
+  <li><b>Closing prayer</b>: the leader prays from tonight's reading and sharing, Chibii's Amen, then stamp the passport.</li>
+  <li><b>Saturdays</b>: add a family quiz on the week.</li></ol></div>
+ <div class="card"><h2>Install (use Chrome)</h2>
+  <p><b>iPhone / iPad (Chrome):</b> open the family link → Share icon in the address bar → <b>Add to Home Screen</b>.</p>
+  <p><b>Android (Poco X7):</b> Chrome → ⋮ menu → <b>Add to Home screen</b> or <b>Install app</b>.</p>
+  <p><b>MacBook / ROG (Chrome):</b> install icon at the right of the address bar → <b>Install</b>.</p></div>
+ <div class="card"><h2>Crew rules</h2><p><b>One team.</b> No points between siblings.</p><p><b>Grace.</b> 5 of 7 nights is a full week.</p><p><b>Every question is welcome.</b></p><p><b>Missions are agreed, never forced.</b></p></div>
+ <div class="card"><h2>Fix a stuck device</h2><p class="small">This only clears <b>this device's offline copy</b> and its settings. <b>Family data stays safe</b> in Dad's Google Sheet and comes back on the next sync. Use it only if this device shows wrong information.</p>
+  <label class="lbl">Type CLEAR to confirm</label><input type="text" id="clrIn" placeholder="CLEAR"><button class="btn g w" id="clrBtn" style="margin-top:8px" disabled>Clear this device's copy</button>
+  <p class="muted small" style="margin-top:12px">Scripture quotations are taken from the <i>Holy Bible</i>, New Living Translation, copyright © 1996, 2004, 2015 by Tyndale House Foundation. Used by permission of Tyndale House Publishers, Carol Stream, Illinois 60188. All rights reserved. The Limitless Way · Family Bible Devotion 2027 · v1.3</p></div>`;
+ const d1=$("#syncDot");if(d1){$("#syncDot3").style.background=d1.style.background;$("#syncLbl3").textContent=d1.title}
+ $("#codeBtn")&&($("#codeBtn").onclick=()=>{const v=$("#codeIn").value.trim();if(!v)return;ls.set("tlw-code",v);toast("Connecting…");pull().then(()=>{push();renderGuide()})});
+ $("#syncNow").onclick=()=>{push();pull().then(()=>toast($("#syncDot").title))};
+ document.querySelectorAll("[data-crew]").forEach(i=>i.onchange=()=>{const c=P.crew.find(x=>x.id===i.dataset.crew);c.name=i.value.trim()||DEFAULT_CREW.find(x=>x.id===c.id).name;saveP();renderAll();go("guide")});
+ $("#clrIn").oninput=e=>{$("#clrBtn").disabled=e.target.value.trim().toUpperCase()!=="CLEAR"};
+ $("#clrBtn").onclick=()=>{const k=code();["tlw-f","tlw-pend","tlw-pend2","tlw-log","tlw-rows","tlw-cnt","tlw-prefs"].forEach(ls.del);F={};PEND={};LOG={};ROWS=0;P={crew:DEFAULT_CREW.map(x=>({...x})),mode:"auto",big:false};if(k)ls.set("tlw-code",k);toast("Cleared. Re-syncing…");pull();renderAll()};
+}
+
+/* ================= THEME + NAV ================= */
+function isDark(){const r=document.documentElement;return P.mode==="night"||(P.mode==="auto"&&(r.dataset.theme==="dark"||(!r.dataset.theme&&matchMedia("(prefers-color-scheme: dark)").matches)))}
+function applyMode(){const r=document.documentElement;if(P.mode==="auto")r.removeAttribute("data-mode");else r.setAttribute("data-mode",P.mode);r.classList.toggle("big",!!P.big);$("#modeBtn").innerHTML=isDark()?ICON.sun:ICON.lamp}
+$("#modeBtn").onclick=()=>{P.mode=isDark()?"day":"night";saveP();applyMode()};
+$("#bigBtn").onclick=()=>{P.big=!P.big;saveP();applyMode();toast(P.big?"Big text on":"Normal text")};
+function go(v){document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+v));document.querySelectorAll("nav.tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));window.scrollTo({top:0})}
+document.querySelectorAll("nav.tabs button").forEach(b=>b.onclick=()=>go(b.dataset.v));
+function renderAll(){renderTonight();renderJourney();renderJournal();renderPassport();renderGuide();applyMode();setDot()}
+migrate();renderAll();pull().then(push);
+window.__tlw={get F(){return F},get PEND(){return PEND},get ROWS(){return ROWS},put,pull,push};
