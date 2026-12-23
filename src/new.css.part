@@ -70,3 +70,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .homec p{margin:2px 0 0;line-height:1.4}
 .av{flex-shrink:0}
 #mt{min-height:112px}
+.warn{border:2px solid var(--terra)}
+.fixs{background:none;border:0;padding:0;cursor:pointer;font:inherit;color:inherit}
+.fixs svg{width:100%}

@@ -27,7 +27,10 @@ let ROWS=ls.get("tlw-rows",0);           // sheet rows already read
 let PEND=ls.get("tlw-pend2",null);       // k -> {v,t}  (my unsent / unconfirmed changes)
 if(!PEND){PEND={};const old=ls.get("tlw-pend",{});const t=Date.now();for(const k in F)PEND[k]={v:F[k],t};for(const k in old)PEND[k]={v:old[k],t};ls.del("tlw-pend")}
 const DEV=ls.get("tlw-dev","")||(()=>{const d=Math.random().toString(36).slice(2,10);ls.set("tlw-dev",d);return d})();
-(function join(){const m=location.hash.match(/join=([A-Za-z0-9]+)/);if(m){ls.set("tlw-code",m[1]);try{history.replaceState(null,"",location.pathname)}catch(e){}}})();
+(function join(){const m=location.hash.match(/join=([A-Za-z0-9]+)/);if(m){ls.set("tlw-code",m[1])}
+ keepLink()})();
+/* The family code must stay in the address: "Add to Home Screen" on iPhone/iPad saves this address, and the icon has its own empty storage. */
+function keepLink(){const c=ls.get("tlw-code","");if(c&&location.hash!=="#join="+c)try{history.replaceState(null,"",location.pathname+location.search+"#join="+c)}catch(e){}}
 const code=()=>ls.get("tlw-code","");
 const rebuild=()=>{F={};for(const k in LOG)F[k]=LOG[k].v;for(const k in PEND)F[k]=PEND[k].v};
 const persist=()=>{ls.set("tlw-f",F);ls.set("tlw-pend2",PEND);ls.set("tlw-log",LOG);ls.set("tlw-rows",ROWS)};
@@ -83,10 +86,21 @@ async function push(){if(!online()||!Object.keys(PEND).length){setDot();return}
  catch(e){SYNC.state="offline"}setDot()}
 function setDot(){const d=$("#syncDot");if(!d)return;const s=!online()?"local":Object.keys(PEND).length?(SYNC.state==="offline"?"offline":"pending"):SYNC.state;
  const M={ok:["#4f9a5b","Synced with family"],pending:["#d9a441","Saving to family…"],offline:["#b5a68f","Offline: will sync later"],local:["#b5a68f","Not connected: this device only"],badcode:["#c0392b","Wrong family code"],error:["#c0392b","Sync error"]}[s]||["#b5a68f",""];
- d.style.background=M[0];d.title=M[1];const l=$("#syncLbl");if(l)l.textContent=M[1]}
+ d.style.background=M[0];d.title=M[1];const l=$("#syncLbl");if(l)l.textContent={ok:"Synced",pending:"Saving…",offline:"Offline",local:"Not connected",badcode:"Wrong link",error:"Sync error"}[s]||""}
 setInterval(()=>{if(document.visibilityState==="visible")pull()},15000);
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")pull()});
 addEventListener("online",()=>{push();pull()});
+
+/* ================= CONNECT THIS DEVICE ================= */
+async function connect(raw){const v=((raw||"").match(/join=([A-Za-z0-9]+)/)||[,(raw||"").trim()])[1];
+ if(!/^[A-Za-z0-9]{6,}$/.test(v)){toast("Paste the whole family link");return}
+ ls.set("tlw-code",v);_key=null;ROWS=0;ls.del("tlw-cnt");persist();toast("Connecting…");await pull();
+ if(SYNC.state==="badcode"){ls.del("tlw-code");ls.del("tlw-cnt");ROWS=0;SYNC.state="local";persist();renderAll();toast("That link is not our family link");return}
+ keepLink();const n=Object.keys(PEND).filter(k=>k.startsWith("stamp:")&&PEND[k].v).length;await push();renderAll();toast(n?`Connected. Sharing ${n} stamps from this device`:"Connected to the family")}
+function connectCard(){return code()?"":`<div class="card warn"><h2 class="ch">This device is not connected</h2>
+ <p>Stamps and journal entries here stay on this device only. Paste the family link once. Anything already saved here will be shared with everyone.</p>
+ <input type="text" class="joinIn" aria-label="Family link" placeholder="Paste the family link"><button class="btn l w joinBtn" style="margin-top:8px">Connect this device</button></div>`}
+function bindConnect(root){const b=root.querySelector(".joinBtn");if(b)b.onclick=()=>connect(root.querySelector(".joinIn").value)}
 
 /* ================= HELPERS ================= */
 const crew=id=>P.crew.find(c=>c.id===id)||DEFAULT_CREW.find(c=>c.id===id);
@@ -118,7 +132,7 @@ function readBlock(d){const m=d.readings[0],b=d.bonus,x=N(d);
 /* ================= TONIGHT ================= */
 function renderTonight(){
  const d=CUR,L=leaderOf(d),k=KIND[d.kind]||KIND.P,isT=d.date===today(),done=!!get("stamp:"+d.n);
- $("#v-tonight").innerHTML=`
+ $("#v-tonight").innerHTML=`${connectCard()}
  <div class="card hero">
   <div class="eyebrow">${isT?"Tonight":"Night "+d.n} · ${d.wk}, Dec ${d.n}${done?" · ✓ Completed":""}</div>
   <h1>${esc(d.title)}</h1>
@@ -134,6 +148,7 @@ function renderTonight(){
   <div class="crew">${LEADERS.map(id=>`<button class="who ${id===L?"on":""}" data-lead="${id}">${av(id)}<span>${esc(crew(id).name)}</span>${id===LEADERS[(d.n-1)%4]?"<em>Rotation pick</em>":""}</button>`).join("")}</div>
  </div>`;
  document.querySelectorAll("[data-lead]").forEach(b=>b.onclick=()=>{put("lead:"+d.n,b.dataset.lead);renderTonight()});
+ bindConnect($("#v-tonight"));
  $("#startBtn").onclick=openFlow;
 }
 
@@ -275,12 +290,17 @@ function renderJournal(){const has=DAYS.filter(dayHas);
  $("#copyJ").onclick=()=>{try{navigator.clipboard.writeText(journalText()||"No entries yet").then(()=>toast("Copied. Paste it in your family chat."))}catch(e){toast("Copy isn't allowed here")}}}
 
 /* ================= PASSPORT ================= */
+let FIXS=false;
 function renderPassport(){const got=DAYS.filter(d=>get("stamp:"+d.n)).length,w=Math.ceil(CUR.n/7),lo=(w-1)*7+1,hi=w*7,wk=DAYS.filter(d=>get("stamp:"+d.n)&&d.n>=lo&&d.n<=hi).length;
- $("#v-passport").innerHTML=`<div class="card"><h2>Our family passport</h2><p class="muted">One team, one passport, the same on every device.</p>
+$("#v-passport").innerHTML=`${connectCard()}<div class="card"><h2>Our family passport</h2><p class="muted">One team, one passport, the same on every device.</p>
  <div class="meter"><b style="width:${Math.round(got/31*100)}%"></b></div><p><b>${got}</b> of 31 nights completed.</p>
  <p>${wk>=5?`<span class="pill o">Week ${w} complete: 5 of 7 nights counts as a full week</span>`:`<span class="pill t">Week ${w}: ${wk} of 5 nights</span>`}</p>
  <p class="small muted"><span class="dotx" id="syncDot2"></span> <span id="syncLbl2"></span></p></div>
- <div class="card"><div class="stamps">${DAYS.map(d=>stampSVG(d,!!get("stamp:"+d.n))).join("")}</div></div>`;
+ <div class="card"><div class="stamps">${DAYS.map(d=>FIXS&&d.date<=today()?`<button class="fixs" data-fix="${d.n}" aria-pressed="${!!get("stamp:"+d.n)}" aria-label="Night ${d.n}">${stampSVG(d,!!get("stamp:"+d.n))}</button>`:stampSVG(d,!!get("stamp:"+d.n))).join("")}</div>
+ ${FIXS?`<p>Tap a night to add or remove its stamp. No need to repeat the night.</p>`:""}<button class="btn ${FIXS?"l":"g"} w" id="fixBtn">${FIXS?"Done":"Fix missing stamps"}</button></div>`;
+ bindConnect($("#v-passport"));
+ $("#fixBtn").onclick=()=>{FIXS=!FIXS;const y=scrollY;renderPassport();scrollTo(0,y)};
+ document.querySelectorAll("[data-fix]").forEach(b=>b.onclick=()=>{const n=+b.dataset.fix,on=!!get("stamp:"+n);put("stamp:"+n,on?null:DAYS.find(d=>d.n===n).date);const y=scrollY;renderAll();scrollTo(0,y)});
  const d2=$("#syncDot2"),d1=$("#syncDot");if(d2&&d1){d2.style.background=d1.style.background;$("#syncLbl2").textContent=d1.title}}
 
 /* ================= GUIDE ================= */
@@ -289,7 +309,7 @@ function renderGuide(){const c=code();
  <div class="card"><h2>Family sync</h2>
   <p class="small"><span class="dotx" id="syncDot3"></span> <b id="syncLbl3"></b></p>
   <p class="small muted">Stamps, leaders, takeaways and missions sync through Dad's Google Sheet, scrambled with your family code so only your family can read them. Install on each device using the family link Dad shares.</p>
-  ${c?`<p class="small">This device is connected ✓</p>`:`<label class="lbl">Family code</label><input type="text" id="codeIn" placeholder="Paste the family code"><button class="btn l w" id="codeBtn" style="margin-top:8px">Connect this device</button>`}
+  ${c?`<p class="small">This device is connected ✓</p>`:`<label class="lbl">Family link</label><input type="text" id="codeIn" placeholder="Paste the family link"><button class="btn l w" id="codeBtn" style="margin-top:8px">Connect this device</button>`}
   <button class="btn g w" id="syncNow" style="margin-top:8px">Sync now</button></div>
  <div class="card"><h2>The crew</h2><p class="small muted">Nicknames shown in the app (this device).</p>
   ${P.crew.map(c=>`<div style="display:flex;gap:10px;align-items:center;margin:10px 0">${av(c.id,40)}<div style="flex:1"><input type="text" data-crew="${c.id}" value="${esc(c.name)}" aria-label="${esc(c.role)} name"><div class="muted small">${esc(c.role)}</div></div></div>`).join("")}</div>
@@ -305,13 +325,14 @@ function renderGuide(){const c=code();
  <div class="card"><h2>Install (use Chrome)</h2>
   <p><b>iPhone / iPad (Chrome):</b> open the family link → Share icon in the address bar → <b>Add to Home Screen</b>.</p>
   <p><b>Android (Poco X7):</b> Chrome → ⋮ menu → <b>Add to Home screen</b> or <b>Install app</b>.</p>
-  <p><b>MacBook / ROG (Chrome):</b> install icon at the right of the address bar → <b>Install</b>.</p></div>
+  <p><b>MacBook / ROG (Chrome):</b> install icon at the right of the address bar → <b>Install</b>.</p>
+  <p><b>Then check:</b> open the new icon once. The top must say <b>Synced</b>. If it says <b>Not connected</b>, paste the family link in the box.</p></div>
  <div class="card"><h2>Crew rules</h2><p><b>One team.</b> No points between siblings.</p><p><b>Grace.</b> 5 of 7 nights is a full week.</p><p><b>Every question is welcome.</b></p><p><b>Missions are agreed, never forced.</b></p></div>
  <div class="card"><h2>Fix a stuck device</h2><p class="small">This only clears <b>this device's offline copy</b> and its settings. <b>Family data stays safe</b> in Dad's Google Sheet and comes back on the next sync. Use it only if this device shows wrong information.</p>
   <label class="lbl">Type CLEAR to confirm</label><input type="text" id="clrIn" placeholder="CLEAR"><button class="btn g w" id="clrBtn" style="margin-top:8px" disabled>Clear this device's copy</button>
-  <p class="muted small" style="margin-top:12px">Scripture quotations are taken from the <i>Holy Bible</i>, New Living Translation, copyright © 1996, 2004, 2015 by Tyndale House Foundation. Used by permission of Tyndale House Publishers, Carol Stream, Illinois 60188. All rights reserved. The Limitless Way · Family Bible Devotion 2027 · v1.3</p></div>`;
+  <p class="muted small" style="margin-top:12px">Scripture quotations are taken from the <i>Holy Bible</i>, New Living Translation, copyright © 1996, 2004, 2015 by Tyndale House Foundation. Used by permission of Tyndale House Publishers, Carol Stream, Illinois 60188. All rights reserved. The Limitless Way · Family Bible Devotion 2027 · v1.4</p></div>`;
  const d1=$("#syncDot");if(d1){$("#syncDot3").style.background=d1.style.background;$("#syncLbl3").textContent=d1.title}
- $("#codeBtn")&&($("#codeBtn").onclick=()=>{const v=$("#codeIn").value.trim();if(!v)return;ls.set("tlw-code",v);toast("Connecting…");pull().then(()=>{push();renderGuide()})});
+ $("#codeBtn")&&($("#codeBtn").onclick=()=>connect($("#codeIn").value));
  $("#syncNow").onclick=()=>{push();pull().then(()=>toast($("#syncDot").title))};
  document.querySelectorAll("[data-crew]").forEach(i=>i.onchange=()=>{const c=P.crew.find(x=>x.id===i.dataset.crew);c.name=i.value.trim()||DEFAULT_CREW.find(x=>x.id===c.id).name;saveP();renderAll();go("guide")});
  $("#clrIn").oninput=e=>{$("#clrBtn").disabled=e.target.value.trim().toUpperCase()!=="CLEAR"};

@@ -27,9 +27,11 @@ Removed on request: questions before reading, Report back. Do not bring them bac
 ## Decisions (22 Dec 2026)
 YouVersion links; one family, no logins; offline entries queue then sync; one calendar alert; zero budget; no live AI; nicknames only (never real names, ages or birthdays in this public repo); success = finished, shared, enjoyed.
 
-## Status (22 Dec 2026)
-- LIVE: v1.3 (nights 1-31, 7-step flow). Approved by Dad on 22 Dec 2026. src/ matches index.html.
-- Pending: TLW YouTube channel link (TLW_YT in main.js.part), 2027 reading plan (order being confirmed; starts 1 Jan), logo choice, app name.
+## Status (23 Dec 2026)
+- LIVE: v1.3 (nights 1-31, 7-step flow).
+- READY, waiting for Dad's yes: v1.4 stamp fix. Cause: join() removed #join=CODE from the address, so "Add to Home Screen" on iPhone/iPad saved an icon with no family code and its own empty storage; nothing synced and only a small grey dot showed it. v1.4 keeps the code in the address, shows a "not connected" card, uploads stamps already on a device when it connects, and adds "Fix missing stamps".
+- Pending: every family device must show "Synced"; TLW YouTube link (TLW_YT); 2027 reading order and rhythm; logo; app name.
+- Test for every release: unjoined device with data -> connect -> data appears on a second device.
 
 ## Handover (Claude or ChatGPT)
 After each session, update Status above: done, pending, decisions.
