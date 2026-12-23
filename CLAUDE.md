@@ -28,8 +28,7 @@ Removed on request: questions before reading, Report back. Do not bring them bac
 YouVersion links; one family, no logins; offline entries queue then sync; one calendar alert; zero budget; no live AI; nicknames only (never real names, ages or birthdays in this public repo); success = finished, shared, enjoyed.
 
 ## Status (23 Dec 2026)
-- LIVE: v1.3 (nights 1-31, 7-step flow).
-- READY, waiting for Dad's yes: v1.4 stamp fix. Cause: join() removed #join=CODE from the address, so "Add to Home Screen" on iPhone/iPad saved an icon with no family code and its own empty storage; nothing synced and only a small grey dot showed it. v1.4 keeps the code in the address, shows a "not connected" card, uploads stamps already on a device when it connects, and adds "Fix missing stamps".
+- LIVE: v1.4 (nights 1-31, 7-step flow, stamp and sync fix), published 23 Dec 2026 at Dad's request. Cause of the stamp reset: join() removed #join=CODE from the address, so "Add to Home Screen" on iPhone/iPad saved an icon with no family code and its own empty storage; nothing synced and only a small grey dot showed it. v1.4 keeps the code in the address, shows a "not connected" card, uploads stamps already on a device when it connects, and adds "Fix missing stamps".
 - Pending: every family device must show "Synced"; TLW YouTube link (TLW_YT); 2027 reading order and rhythm; logo; app name.
 - Test for every release: unjoined device with data -> connect -> data appears on a second device.
 
