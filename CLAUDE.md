@@ -1,6 +1,6 @@
-# TLW Family Bible Devotion
+# The Limitless Way: Family Bible Reflections 2027
 
-Family devotion web app. Live: https://jaysimogan.github.io/bible-journey/ (public repo, main branch, root).
+Family Bible web app (named Family Bible Devotion until 24 Dec 2026). Live: https://jaysimogan.github.io/bible-journey/ (public repo, main branch, root).
 
 ## Build and publish
 - Edit files in `src/`, never `index.html` by hand. Run `python3 build.py`, then commit both.
@@ -27,9 +27,14 @@ Removed on request: questions before reading, Report back. Do not bring them bac
 ## Decisions (22 Dec 2026)
 YouVersion links; one family, no logins; offline entries queue then sync; one calendar alert; zero budget; no live AI; nicknames only (never real names, ages or birthdays in this public repo); success = finished, shared, enjoyed.
 
-## Status (23 Dec 2026)
-- LIVE: v1.4 (nights 1-31, 7-step flow, stamp and sync fix), published 23 Dec 2026 at Dad's request. Cause of the stamp reset: join() removed #join=CODE from the address, so "Add to Home Screen" on iPhone/iPad saved an icon with no family code and its own empty storage; nothing synced and only a small grey dot showed it. v1.4 keeps the code in the address, shows a "not connected" card, uploads stamps already on a device when it connects, and adds "Fix missing stamps".
-- Pending: every family device must show "Synced"; TLW YouTube link (TLW_YT); 2027 reading order and rhythm; logo; app name.
+## 2027 rules (Dad, 24 Dec 2026)
+6 reading nights + Sunday review (5 questions, explain in your own words, check the mission, catch up). Hear all chapters, study ONE focus passage. One family mission a week. One memory verse a week. Missed a night: go to today, catch up by audio. Content written four weeks ahead; Dad reviews monthly.
+Reading order (draft): story order, whole books in time order, link chapters read beside the main book. See the RFI sheet, tab 2027 PLAN; final OK pending (C36).
+
+## Status (24 Dec 2026)
+- LIVE: v1.5 (nights 1-31, 7-step flow, sync fix from v1.4, new name). NEVER rename the crypto salt "tlw-family-devotion-2027".
+- Next: 2027 engine (dates, night keys and content must not collide with December keys such as stamp:1), January nights for review, monthly content files.
+- Pending from Dad: C36 plan OK, C37 Gospels, TLW YouTube link, logo pick.
 - Test for every release: unjoined device with data -> connect -> data appears on a second device.
 
 ## Handover (Claude or ChatGPT)

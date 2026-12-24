@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-title" content="TLW Family">
 <meta name="application-name" content="TLW Family">
 <meta name="theme-color" content="#b8532a">
-<title>TLW Family · Bible Devotion 2027</title>
+<title>TLW Family · Bible Reflections 2027</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -277,7 +277,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <body>
 <div class="wrap">
   <div class="top">
-    <div class="name">The Limitless Way<small>Family Bible Devotion 2027 · <span class="syncw" style="display:inline-flex"><span id="syncDot" title=""></span></span> <span id="syncLbl"></span></small></div>
+    <div class="name">The Limitless Way<small>Family Bible Reflections 2027 · <span class="syncw" style="display:inline-flex"><span id="syncDot" title=""></span></span> <span id="syncLbl"></span></small></div>
     <button class="ibtn" id="bigBtn" aria-label="Bigger text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 18 9 6l5 12M5.8 14h6.4M16 18l3-7 3 7M16.9 16h4.2"/></svg></button>
     <button class="ibtn" id="modeBtn" aria-label="Day or night theme"></button>
   </div>
@@ -1293,6 +1293,7 @@ const online=()=>FORM_URL.startsWith("http")&&!!code()&&!!(window.crypto&&crypto
 let _key=null,_keyFor="";
 async function key(){const c=code();if(_key&&_keyFor===c)return _key;const enc=new TextEncoder();
  const base=await crypto.subtle.importKey("raw",enc.encode(c),"PBKDF2",false,["deriveKey"]);
+ /* never rename this salt: old entries would become unreadable */
  _key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:enc.encode("tlw-family-devotion-2027"),iterations:100000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);_keyFor=c;return _key}
 const b64=u=>{let s="";u.forEach(b=>s+=String.fromCharCode(b));return btoa(s)}, unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function seal(obj){const iv=crypto.getRandomValues(new Uint8Array(12));const ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},await key(),new TextEncoder().encode(JSON.stringify(obj))));const all=new Uint8Array(12+ct.length);all.set(iv);all.set(ct,12);return "T1."+b64(all)}
@@ -1386,7 +1387,7 @@ function renderTonight(){
   ${timeline(d.era)}
  </div>
  <div class="card"><h2 class="ch">Tonight's reading</h2>${readBlock(d)}</div>
- <button class="btn w big1" id="startBtn">${ICON.play} Start tonight's devotion · led by ${esc(crew(L).name)}</button>
+ <button class="btn w big1" id="startBtn">${ICON.play} Start tonight's reflections · led by ${esc(crew(L).name)}</button>
  <div class="card">
   <h2 class="ch">Who leads tonight?</h2>
   <p class="muted small">The leader guides every step and closes in prayer. Synced to everyone's device.</p>
@@ -1575,7 +1576,7 @@ function renderGuide(){const c=code();
  <div class="card"><h2>Crew rules</h2><p><b>One team.</b> No points between siblings.</p><p><b>Grace.</b> 5 of 7 nights is a full week.</p><p><b>Every question is welcome.</b></p><p><b>Missions are agreed, never forced.</b></p></div>
  <div class="card"><h2>Fix a stuck device</h2><p class="small">This only clears <b>this device's offline copy</b> and its settings. <b>Family data stays safe</b> in Dad's Google Sheet and comes back on the next sync. Use it only if this device shows wrong information.</p>
   <label class="lbl">Type CLEAR to confirm</label><input type="text" id="clrIn" placeholder="CLEAR"><button class="btn g w" id="clrBtn" style="margin-top:8px" disabled>Clear this device's copy</button>
-  <p class="muted small" style="margin-top:12px">Scripture quotations are taken from the <i>Holy Bible</i>, New Living Translation, copyright © 1996, 2004, 2015 by Tyndale House Foundation. Used by permission of Tyndale House Publishers, Carol Stream, Illinois 60188. All rights reserved. The Limitless Way · Family Bible Devotion 2027 · v1.4</p></div>`;
+  <p class="muted small" style="margin-top:12px">Scripture quotations are taken from the <i>Holy Bible</i>, New Living Translation, copyright © 1996, 2004, 2015 by Tyndale House Foundation. Used by permission of Tyndale House Publishers, Carol Stream, Illinois 60188. All rights reserved. The Limitless Way · Family Bible Reflections 2027 · v1.5</p></div>`;
  const d1=$("#syncDot");if(d1){$("#syncDot3").style.background=d1.style.background;$("#syncLbl3").textContent=d1.title}
  $("#codeBtn")&&($("#codeBtn").onclick=()=>connect($("#codeIn").value));
  $("#syncNow").onclick=()=>{push();pull().then(()=>toast($("#syncDot").title))};
